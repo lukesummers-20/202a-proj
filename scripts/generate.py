@@ -20,7 +20,10 @@ DIALECTS = {"v2001": ("dialect_v2001.txt", "header.v", "verilog", ".v"),
 
 def build_prompt(problem, fmt, dialect):
     pdir = ROOT / "problems" / problem
-    system = (ROOT / "prompts" / "system.txt").read_text()
+    # multi_module problems (problem.yaml) get a system prompt that allows helper modules in the same file;
+    # every other problem keeps prompts/system.txt byte-for-byte, so earlier runs stay comparable
+    multi = "multi_module: true" in (pdir / "problem.yaml").read_text()
+    system = (ROOT / "prompts" / ("system_multi.txt" if multi else "system.txt")).read_text()
     dialect_file, header_file, lang, _ = DIALECTS[dialect]
     dialect_txt = (ROOT / "prompts" / dialect_file).read_text()
     header = (pdir / header_file).read_text()
@@ -51,17 +54,72 @@ def call_mock(system, user, model, temperature, seed, problem):
 
 
 def call_openai(system, user, model, temperature, seed, max_tokens):
-    from openai import OpenAI
-    client = OpenAI(base_url=os.environ.get("OPENAI_BASE_URL") or None)
-    kw = dict(model=model, temperature=temperature, max_tokens=max_tokens,
+    """Any OpenAI-compatible chat endpoint (OpenAI, OpenRouter, Together, a local server, ...).
+
+    Environment (.env):
+      OPENAI_API_KEY          key for the endpoint
+      OPENAI_BASE_URL         e.g. https://openrouter.ai/api/v1 (unset = api.openai.com)
+      OPENAI_PROVIDER_ORDER   OpenRouter only: comma-separated hosts, e.g. "deepinfra/bf16". Requests go
+                              to these hosts only (no fallback), so every sample of a run comes from the
+                              same deployment and quantisation of an open-weight model.
+      OPENAI_REASONING_EFFORT optional low|medium|high for reasoning models (unset = endpoint default)
+
+    The response is streamed (long reasoning runs outlive a plain request) and retried on connection,
+    rate-limit and server errors. The host that served the request and the reasoning-token count are
+    recorded with the sample."""
+    import openai
+    client = openai.OpenAI(base_url=os.environ.get("OPENAI_BASE_URL") or None, timeout=1800, max_retries=0)
+    kw = dict(model=model, temperature=temperature, max_tokens=max_tokens, stream=True,
+              stream_options={"include_usage": True},
               messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
     if seed is not None:
         kw["seed"] = seed
-    r = client.chat.completions.create(**kw)
-    return {"text": r.choices[0].message.content,
-            "usage": {"input_tokens": r.usage.prompt_tokens, "output_tokens": r.usage.completion_tokens},
-            "model_version": r.model, "system_fingerprint": getattr(r, "system_fingerprint", None),
-            "stop_reason": r.choices[0].finish_reason}
+    if os.environ.get("OPENAI_REASONING_EFFORT"):
+        kw["reasoning_effort"] = os.environ["OPENAI_REASONING_EFFORT"]
+    order = [h.strip() for h in os.environ.get("OPENAI_PROVIDER_ORDER", "").split(",") if h.strip()]
+    if order:
+        kw["extra_body"] = {"provider": {"order": order, "allow_fallbacks": False}}
+
+    def once():
+        text, reasoning_chars, usage, finish, version, fp, host = [], 0, None, None, None, None, None
+        for ch in client.chat.completions.create(**kw):
+            extra = ch.model_extra or {}
+            if extra.get("error"):                      # OpenRouter reports mid-stream failures in-band
+                raise openai.APIConnectionError(message=str(extra["error"])[:200], request=None)
+            version, host = ch.model or version, extra.get("provider") or host
+            fp = getattr(ch, "system_fingerprint", None) or fp
+            if ch.usage:
+                usage = ch.usage
+            for c in ch.choices or []:
+                d = c.delta
+                if d is not None:
+                    text.append(d.content or "")
+                    dx = d.model_extra or {}
+                    reasoning_chars += len(dx.get("reasoning") or dx.get("reasoning_content") or "")
+                finish = c.finish_reason or finish
+        if finish is None:
+            raise openai.APIConnectionError(message="stream ended without a finish reason", request=None)
+        u = {"input_tokens": getattr(usage, "prompt_tokens", None),
+             "output_tokens": getattr(usage, "completion_tokens", None)}
+        det = getattr(usage, "completion_tokens_details", None)
+        if det is not None and getattr(det, "reasoning_tokens", None) is not None:
+            u["reasoning_tokens"] = det.reasoning_tokens
+        cost = (getattr(usage, "model_extra", None) or {}).get("cost")
+        if cost is not None:
+            u["cost_usd"] = cost
+        return {"text": "".join(text), "usage": u, "model_version": version, "system_fingerprint": fp,
+                "stop_reason": finish, "host": host, "reasoning_chars": reasoning_chars,
+                "reasoning_effort": kw.get("reasoning_effort")}
+
+    for attempt in range(6):
+        try:
+            return once()
+        except (openai.APIConnectionError, openai.InternalServerError, openai.RateLimitError,
+                openai.APITimeoutError) as e:
+            if attempt == 5:
+                raise
+            print(f"   API retry {attempt + 1}: {str(e)[:80]}", flush=True)
+            time.sleep(10 * (attempt + 1))
 
 
 def load_dotenv(path=ROOT / ".env"):
@@ -87,13 +145,27 @@ def call_anthropic(system, user, model, temperature, seed, max_tokens):
     client = anthropic.Anthropic()
     kw = dict(model=model, max_tokens=max_tokens, system=system, messages=[{"role": "user", "content": user}])
     used = temperature
+
+    def send(**extra):
+        # streamed, so a long generation is not dropped as an idle connection; a dropped connection
+        # is retried (the request is re-sent from scratch, nothing partial is kept)
+        for attempt in range(5):
+            try:
+                with client.messages.stream(**extra, **kw) as s:
+                    return s.get_final_message()
+            except (anthropic.APIConnectionError, anthropic.InternalServerError, anthropic.RateLimitError) as e:
+                if attempt == 4:
+                    raise
+                print(f"   API retry {attempt + 1}: {str(e)[:80]}", flush=True)
+                time.sleep(5 * (attempt + 1))
+
     try:
-        r = client.messages.create(temperature=temperature, **kw)
+        r = send(temperature=temperature)
     except (anthropic.BadRequestError, TypeError) as e:   # TypeError: SDK >= 2 has no such argument
         if "temperature" not in str(e).lower():
             raise
         used = None
-        r = client.messages.create(**kw)
+        r = send()
     return {"text": "".join(b.text for b in r.content if b.type == "text"),
             "usage": {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens},
             "model_version": r.model, "stop_reason": r.stop_reason, "temperature_used": used}
@@ -132,6 +204,8 @@ def generate(problem, fmt, dialect, provider, model, n, temperature, max_tokens,
                "model_version": resp.get("model_version"), "sample": i, "seed": seed, "greedy": greedy,
                "temperature": resp.get("temperature_used", temp), "max_tokens": max_tokens, "prompt_hash": prompt_hash,
                "usage": resp["usage"], "stop_reason": resp.get("stop_reason"),
+               "host": resp.get("host"), "system_fingerprint": resp.get("system_fingerprint"),
+               "reasoning_effort": resp.get("reasoning_effort"), "reasoning_chars": resp.get("reasoning_chars"),
                "latency_s": round(time.time() - t0, 2),
                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "response": resp["text"]}

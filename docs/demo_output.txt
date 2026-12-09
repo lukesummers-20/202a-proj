@@ -1,0 +1,29 @@
+== 1. The same fact in three spec formats (problem i2c_slave) ==
+-- prose:
+This device has the device address 0x3C.
+-- table:
+| Device address of this device | 0x3C |
+-- waveform:
+**Diagram 1 — START, address byte 0x78 (device address 0x3C, direction bit 0 = write), acknowledged by this device**
+
+== 2. A design Sonnet 5.5 wrote from the PROSE spec ==
+   runs/sonnet_fmt_i2c_slave_prose/designs/i2c_slave__prose__sv__claude-sonnet-5-5/s3_e88732df.sv
+120:                            if (sh[7:1] == 7'h1E) begin   // 0x3C
+
+== 3. Grade it: cocotb testbench on Verilator (same testbench for every format) ==
+   status      : fail
+   first failure: T2 write 4: device address (write) not acknowledged
+
+== 4. Change one constant (7'h1E -> 7'h3C) and grade again ==
+120c120
+<                             if (sh[7:1] == 7'h1E) begin   // 0x3C
+---
+>                             if (sh[7:1] == 7'h3C) begin   // 0x3C
+   status      : pass
+   first failure: -
+
+== 5. How often each format produced this error (Sonnet 5.5, 30 designs per format) ==
+   prose     9 of 30 designs compare against 0x1E
+   table     2 of 30 designs compare against 0x1E
+   wave      0 of 30 designs compare against 0x1E
+   combined  1 of 30 designs compare against 0x1E

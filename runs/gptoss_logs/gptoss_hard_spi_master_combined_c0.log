@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_combined_c0] spi_master combined sv openai/gpt-oss-120b x5
+   s0      functional_reset   T1 SPCR reset value: no ack_o for a bus cycle (address 0)
+   s1      compile            %Error: runs/gptoss_hard_spi_master_combined_c0/designs/spi_master__combined__sv__openai_g
+   s2      functional_reset   T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_spi_master_combined_c0/designs/spi_master__combined__s
+   s4      functional_reset   T1 SPCR reset value: ack_o still 1 after the bus cycle ended
+done -> runs/gptoss_hard_spi_master_combined_c0/results.jsonl

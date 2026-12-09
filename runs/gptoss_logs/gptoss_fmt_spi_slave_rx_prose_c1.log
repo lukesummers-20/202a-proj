@@ -1,0 +1,13 @@
+[gptoss_fmt_spi_slave_rx_prose_c1] spi_slave_rx prose sv openai/gpt-oss-120b x10
+   API retry 1: Error code: 429 - Provider returned error
+   s0      functional_timing  T2: valid never asserted for byte 0xA5
+   s1      functional_timing  T2: valid never asserted for byte 0xA5
+   s2      pass               
+   s3      pass               
+   s4      functional_timing  T2: valid never asserted for byte 0xA5
+   s5      functional_logic   T2: data=0xAA expected 0x55
+   s6      pass               
+   s7      functional_timing  T2: valid never asserted for byte 0xA5
+   s8      functional_logic   T2: data=0x00 expected 0xA5
+   s9      pass               
+done -> runs/gptoss_fmt_spi_slave_rx_prose_c1/results.jsonl

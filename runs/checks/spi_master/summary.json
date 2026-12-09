@@ -1,0 +1,95 @@
+{
+  "problem": "spi_master",
+  "sims": [
+    "icarus",
+    "verilator"
+  ],
+  "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+  },
+  "mutants": {
+    "m10_cpol_idle/icarus": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=1 CPHA=0: byte 0: clk cycles between sck_o edges [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], expected all 2"
+    },
+    "m10_cpol_idle/verilator": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=1 CPHA=0: byte 0: clk cycles between sck_o edges [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], expected all 2"
+    },
+    "m1_lsb_first/icarus": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=0 CPHA=0: slave received ['0x65'] expected ['0xa6']"
+    },
+    "m1_lsb_first/verilator": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=0 CPHA=0: slave received ['0x65'] expected ['0xa6']"
+    },
+    "m2_cpha_ignored/icarus": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=0 CPHA=1: slave received ['0xb3'] expected ['0x59']"
+    },
+    "m2_cpha_ignored/verilator": {
+      "status": "fail",
+      "first_assert": "T3 CPOL=0 CPHA=1: slave received ['0xb3'] expected ['0x59']"
+    },
+    "m3_divider_table/icarus": {
+      "status": "fail",
+      "first_assert": "T5 rate code 0100 (divide by 64): byte 0: clk cycles between sck_o edges [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], expected all 32"
+    },
+    "m3_divider_table/verilator": {
+      "status": "fail",
+      "first_assert": "T5 rate code 0100 (divide by 64): byte 0: clk cycles between sck_o edges [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], expected all 32"
+    },
+    "m4_icnt_ignored/icarus": {
+      "status": "fail",
+      "first_assert": "T6 SPIF after 2 of 3 transfers: register 1 = 0x85 expected 0x00 (mask 0x80)"
+    },
+    "m4_icnt_ignored/verilator": {
+      "status": "fail",
+      "first_assert": "T6 SPIF after 2 of 3 transfers: register 1 = 0x85 expected 0x00 (mask 0x80)"
+    },
+    "m5_spif_any_write/icarus": {
+      "status": "fail",
+      "first_assert": "T6 SPIF after writing SPSR without bit 7: register 1 = 0x05 expected 0x80 (mask 0x80)"
+    },
+    "m5_spif_any_write/verilator": {
+      "status": "fail",
+      "first_assert": "T6 SPIF after writing SPSR without bit 7: register 1 = 0x05 expected 0x80 (mask 0x80)"
+    },
+    "m6_no_wcol/icarus": {
+      "status": "fail",
+      "first_assert": "T7 WCOL after writing a full FIFO: register 1 = 0x01 expected 0x40 (mask 0x40)"
+    },
+    "m6_no_wcol/verilator": {
+      "status": "fail",
+      "first_assert": "T7 WCOL after writing a full FIFO: register 1 = 0x01 expected 0x40 (mask 0x40)"
+    },
+    "m7_spe_keeps_spif/icarus": {
+      "status": "fail",
+      "first_assert": "T1 SPSR reset value: dat_o is X/Z (X0000101)"
+    },
+    "m7_spe_keeps_spif/verilator": {
+      "status": "fail",
+      "first_assert": "T5 rate code 0000 status after enable: register 1 = 0x85 expected 0x05 (mask 0xFF)"
+    },
+    "m8_mstr_writable/icarus": {
+      "status": "fail",
+      "first_assert": "T2 SPCR read back: register 0 = 0x2D expected 0x3D (mask 0xFF)"
+    },
+    "m8_mstr_writable/verilator": {
+      "status": "fail",
+      "first_assert": "T2 SPCR read back: register 0 = 0x2D expected 0x3D (mask 0xFF)"
+    },
+    "m9_inta_ignores_spie/icarus": {
+      "status": "fail",
+      "first_assert": "T6: inta_o is 1 with SPIE=0"
+    },
+    "m9_inta_ignores_spie/verilator": {
+      "status": "fail",
+      "first_assert": "T6: inta_o is 1 with SPIE=0"
+    }
+  },
+  "kill_rate": "20/20",
+  "distinct_first_asserts": 11
+}

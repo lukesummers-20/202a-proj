@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_wave_c0] spi_master wave sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_hard_spi_master_wave_c0/designs/spi_master__wave__sv__openai_gpt-oss-1
+   s1      functional_reset   T1 SPCR reset value: register 0 = 0x60 expected 0x10 (mask 0xFF)
+   s2      functional_reset   T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)
+   s3      compile            %Error: runs/gptoss_hard_spi_master_wave_c0/designs/spi_master__wave__sv__openai_gpt-oss-1
+   s4      compile            %Error: runs/gptoss_hard_spi_master_wave_c0/designs/spi_master__wave__sv__openai_gpt-oss-1
+done -> runs/gptoss_hard_spi_master_wave_c0/results.jsonl

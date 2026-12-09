@@ -1,0 +1,40 @@
+id: apb_events
+class: fsm            # combinational | fsm | datapath
+source: cvdp          # own | cvdp | rtllm
+cvdp_id: cvdp_copilot_events_to_apb_0001
+title: Event-triggered APB write controller with three prioritised events and a 16-cycle access timeout
+module: apb_controller
+top_for_sim: apb_controller
+formats: [prose]
+params: []
+ports:
+  - {name: clk,           dir: input,  width: 1}
+  - {name: reset_n,       dir: input,  width: 1}
+  - {name: select_a_i,    dir: input,  width: 1}
+  - {name: select_b_i,    dir: input,  width: 1}
+  - {name: select_c_i,    dir: input,  width: 1}
+  - {name: addr_a_i,      dir: input,  width: 32}
+  - {name: data_a_i,      dir: input,  width: 32}
+  - {name: addr_b_i,      dir: input,  width: 32}
+  - {name: data_b_i,      dir: input,  width: 32}
+  - {name: addr_c_i,      dir: input,  width: 32}
+  - {name: data_c_i,      dir: input,  width: 32}
+  - {name: apb_pready_i,  dir: input,  width: 1}
+  - {name: apb_psel_o,    dir: output, width: 1}
+  - {name: apb_penable_o, dir: output, width: 1}
+  - {name: apb_pwrite_o,  dir: output, width: 1}
+  - {name: apb_paddr_o,   dir: output, width: 32}
+  - {name: apb_pwdata_o,  dir: output, width: 32}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Active-low asynchronous reset: all five outputs 0, idle."
+  - "Idle edge with a request: psel=1, pwrite=1, paddr/pwdata = chosen event's inputs at that edge, penable=0 (setup, exactly one cycle). Priority A > B > C; losers discarded."
+  - "Next edge: penable=1, other outputs hold (access). pready is ignored at the edge that ends setup."
+  - "Access: outputs stable; at the first access edge with pready=1 all five outputs become 0 (idle). Shortest transfer: penable high for one cycle."
+  - "Timeout: pready 0 at the first 15 edges after penable rose -> at the 16th edge all outputs 0 regardless of pready (penable high exactly 16 cycles)."
+  - "Requests are ignored at every edge where the controller is not idle; a new request is accepted at the edge after a transfer ends."
+  - "All outputs registered."
+spec_fixes:
+  - "CVDP prompt describes a separate one-cycle IDLE phase and a '3-cycle minimum latency' that can be read as psel rising one edge later than the test expects; fixed as psel rising at the edge that samples the request."
+  - "CVDP prompt: 'not asserted within 15 cycles after entering ACCESS ... resets at the next positive edge' leaves the count open by one (2 of 5 Haiku designs released after 15 cycles of penable; the CVDP test requires 16). Fixed as penable high for exactly 16 cycles."
+  - "CVDP prompt says a transfer can complete 'within the same cycle' it enters ACCESS; the test requires penable to be high for one full cycle. Fixed accordingly."
+  - "pready during setup and the value of pwrite/paddr/pwdata after a transfer (0) are stated explicitly."

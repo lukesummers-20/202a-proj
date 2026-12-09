@@ -1,0 +1,12 @@
+[gptoss_fmt_spi_slave_rx_wave_c0] spi_slave_rx wave sv openai/gpt-oss-120b x10
+   s0      functional_timing  T2: valid never asserted for byte 0xA5
+   s1      functional_timing  T2: valid never asserted for byte 0xA5
+   s2      functional_timing  T2: valid never asserted for byte 0xA5
+   s3      functional_timing  T2: valid never asserted for byte 0xA5
+   s4      functional_timing  T2: valid never asserted for byte 0xA5
+   s5      functional_logic   T2: data=0xAA expected 0x55
+   s6      functional_timing  T2: valid never asserted for byte 0xA5
+   s7      functional_timing  T2: valid never asserted for byte 0xA5
+   s8      functional_timing  T2: valid never asserted for byte 0xA5
+   s9      functional_timing  T2: valid never asserted for byte 0xA5
+done -> runs/gptoss_fmt_spi_slave_rx_wave_c0/results.jsonl

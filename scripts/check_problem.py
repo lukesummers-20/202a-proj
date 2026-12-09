@@ -88,10 +88,15 @@ def main():
     for ref, dia in ((pdir / "ref.sv", "sv"), (pdir / "ref.v", "v2001")):
         if ref.exists():
             li = L.lint_all(ref, a.problem, dia)
-            clean = li["slang_ok"] and li["verilator_ok"] and not li["verilator_warnings"] and li["ports_ok"]
+            # ref_lint_waived (problem.yaml): Verilator warning classes accepted in a third-party reference
+            # that is kept as published; any other warning still fails the check.
+            waived = set(prob.get("ref_lint_waived") or [])
+            left = {k: v for k, v in li["verilator_warnings"].items() if k not in waived}
+            clean = li["slang_ok"] and li["verilator_ok"] and not left and li["ports_ok"]
             report(clean and li["dialect_compliant"],
                    f"{ref.name}: slang_ok={li['slang_ok']} verilator_ok={li['verilator_ok']} "
-                   f"warnings={li['verilator_warnings']} dialect_compliant={li['dialect_compliant']}")
+                   f"warnings={left} waived={sorted(waived & set(li['verilator_warnings']))} "
+                   f"dialect_compliant={li['dialect_compliant']}")
 
     work.mkdir(parents=True, exist_ok=True)
     (work / "summary.json").write_text(json.dumps(summary, indent=2))

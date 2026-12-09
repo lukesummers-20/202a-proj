@@ -1,0 +1,12 @@
+[haiku_fmt_i2c_master_wave] i2c_master wave sv claude-haiku-5-5 x10
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      functional_logic   T8 write data byte 1: STOP: SDA rose 1 cycles after SCL rose, minimum 8 (clk cycle 8390, P
+   s4      functional_logic   T8 read read byte 1: STOP: SDA rose 2 cycles after SCL rose, minimum 8 (clk cycle 9673, P=
+   s5      pass               
+   s6      functional_logic   T3 write transfer: bus activity ['S', ('A', 162, 0), ('W', 0, 0), ('W', 255, 0), ('W', 165
+   s7      pass               
+   s8      pass               
+   s9      pass               
+done -> runs/haiku_fmt_i2c_master_wave/results.jsonl

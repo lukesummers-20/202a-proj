@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_wave_c1] i2c_master wave sv openai/gpt-oss-120b x5
+   s0      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_wave_c1/designs/i2c_master__wave__sv__opena
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_wave_c1/designs/i2c_master__wave__sv__opena
+   s2      functional_reset   T1 PRER low reset value: register 0 = 0x00 expected 0xFF (mask 0xFF)
+   s3      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+   s4      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+done -> runs/gptoss_hard_i2c_master_wave_c1/results.jsonl

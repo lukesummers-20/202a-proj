@@ -1,0 +1,7 @@
+[sonnet_fmt2_i2c_slave_combined_c1] i2c_slave combined sv claude-sonnet-5-5 x5
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+done -> runs/sonnet_fmt2_i2c_slave_combined_c1/results.jsonl

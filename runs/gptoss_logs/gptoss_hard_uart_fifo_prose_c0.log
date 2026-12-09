@@ -1,0 +1,7 @@
+[gptoss_hard_uart_fifo_prose_c0] uart_fifo prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2[0] byte 0x55: no complete frame on txd_o within 904 clk cycles
+   s1      functional_logic   T2[0] byte 0x55: no complete frame on txd_o within 904 clk cycles
+   s2      functional_reset   T11 receive after reset: rx_data_o=0x99 expected 0xA5
+   s3      pass               
+   s4      functional_logic   T6[0] byte 0x3D: rx_empty_o is 1, a received byte was expected
+done -> runs/gptoss_hard_uart_fifo_prose_c0/results.jsonl

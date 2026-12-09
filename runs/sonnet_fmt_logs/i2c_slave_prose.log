@@ -1,0 +1,12 @@
+[sonnet_fmt_i2c_slave_prose] i2c_slave prose sv claude-sonnet-5-5 x10
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      functional_logic   T2 write 4: device address (write) not acknowledged
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      functional_logic   T2 write 4: device address (write) not acknowledged
+   s8      pass               
+   s9      functional_logic   T2 write 4: device address (write) not acknowledged
+done -> runs/sonnet_fmt_i2c_slave_prose/results.jsonl

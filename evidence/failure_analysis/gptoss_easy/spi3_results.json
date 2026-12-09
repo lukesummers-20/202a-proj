@@ -1,0 +1,172 @@
+{
+ "combined_c0_s3_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "combined_c1_s2_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "prose_c0_s1_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "compile_error",
+   "/manual_prose_c0_s1/all.sv:56: error: This assignment requires an explicit cast."
+  ]
+ ],
+ "table_c0_s6_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "wave_c1_s1_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "prose_c0_s3_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "compile_error",
+   "/manual_prose_c0_s3/all.sv:33: error: This assignment requires an explicit cast."
+  ]
+ ],
+ "prose_c1_s8_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "prose_c2_s2_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "prose_c2_s2_only0": [
+  [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ],
+  [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ]
+ ],
+ "prose_c2_s2_only1": [
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ ],
+ "prose_c2_s7_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "prose_c2_s7_syntax_only": [
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ ],
+ "table_c2_s0_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "wave_c0_s3_all": [
+  [
+   "pass",
+   ""
+  ],
+  [
+   "pass",
+   ""
+  ]
+ ],
+ "wave_c0_s3_only0": [
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ ],
+ "wave_c0_s3_only1": [
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ ],
+ "wave_c0_s3_only2": [
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ ]
+}

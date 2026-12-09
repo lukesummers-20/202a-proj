@@ -1,0 +1,12 @@
+[haiku_fmt_spi_master_prose] spi_master prose sv claude-haiku-5-5 x10
+   s0      pass               
+   s1      pass               
+   s2      functional_logic   T5 rate code 0001 (divide by 4): slave received ['0xc0', '0x35'] expected ['0xc1', '0x35']
+   s3      pass               
+   s4      functional_logic   T5 rate code 0001 (divide by 4): slave received ['0xc0', '0x35'] expected ['0xc1', '0x35']
+   s5      pass               
+   s6      pass               
+   s7      functional_logic   T5 rate code 0001 (divide by 4): slave received ['0xc0', '0x35'] expected ['0xc1', '0x35']
+   s8      pass               
+   s9      functional_logic   T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)
+done -> runs/haiku_fmt_spi_master_prose/results.jsonl

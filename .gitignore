@@ -11,3 +11,12 @@ runs/checks/*.sv
 results.xml
 *.vcd
 *.fst
+
+# CVDP dataset copy (re-download from huggingface.co/datasets/nvidia/cvdp-benchmark-dataset)
+external/cvdp/*.jsonl
+# CVDP screen work dirs
+runs/**/sim_*
+# RTLLM clone (re-download: git clone https://github.com/hkust-zhiyao/RTLLM external/rtllm)
+external/rtllm/
+# slide build dependencies
+node_modules/

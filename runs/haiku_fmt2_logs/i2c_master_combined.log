@@ -1,0 +1,22 @@
+[haiku_fmt2_i2c_master_combined] i2c_master combined sv claude-haiku-5-5 x20
+   s0      pass               
+   s1      pass               
+   s2      compile            %Error: runs/haiku_fmt2_i2c_master_combined/designs/i2c_master__combined__sv__claude-haiku
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      pass               
+   s8      pass               
+   s9      functional_logic   T3 address: SCL period 17 cycles, expected 32..52 (clk cycle 344, P=8)
+   s10     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s11     functional_logic   T8 write data byte 1: STOP: SDA rose 1 cycles after SCL rose, minimum 8 (clk cycle 8294, P
+   s12     pass               
+   s13     pass               
+   s14     pass               
+   s15     compile            %Error: runs/haiku_fmt2_i2c_master_combined/designs/i2c_master__combined__sv__claude-haiku
+   s16     pass               
+   s17     pass               
+   s18     pass               
+   s19     pass               
+done -> runs/haiku_fmt2_i2c_master_combined/results.jsonl

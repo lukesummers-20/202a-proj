@@ -1,0 +1,218 @@
+{
+"f4a9b5ce": [
+"fail",
+"T1: bus lines not released after reset"
+],
+"f6917639": [
+"fail",
+"T3: SR=0x01 right after the command, expected TIP=1 IF=0"
+],
+"2eb9743c": [
+"fail",
+"T1: bus lines not released after reset"
+],
+"33061a82": [
+"fail",
+"T3 address: IF not set (command did not complete), SR=0x02"
+],
+"cd59f591": [
+"fail",
+"T3: SR=0x00 right after the command, expected TIP=1 IF=0"
+],
+"efff89c2": [
+"fail",
+"T3 address: IF not set (command did not complete), SR=0x42"
+],
+"3c916aa2": [
+"fail",
+"T1: bus lines not released after reset"
+],
+"afce6eed": [
+"fail",
+"T1: bus lines not released after reset"
+],
+"e76537db": [
+"fail",
+"T3: SR=0xC1 right after the command, expected TIP=1 IF=0"
+],
+"4c9e87f4": [
+"fail",
+"T3 address: START: SCL fell 1 cycles after SDA fell, minimum 8 (clk cycle 289, P=8)"
+],
+"be013738": [
+"fail",
+"T2 SR after a command written while disabled: register 4 = 0x01 expected 0x00 (mask 0xFF)"
+],
+"71653cbf": [
+"fail",
+"T3 address: IF not set (command did not complete), SR=0x02"
+],
+"ca63b261": [
+"fail",
+"T3: SCL not held low between commands"
+],
+"1727f53d": [
+"fail",
+"T3: SR=0x00 right after the command, expected TIP=1 IF=0"
+],
+"cf3307c2": [
+"fail",
+"T1 PRER low reset value: register 0 = 0x00 expected 0xFF (mask 0xFF)"
+],
+"5ac359d2": [
+"fail",
+"T3: SR=0x00 right after the command, expected TIP=1 IF=0"
+],
+"780ac198": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"03600765": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"4bca60ab": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"b5b78113": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"cfa6d3a9": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"b7815c2a": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"ea83e6e6": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"c80db260": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"4a327def": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"5645a213": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"1ce0e884": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"5018374f": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"d7580558": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 20 sck_o edges, expected 16 for 1 byte(s)"
+],
+"13d15c98": [
+"fail",
+"T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)"
+],
+"7f4aad6c": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 21 sck_o edges, expected 16 for 1 byte(s)"
+],
+"11975f77": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)"
+],
+"c1561b9d": [
+"fail",
+"T2[0] byte 0x55: TX frame 0: bit 2 of the frame is not held for exactly 64 clk cycles (txd_o changes 128 cycles after the start of the start bit)"
+],
+"ace2ae0b": [
+"fail",
+"T2[0] byte 0x55: TX frame 0: stop bit is 0 (framing error)"
+],
+"417592d2": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 14 sck_o edges, expected 16 for 1 byte(s)"
+],
+"63e91956": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)"
+],
+"398fabfc": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 21 sck_o edges, expected 16 for 1 byte(s)"
+],
+"4ba7ae52": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)"
+],
+"60fe26df": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 15 sck_o edges, expected 16 for 1 byte(s)"
+],
+"b27b3f6b": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)"
+],
+"fa4e9394": [
+"tool_error",
+"combinational loop: Verilator DIDNOTCONVERGE at runtime"
+],
+"8345892c": [
+"fail",
+"T1 SPSR reset value: register 1 = 0xA0 expected 0x05 (mask 0xFF)"
+],
+"8294a687": [
+"fail",
+"T2 SPCR read back: register 0 = 0x10 expected 0x3D (mask 0xFF)"
+],
+"0ee13047": [
+"tool_error",
+"combinational loop: Verilator DIDNOTCONVERGE at runtime"
+],
+"10d76a91": [
+"fail",
+"T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)"
+],
+"26484f0f": [
+"fail",
+"T1 SPSR reset value: register 1 = 0xA0 expected 0x05 (mask 0xFF)"
+],
+"a055a677": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"624c4800": [
+"fail",
+"T2 write 4: device address (write) not acknowledged"
+],
+"4f72d39a": [
+"fail",
+"T3: SR=0x00 right after the command, expected TIP=1 IF=0"
+],
+"8c9386e5": [
+"fail",
+"T1 PRER low reset value: no ack_o for a bus cycle (address 0)"
+],
+"27397786": [
+"fail",
+"T3 CPOL=0 CPHA=0: saw 21 sck_o edges, expected 16 for 1 byte(s)"
+],
+"15d69210": [
+"fail",
+"T3 CPOL=0 CPHA=0 status after reading: register 1 = 0x84 expected 0x85 (mask 0xFF)"
+],
+"0f12dd4a": [
+"fail",
+"T2 SR after a command written while disabled: register 4 = 0x42 expected 0x00 (mask 0xFF)"
+],
+"1e7a1379": [
+"fail",
+"T1: bus lines not released after reset"
+]
+}

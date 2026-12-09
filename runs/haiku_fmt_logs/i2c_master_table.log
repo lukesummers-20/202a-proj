@@ -1,0 +1,12 @@
+[haiku_fmt_i2c_master_table] i2c_master table sv claude-haiku-5-5 x10
+   s0      pass               
+   s1      functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s2      functional_logic   T3 address: SCL period 16 cycles, expected 32..52 (clk cycle 342, P=8)
+   s3      functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s4      pass               
+   s5      pass               
+   s6      functional_logic   T8 read read byte 1: STOP: SDA rose 2 cycles after SCL rose, minimum 8 (clk cycle 9689, P=
+   s7      functional_logic   T9 PRER=0x0103 address: SCL high for 80 cycles, minimum 260 (clk cycle 13938, P=260)
+   s8      pass               
+   s9      pass               
+done -> runs/haiku_fmt_i2c_master_table/results.jsonl

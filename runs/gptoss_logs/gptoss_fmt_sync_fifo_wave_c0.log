@@ -1,0 +1,12 @@
+[gptoss_fmt_sync_fifo_wave_c0] sync_fifo wave sv openai/gpt-oss-120b x10
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      compile            %Error: runs/gptoss_fmt_sync_fifo_wave_c0/designs/sync_fifo__wave__sv__openai_gpt-oss-120b
+   s8      pass               
+   s9      pass               
+done -> runs/gptoss_fmt_sync_fifo_wave_c0/results.jsonl

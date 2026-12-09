@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'/private/tmp/claude-501/s/295853787553/scratchpad/rca2_rest/tools')
+from patch import patch
+patch('h_spi_master_combined_s4',[(171,'mosi_o <=','if (!cpha) mosi_o <='),(167,None,'          if (cpha && ecnt_q==4\'d0) mosi_o <= txs_q[7];')])
+patch('h_spi_master_combined_s6',[(199,'mosi_o   <=','if (!cpha) mosi_o   <=')])
+patch('h_spi_master_combined_s10',[(191,'mosi_o <=','if (!cpha) mosi_o <=')])
+patch('h_spi_master_combined_s17',[(204,'mosi_o <=','if (!cpha) mosi_o <=')])
+patch('h_spi_master_prose_s6',[(233,'mosi_o <=','if (!cpha) mosi_o <=')])
+patch('h_spi_master_prose_s10',[(237,'mosi_r <=','if (!spcr.cpha) mosi_r <='),(216,None,'          if (spcr.cpha && ecnt==4\'d0) mosi_r <= txsh[7];')])
+patch('h_spi_master_table_s1',[(273,'mosi_r <=','if (!cpha) mosi_r <=')])
+patch('h_spi_master_table_s15',[(199,'if (!ebit[0] && (ebit != 4\'d0))','if (!ebit[0])'),(213,'tx_sh  <= {wmem[wrp][6:0], 1\'b0};','tx_sh  <= spcr[2] ? wmem[wrp] : {wmem[wrp][6:0], 1\'b0};'),(214,'mosi_o <=','if (!spcr[2]) mosi_o <=')])

@@ -1,0 +1,7 @@
+[gptoss_screen_spi_master] spi_master prose sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_screen_spi_master/designs/spi_master__prose__sv__openai_gpt-oss-120b/s
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_screen_spi_master/designs/spi_master__prose__sv__openai_gpt
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_screen_spi_master/designs/spi_master__prose__sv__openai_gpt
+   s3      compile            %Error: runs/gptoss_screen_spi_master/designs/spi_master__prose__sv__openai_gpt-oss-120b/s
+   s4      compile            %Error: runs/gptoss_screen_spi_master/designs/spi_master__prose__sv__openai_gpt-oss-120b/s
+done -> runs/gptoss_screen_spi_master/results.jsonl

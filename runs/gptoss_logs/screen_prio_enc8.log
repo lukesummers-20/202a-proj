@@ -1,0 +1,7 @@
+[gptoss_screen_prio_enc8] prio_enc8 prose sv openai/gpt-oss-120b x5
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+done -> runs/gptoss_screen_prio_enc8/results.jsonl

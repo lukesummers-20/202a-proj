@@ -1,0 +1,47 @@
+[cvdp_screen2] 35 generations to request from claude-haiku-5-5
+[cvdp_screen2] 35 designs to simulate
+   hill_cipher_0001                                 claude-haiku-5-5   s1 pass          
+   hill_cipher_0001                                 claude-haiku-5-5   s4 pass          
+   hill_cipher_0001                                 claude-haiku-5-5   s2 pass          
+   set_bit_calculator_0001                          claude-haiku-5-5   s0 pass          
+   hill_cipher_0001                                 claude-haiku-5-5   s0 pass          
+   hill_cipher_0001                                 claude-haiku-5-5   s3 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s2 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s1 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s0 pass          
+   set_bit_calculator_0001                          claude-haiku-5-5   s2 pass          
+   set_bit_calculator_0001                          claude-haiku-5-5   s3 pass          
+   set_bit_calculator_0001                          claude-haiku-5-5   s1 pass          
+   set_bit_calculator_0001                          claude-haiku-5-5   s4 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s4 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s3 pass          
+   secure_read_write_register_bank_0001             claude-haiku-5-5   s1 pass          
+   secure_read_write_register_bank_0001             claude-haiku-5-5   s2 pass          
+   secure_read_write_register_bank_0001             claude-haiku-5-5   s3 pass          
+   sorter_0001                                      claude-haiku-5-5   s4 pass          
+   sorter_0001                                      claude-haiku-5-5   s0 pass          
+   sorter_0001                                      claude-haiku-5-5   s2 pass          
+   sorter_0001                                      claude-haiku-5-5   s1 pass          
+   secure_read_write_register_bank_0001             claude-haiku-5-5   s4 pass          
+   secure_read_write_register_bank_0001             claude-haiku-5-5   s0 pass          
+   sorter_0001                                      claude-haiku-5-5   s3 pass          
+   packet_controller_0001                           claude-haiku-5-5   s4 pass          
+   packet_controller_0001                           claude-haiku-5-5   s0 pass          
+   packet_controller_0001                           claude-haiku-5-5   s3 pass          
+   packet_controller_0001                           claude-haiku-5-5   s2 pass          
+   packet_controller_0001                           claude-haiku-5-5   s1 pass          
+   prbs_gen_0003                                    claude-haiku-5-5   s1 pass          
+   prbs_gen_0003                                    claude-haiku-5-5   s0 pass          
+   prbs_gen_0003                                    claude-haiku-5-5   s3 pass          
+   prbs_gen_0003                                    claude-haiku-5-5   s2 pass          
+   prbs_gen_0003                                    claude-haiku-5-5   s4 pass          
+
+problem                                            diff     haiku-5-5
+events_to_apb_0001                                 easy           5/5
+set_bit_calculator_0001                            easy           5/5
+sorter_0001                                        easy           5/5
+hill_cipher_0001                                   medium         5/5
+packet_controller_0001                             medium         5/5
+prbs_gen_0003                                      medium         5/5
+secure_read_write_register_bank_0001               medium         5/5
+claude-haiku-5-5: 35/35 pass, 52740 in / 104546 out tokens

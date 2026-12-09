@@ -1,0 +1,7 @@
+[gptoss_screen_i2c_slave] i2c_slave prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2 write 4: device address (write) not acknowledged
+   s1      functional_logic   T2 write 4: device address (write) not acknowledged
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_screen_i2c_slave/designs/i2c_slave__prose__sv__openai_gpt-o
+   s3      functional_logic   T2 write 4: device address (write) not acknowledged
+   s4      functional_logic   T2 write 4: device address (write) not acknowledged
+done -> runs/gptoss_screen_i2c_slave/results.jsonl

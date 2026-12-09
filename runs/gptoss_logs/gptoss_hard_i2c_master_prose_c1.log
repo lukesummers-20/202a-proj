@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_prose_c1] i2c_master prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3: SR=0x63 after START + address, expected 0x41
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_prose_c1/designs/i2c_master__prose__sv__ope
+   s2      functional_reset   T1 PRER low reset value: ack_o still 1 after the bus cycle ended
+   s3      functional_logic   T2 CTR read back: register 2 = 0x02 expected 0x40 (mask 0xC0)
+   s4      functional_logic   T3 address: START: SDA fell 1 cycles after SCL rose, minimum 8 (clk cycle 65557, P=8)
+done -> runs/gptoss_hard_i2c_master_prose_c1/results.jsonl

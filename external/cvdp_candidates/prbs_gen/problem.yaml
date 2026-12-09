@@ -1,0 +1,45 @@
+id: prbs_gen
+class: datapath       # combinational | fsm | datapath
+source: cvdp          # own | cvdp | rtllm
+cvdp_id: cvdp_copilot_prbs_gen_0003
+title: Parallel PRBS generator / checker (LFSR, WIDTH bits per clock)
+module: cvdp_prbs_gen
+top_for_sim: cvdp_prbs_gen
+formats: [prose]
+params:               # CVDP names and defaults; the CVDP test_runner overrides them per build
+  - {name: CHECK_MODE,  default: 0}
+  - {name: POLY_LENGTH, default: 31}
+  - {name: POLY_TAP,    default: 3}
+  - {name: WIDTH,       default: 16}
+param_sweep:          # CVDP test_runner.py: full cross product, 54 builds
+  CHECK_MODE:  [0, 1]
+  POLY_LENGTH: [7, 23, 31]
+  POLY_TAP:    [1, 3, 5]
+  WIDTH:       [8, 16, 32]
+ports:
+  - {name: clk,      dir: input,  width: 1}
+  - {name: rst,      dir: input,  width: 1}
+  - {name: data_in,  dir: input,  width: WIDTH}
+  - {name: data_out, dir: output, width: WIDTH}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Single clock, rising edge. rst is synchronous and active high: on a rising edge with rst=1 every LFSR stage becomes 1 and data_out becomes all ones."
+  - "The LFSR has POLY_LENGTH stages numbered 1..POLY_LENGTH. One step: f = stage[POLY_TAP] XOR stage[POLY_LENGTH]; then stage[k] takes the old stage[k-1] for k = 2..POLY_LENGTH and stage[1] takes the inserted bit."
+  - "On every rising edge with rst=0 the design performs WIDTH steps, numbered 0..WIDTH-1, in order; step 0 starts from the stored register, step i+1 from the result of step i. The register stores the result of step WIDTH-1."
+  - "Generator mode (CHECK_MODE=0): the inserted bit of step i is f_i, and data_out[i] becomes f_i. The environment holds data_in at 0; the design may ignore it."
+  - "Checker mode (CHECK_MODE=1): the inserted bit of step i is data_in[i] (the register is loaded from the incoming data, not from its own feedback), and data_out[i] becomes f_i XOR data_in[i]."
+  - "data_out is registered: it changes only on a rising clock edge and shows the result for the inputs and register contents sampled at that edge (one cycle of latency)."
+  - "Generator mode after reset is released: the first edge with rst=0 produces steps 0..WIDTH-1 of the sequence seeded with all ones, the next edge steps WIDTH..2*WIDTH-1, and so on; bit i of each output word is the earlier-in-time bit for smaller i (bit 0 first)."
+  - "Checker mode: if data_in carries, from the first edge after reset is released, the same words a generator with the same parameters would output, data_out is 0 on every cycle after the first; a word that differs from the expected one gives a non-zero data_out one cycle later."
+  - "Parameters must keep the names CHECK_MODE, POLY_LENGTH, POLY_TAP, WIDTH (the test reads them from the DUT and overrides them at build time). 1 <= POLY_TAP <= POLY_LENGTH; WIDTH may be larger than POLY_LENGTH (e.g. WIDTH=32, POLY_LENGTH=7)."
+spec_fixes:     # defects in the CVDP prompt and how each was resolved
+  - "Stage numbering and shift direction were not defined ('shifting right and inserting the XORed bit at the MSB', taps 'at positions POLY_TAP and POLY_LENGTH'). Resolved as the test's Python model does: stages 1..POLY_LENGTH, new bit enters stage 1, contents move towards stage POLY_LENGTH, feedback from stages POLY_TAP and POLY_LENGTH. All 5 Haiku samples in the screen shifted the other way and failed at cycle 0."
+  - "Which output bit belongs to which step was not stated. Resolved: data_out[i] is step i, step 0 first."
+  - "Checker mode said only 'loads incoming data into PRBS registers'. Resolved: the bit inserted at stage 1 in step i is data_in[i]; the expected bit is still stage[POLY_TAP] XOR stage[POLY_LENGTH]."
+  - "'data_out is set to all ones (1)' on reset and 'data_in [WIDTH-1]' were loosely written. Resolved: every bit of data_out is 1 while in reset; both buses are WIDTH bits, [WIDTH-1:0]."
+  - "Generator-mode use of data_in was contradictory ('tied to 0' / 'expected to be all 0'). Resolved: the environment drives 0 and the design may ignore the input, so it is not tested."
+  - "'POLY_TAP: integer parameter or array' - only a single integer tap is used."
+  - "Boilerplate removed: LFSR/PRBS background, 'ensure the design is robust, well-documented, and thoroughly tested'."
+test_notes:
+  - "The CVDP test does not distinguish a checker that loads data_in into the register from one that free-runs its own LFSR: it only feeds the correct sequence and then one wrong word. A testbench for this pipeline should add a case that does (e.g. correct data after an error burst must return data_out to 0 once POLY_LENGTH good bits have been loaded, or start the stream at an offset)."
+  - "The CVDP test reads the parameters as dut.CHECK_MODE etc.; that works on Icarus and may need care on Verilator."
+  - "cocotb samples data_out right after RisingEdge, i.e. the value registered at the previous edge."

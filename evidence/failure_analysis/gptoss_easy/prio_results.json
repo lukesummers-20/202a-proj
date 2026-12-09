@@ -1,0 +1,1058 @@
+[
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s0",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s1",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s5",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s6",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: valid=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s7",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c0_s8",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c1_s9",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c2_s2",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c2_s5",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: valid=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c2_s6",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c2_s7",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_combined_c2_s9",
+  "format": "combined",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c0_s0",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c0_s2",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c0_s4",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c0_s6",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c0_s8",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c1_s5",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c1_s9",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c2_s7",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_prose_c2_s8",
+  "format": "prose",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c0_s1",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c0_s3",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c0_s4",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c0_s6",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c0_s7",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s1",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s2",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s5",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s7",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s8",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: valid=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c1_s9",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c2_s1",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c2_s4",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_table_c2_s5",
+  "format": "table",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c0_s1",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c0_s5",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c0_s7",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c0_s8",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c0_s9",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c1_s0",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c1_s4",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c1_s7",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c1_s9",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c2_s1",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c2_s2",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c2_s4",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_prio_enc8_wave_c2_s9",
+  "format": "wave",
+  "nlit": 7,
+  "orig": "req=0x02: idx=0 expected 1",
+  "q_verilator": [
+   "pass",
+   null
+  ],
+  "q_icarus": [
+   "pass",
+   null
+  ],
+  "casex_verilator": [
+   "pass",
+   null
+  ],
+  "casex_icarus": [
+   "pass",
+   null
+  ]
+ }
+]

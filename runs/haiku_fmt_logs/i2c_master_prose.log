@@ -1,0 +1,12 @@
+[haiku_fmt_i2c_master_prose] i2c_master prose sv claude-haiku-5-5 x10
+   s0      functional_logic   T3 write transfer: bus activity ['S', ('A', 162, 0), ('W', 0, 0), ('W', 255, 0), ('W', 165
+   s1      compile            %Error: runs/haiku_fmt_i2c_master_prose/designs/i2c_master__prose__sv__claude-haiku-5-5/s1
+   s2      pass               
+   s3      functional_logic   T3: SCL not held low between commands
+   s4      functional_logic   T9 PRER=0x0103 address: SCL high for 80 cycles, minimum 260 (clk cycle 14197, P=260)
+   s5      pass               
+   s6      pass               
+   s7      functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s8      pass               
+   s9      pass               
+done -> runs/haiku_fmt_i2c_master_prose/results.jsonl

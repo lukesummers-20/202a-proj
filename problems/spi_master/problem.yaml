@@ -1,0 +1,43 @@
+id: spi_master
+class: fsm            # combinational | fsm | datapath
+source: opencores     # own | cvdp | rtllm | opencores
+origin: "OpenCores simple_spi (Richard Herveille; permissive notice in file headers), github.com/freecores/simple_spi @ 61c39a5; see ref.v header"
+title: SPI master with 4 registers on an 8-bit bus, two 4-entry FIFOs, 4 SPI modes, programmable clock divider, interrupt
+module: spi_master
+top_for_sim: spi_master
+multi_module: true    # the model may add helper modules in the same file (prompts/system_multi.txt)
+formats: [prose, table, wave, combined]
+ref_lint_waived: [SYNCASYNCNET]   # warnings of the OpenCores source, kept as published
+ports:
+  - {name: clk_i,  dir: input,  width: 1}
+  - {name: rst_i,  dir: input,  width: 1}
+  - {name: cyc_i,  dir: input,  width: 1}
+  - {name: stb_i,  dir: input,  width: 1}
+  - {name: adr_i,  dir: input,  width: 2}
+  - {name: we_i,   dir: input,  width: 1}
+  - {name: dat_i,  dir: input,  width: 8}
+  - {name: dat_o,  dir: output, width: 8}
+  - {name: ack_o,  dir: output, width: 1}
+  - {name: inta_o, dir: output, width: 1}
+  - {name: sck_o,  dir: output, width: 1}
+  - {name: mosi_o, dir: output, width: 1}
+  - {name: miso_i, dir: input,  width: 1}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Bus: an access is cyc_i & stb_i; ack_o is 1 for exactly one cycle per access, the cycle after the access is first sampled; dat_o valid with ack_o; each access takes effect exactly once."
+  - "Registers: 0 SPCR (reset 0x10; bit 4 always reads 1), 1 SPSR (reset 0x05), 2 SPDR (write = push write FIFO, read = pop read FIFO), 3 SPER (reset 0x00, all bits stored)."
+  - "SPCR: 7 SPIE, 6 SPE, 5 reserved (stored), 4 MSTR (always 1), 3 CPOL, 2 CPHA, 1:0 SPR. SPER: 7:6 ICNT, 5:2 reserved (stored), 1:0 ESPR."
+  - "SPSR: 7 SPIF, 6 WCOL, 5:4 read 0, 3 WFFULL, 2 WFEMPTY, 1 RFFULL, 0 RFEMPTY. Writing 1 to bit 7 / bit 6 clears SPIF / WCOL; other written bits ignored."
+  - "Clock divider code {ESPR, SPR} -> clk cycles per SCK period: 0000 2, 0001 4, 0010 8, 0011 32, 0100 64, 0101 16, 0110 128, 0111 256, 1000 512, 1001 1024, 1010 2048, 1011 4096; 11xx reserved."
+  - "Transfer: when enabled and the write FIFO is not empty a byte is removed from it and sent MSB first with 8 SCK pulses; every interval between consecutive SCK edges of a byte is exactly half the period; SCK idles at CPOL."
+  - "CPHA=0: mosi_o valid before the leading edge, changes at trailing edges; slave data sampled while stable from leading to trailing edge. CPHA=1: mosi_o changes at leading edges, valid at trailing edges; slave data stable from just after a leading edge until the next leading edge."
+  - "The byte received during a transfer is pushed into the read FIFO when the transfer completes (no later than half a period + 4 cycles after the last SCK edge)."
+  - "SPIF is set when ICNT+1 transfers have completed since enabling or since SPIF was last set; inta_o = SPIF & SPIE (may lag by a cycle)."
+  - "WCOL is set by a write to SPDR while the write FIFO is full (FIFO contents then unspecified until the core is disabled)."
+  - "SPE=0: both FIFOs emptied, SPIF and WCOL cleared, transfer aborted, transfer counter restarted, sck_o = 0, writes to SPDR ignored. After SPE is set sck_o is at CPOL within 2 cycles."
+  - "A byte written while the core is idle and enabled leaves the write FIFO within 4 cycles of the bus acknowledge."
+  - "Asynchronous active-low reset: SPCR=0x10, SPER=0x00, hence disabled state."
+spec_fixes:
+  - "The datasheet's divider table does not match the RTL (codes 0010, 0100, 0101 differ); the spec gives the RTL's actual table, which the testbench measures."
+  - "Read-FIFO overrun, reading SPDR while the read FIFO is empty, the FIFO contents after a write collision, mosi_o between transfers and rate codes 11xx are unspecified and untested (the RTL's behaviour there is incidental)."
+  - "The software rules the datasheet leaves implicit are stated as guarantees: CPOL, CPHA, the rate code and ICNT change only while SPE = 0."
+  - "The datasheet says SPE=0 resets the FIFOs; the RTL also clears SPIF/WCOL and drives sck_o low, and ignores SPDR writes while disabled only by flushing: stated explicitly."

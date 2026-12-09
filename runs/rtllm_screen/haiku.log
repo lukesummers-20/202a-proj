@@ -1,0 +1,287 @@
+[rtllm_screen] 235 generations to request from claude-haiku-5-5
+[rtllm_screen] 235 designs to simulate
+   JC_counter               claude-haiku-5-5   s4 pass          
+   JC_counter               claude-haiku-5-5   s0 pass          
+   LFSR                     claude-haiku-5-5   s0 pass          
+   JC_counter               claude-haiku-5-5   s1 pass          
+   LFSR                     claude-haiku-5-5   s1 pass          
+   LFSR                     claude-haiku-5-5   s2 pass          
+   JC_counter               claude-haiku-5-5   s3 pass          
+   JC_counter               claude-haiku-5-5   s2 pass          
+   LFSR                     claude-haiku-5-5   s3 pass          
+   LFSR                     claude-haiku-5-5   s4 pass          
+   RAM                      claude-haiku-5-5   s0 pass          
+   LIFObuffer               claude-haiku-5-5   s4 pass          
+   LIFObuffer               claude-haiku-5-5   s1 pass          
+   LIFObuffer               claude-haiku-5-5   s0 pass          
+   LIFObuffer               claude-haiku-5-5   s2 pass          
+   LIFObuffer               claude-haiku-5-5   s3 pass          
+   ROM                      claude-haiku-5-5   s0 pass          
+   ROM                      claude-haiku-5-5   s2 pass          
+   ROM                      claude-haiku-5-5   s1 pass          
+   ROM                      claude-haiku-5-5   s3 pass          
+   RAM                      claude-haiku-5-5   s1 pass          
+   RAM                      claude-haiku-5-5   s2 pass          
+   ROM                      claude-haiku-5-5   s4 pass          
+   RAM                      claude-haiku-5-5   s4 pass          
+   accu                     claude-haiku-5-5   s1 pass          
+   RAM                      claude-haiku-5-5   s3 pass          
+   adder_16bit              claude-haiku-5-5   s0 pass          
+   accu                     claude-haiku-5-5   s0 pass          
+   accu                     claude-haiku-5-5   s3 pass          
+   accu                     claude-haiku-5-5   s2 pass          
+   accu                     claude-haiku-5-5   s4 pass          
+   adder_16bit              claude-haiku-5-5   s1 pass          
+   adder_16bit              claude-haiku-5-5   s2 pass          
+   adder_16bit              claude-haiku-5-5   s3 pass          
+   adder_16bit              claude-haiku-5-5   s4 pass          
+   adder_8bit               claude-haiku-5-5   s0 pass          
+   adder_8bit               claude-haiku-5-5   s1 pass          
+   adder_8bit               claude-haiku-5-5   s2 pass          
+   adder_8bit               claude-haiku-5-5   s4 pass          
+   adder_8bit               claude-haiku-5-5   s3 pass          
+   adder_bcd                claude-haiku-5-5   s0 pass          
+   adder_bcd                claude-haiku-5-5   s1 pass          
+   adder_bcd                claude-haiku-5-5   s3 pass          
+   adder_bcd                claude-haiku-5-5   s4 pass          
+   adder_bcd                claude-haiku-5-5   s2 pass          
+   adder_pipe_64bit         claude-haiku-5-5   s2 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_32bit              claude-haiku-5-5   s0 pass          
+   adder_pipe_64bit         claude-haiku-5-5   s1 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_32bit              claude-haiku-5-5   s2 pass          
+   adder_pipe_64bit         claude-haiku-5-5   s0 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_pipe_64bit         claude-haiku-5-5   s3 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_pipe_64bit         claude-haiku-5-5   s4 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_32bit              claude-haiku-5-5   s3 pass          
+   adder_32bit              claude-haiku-5-5   s1 fail          ===========Test completed with          33 /100 failures===========
+   alu                      claude-haiku-5-5   s0 pass          
+   alu                      claude-haiku-5-5   s1 pass          
+   alu                      claude-haiku-5-5   s2 pass          
+   alu                      claude-haiku-5-5   s3 pass          
+   alu                      claude-haiku-5-5   s4 pass          
+   asyn_fifo                claude-haiku-5-5   s0 compile_error candidate.v:83: error: Unable to bind wire/reg/memory `rptr_gray_sync_src' in `asyn_fifo_tb.dut'
+   asyn_fifo                claude-haiku-5-5   s2 fail          ===========Error===========
+   barrel_shifter           claude-haiku-5-5   s1 pass          
+   asyn_fifo                claude-haiku-5-5   s1 fail          ===========Error===========
+   barrel_shifter           claude-haiku-5-5   s2 pass          
+   barrel_shifter           claude-haiku-5-5   s0 pass          
+   calendar                 claude-haiku-5-5   s1 pass          
+   calendar                 claude-haiku-5-5   s3 pass          
+   calendar                 claude-haiku-5-5   s2 pass          
+   asyn_fifo                claude-haiku-5-5   s4 fail          ===========Error===========
+   calendar                 claude-haiku-5-5   s0 pass          
+   barrel_shifter           claude-haiku-5-5   s4 pass          
+   comparator_3bit          claude-haiku-5-5   s0 pass          
+   comparator_3bit          claude-haiku-5-5   s1 pass          
+   barrel_shifter           claude-haiku-5-5   s3 pass          
+   comparator_3bit          claude-haiku-5-5   s4 pass          
+   comparator_3bit          claude-haiku-5-5   s2 pass          
+   adder_32bit              claude-haiku-5-5   s4 pass          
+   comparator_3bit          claude-haiku-5-5   s3 pass          
+   comparator_4bit          claude-haiku-5-5   s2 pass          
+   comparator_4bit          claude-haiku-5-5   s1 pass          
+   comparator_4bit          claude-haiku-5-5   s0 pass          
+   comparator_4bit          claude-haiku-5-5   s3 pass          
+   counter_12               claude-haiku-5-5   s0 pass          
+   comparator_4bit          claude-haiku-5-5   s4 pass          
+   calendar                 claude-haiku-5-5   s4 pass          
+   counter_12               claude-haiku-5-5   s2 pass          
+   asyn_fifo                claude-haiku-5-5   s3 fail          ===========Error===========
+   counter_12               claude-haiku-5-5   s3 pass          
+   counter_12               claude-haiku-5-5   s4 pass          
+   edge_detect              claude-haiku-5-5   s1 pass          
+   counter_12               claude-haiku-5-5   s1 pass          
+   edge_detect              claude-haiku-5-5   s0 pass          
+   edge_detect              claude-haiku-5-5   s2 pass          
+   edge_detect              claude-haiku-5-5   s3 pass          
+   div_16bit                claude-haiku-5-5   s1 pass          
+   edge_detect              claude-haiku-5-5   s4 pass          
+   div_16bit                claude-haiku-5-5   s3 pass          
+   div_16bit                claude-haiku-5-5   s2 pass          
+   div_16bit                claude-haiku-5-5   s0 pass          
+   div_16bit                claude-haiku-5-5   s4 pass          
+   fixed_point_adder        claude-haiku-5-5   s0 pass          
+   fixed_point_adder        claude-haiku-5-5   s1 pass          
+   fixed_point_adder        claude-haiku-5-5   s3 pass          
+   fixed_point_adder        claude-haiku-5-5   s4 pass          
+   fixed_point_adder        claude-haiku-5-5   s2 pass          
+   fixed_point_substractor  claude-haiku-5-5   s2 pass          
+   fixed_point_substractor  claude-haiku-5-5   s0 pass          
+   fixed_point_substractor  claude-haiku-5-5   s1 pass          
+   fixed_point_substractor  claude-haiku-5-5   s3 pass          
+   fixed_point_substractor  claude-haiku-5-5   s4 pass          
+   freq_div                 claude-haiku-5-5   s0 pass          
+   freq_div                 claude-haiku-5-5   s1 pass          
+   freq_div                 claude-haiku-5-5   s2 pass          
+   freq_div                 claude-haiku-5-5   s3 pass          
+   freq_div                 claude-haiku-5-5   s4 pass          
+   freq_divbyeven           claude-haiku-5-5   s0 pass          
+   freq_divbyeven           claude-haiku-5-5   s1 pass          
+   float_multi              claude-haiku-5-5   s2 pass          
+   freq_divbyeven           claude-haiku-5-5   s2 pass          
+   freq_divbyeven           claude-haiku-5-5   s4 pass          
+   freq_divbyeven           claude-haiku-5-5   s3 pass          
+   float_multi              claude-haiku-5-5   s3 pass          
+   float_multi              claude-haiku-5-5   s1 pass          
+   float_multi              claude-haiku-5-5   s0 pass          
+   freq_divbyodd            claude-haiku-5-5   s0 pass          
+   float_multi              claude-haiku-5-5   s4 pass          
+   freq_divbyodd            claude-haiku-5-5   s1 pass          
+   freq_divbyodd            claude-haiku-5-5   s2 pass          
+   freq_divbyodd            claude-haiku-5-5   s3 fail          Failed at          4: clk=0, clk_div=0 (expected           1)
+   freq_divbyodd            claude-haiku-5-5   s4 fail          Failed at          4: clk=0, clk_div=0 (expected           1)
+   fsm                      claude-haiku-5-5   s0 pass          
+   freq_divbyfrac           claude-haiku-5-5   s2 fail          Failed at          6: clk=1, clk_div=1 (expected           0)
+   freq_divbyfrac           claude-haiku-5-5   s1 fail          Failed at          2: clk=1, clk_div=0 (expected           1)
+   fsm                      claude-haiku-5-5   s1 pass          
+   fsm                      claude-haiku-5-5   s2 pass          
+   instr_reg                claude-haiku-5-5   s1 pass          
+   freq_divbyfrac           claude-haiku-5-5   s3 fail          Failed at          0: clk=1, clk_div=0 (expected           1)
+   instr_reg                claude-haiku-5-5   s2 pass          
+   instr_reg                claude-haiku-5-5   s0 pass          
+   instr_reg                claude-haiku-5-5   s3 pass          
+   instr_reg                claude-haiku-5-5   s4 pass          
+   fsm                      claude-haiku-5-5   s3 pass          
+   multi_8bit               claude-haiku-5-5   s0 pass          
+   fsm                      claude-haiku-5-5   s4 pass          
+   multi_8bit               claude-haiku-5-5   s1 pass          
+   multi_8bit               claude-haiku-5-5   s2 pass          
+   multi_8bit               claude-haiku-5-5   s3 pass          
+   multi_16bit              claude-haiku-5-5   s0 pass          
+   multi_8bit               claude-haiku-5-5   s4 pass          
+   multi_16bit              claude-haiku-5-5   s4 pass          
+   multi_16bit              claude-haiku-5-5   s2 pass          
+   multi_16bit              claude-haiku-5-5   s1 pass          
+   multi_16bit              claude-haiku-5-5   s3 pass          
+   freq_divbyfrac           claude-haiku-5-5   s0 fail          Failed at          0: clk=1, clk_div=0 (expected           1)
+   multi_booth_8bit         claude-haiku-5-5   s3 pass          
+   multi_booth_8bit         claude-haiku-5-5   s0 pass          
+   multi_pipe_4bit          claude-haiku-5-5   s0 pass          
+   freq_divbyfrac           claude-haiku-5-5   s4 pass          
+   multi_pipe_4bit          claude-haiku-5-5   s1 pass          
+   multi_pipe_4bit          claude-haiku-5-5   s2 pass          
+   multi_booth_8bit         claude-haiku-5-5   s2 pass          
+   multi_booth_8bit         claude-haiku-5-5   s4 pass          
+   multi_pipe_4bit          claude-haiku-5-5   s3 pass          
+   multi_booth_8bit         claude-haiku-5-5   s1 pass          
+   multi_pipe_4bit          claude-haiku-5-5   s4 pass          
+   parallel2serial          claude-haiku-5-5   s0 pass          
+   multi_pipe_8bit          claude-haiku-5-5   s0 pass          
+   multi_pipe_8bit          claude-haiku-5-5   s1 pass          
+   pe                       claude-haiku-5-5   s0 pass          
+   multi_pipe_8bit          claude-haiku-5-5   s2 pass          
+   parallel2serial          claude-haiku-5-5   s1 pass          
+   multi_pipe_8bit          claude-haiku-5-5   s4 pass          
+   pe                       claude-haiku-5-5   s1 pass          
+   pe                       claude-haiku-5-5   s2 pass          
+   pe                       claude-haiku-5-5   s4 pass          
+   pe                       claude-haiku-5-5   s3 pass          
+   parallel2serial          claude-haiku-5-5   s2 fail          ===========Test completed with          97 /100 failures===========
+   multi_pipe_8bit          claude-haiku-5-5   s3 pass          
+   parallel2serial          claude-haiku-5-5   s3 pass          
+   parallel2serial          claude-haiku-5-5   s4 pass          
+   right_shifter            claude-haiku-5-5   s0 pass          
+   right_shifter            claude-haiku-5-5   s1 pass          
+   right_shifter            claude-haiku-5-5   s2 pass          
+   right_shifter            claude-haiku-5-5   s4 pass          
+   right_shifter            claude-haiku-5-5   s3 pass          
+   pulse_detect             claude-haiku-5-5   s1 fail          ===========Error===========
+   pulse_detect             claude-haiku-5-5   s0 fail          ===========Error===========
+   pulse_detect             claude-haiku-5-5   s4 fail          ===========Error===========
+   sequence_detector        claude-haiku-5-5   s1 pass          
+   pulse_detect             claude-haiku-5-5   s2 fail          ===========Error===========
+   sequence_detector        claude-haiku-5-5   s3 pass          
+   sequence_detector        claude-haiku-5-5   s2 pass          
+   sequence_detector        claude-haiku-5-5   s0 pass          
+   pulse_detect             claude-haiku-5-5   s3 fail          ===========Error===========
+   sequence_detector        claude-haiku-5-5   s4 pass          
+   signal_generator         claude-haiku-5-5   s1 pass          
+   signal_generator         claude-haiku-5-5   s0 pass          
+   serial2parallel          claude-haiku-5-5   s1 pass          
+   serial2parallel          claude-haiku-5-5   s0 pass          
+   serial2parallel          claude-haiku-5-5   s3 pass          
+   signal_generator         claude-haiku-5-5   s2 pass          
+   signal_generator         claude-haiku-5-5   s4 pass          
+   square_wave              claude-haiku-5-5   s0 pass          
+   square_wave              claude-haiku-5-5   s1 pass          
+   signal_generator         claude-haiku-5-5   s3 pass          
+   square_wave              claude-haiku-5-5   s2 pass          
+   square_wave              claude-haiku-5-5   s3 pass          
+   sub_64bit                claude-haiku-5-5   s0 pass          
+   sub_64bit                claude-haiku-5-5   s1 pass          
+   square_wave              claude-haiku-5-5   s4 pass          
+   sub_64bit                claude-haiku-5-5   s2 pass          
+   sub_64bit                claude-haiku-5-5   s3 pass          
+   serial2parallel          claude-haiku-5-5   s2 pass          
+   sub_64bit                claude-haiku-5-5   s4 pass          
+   serial2parallel          claude-haiku-5-5   s4 pass          
+   synchronizer             claude-haiku-5-5   s2 pass          
+   synchronizer             claude-haiku-5-5   s0 pass          
+   synchronizer             claude-haiku-5-5   s4 pass          
+   synchronizer             claude-haiku-5-5   s1 pass          
+   synchronizer             claude-haiku-5-5   s3 pass          
+   up_down_counter          claude-haiku-5-5   s0 pass          
+   up_down_counter          claude-haiku-5-5   s1 pass          
+   up_down_counter          claude-haiku-5-5   s3 pass          
+   up_down_counter          claude-haiku-5-5   s2 pass          
+   up_down_counter          claude-haiku-5-5   s4 pass          
+   width_8to16              claude-haiku-5-5   s1 pass          
+   width_8to16              claude-haiku-5-5   s0 pass          
+   width_8to16              claude-haiku-5-5   s2 pass          
+   width_8to16              claude-haiku-5-5   s4 pass          
+   width_8to16              claude-haiku-5-5   s3 pass          
+   traffic_light            claude-haiku-5-5   s0 pass          
+   traffic_light            claude-haiku-5-5   s2 fail          ===========Failed===========          1
+   traffic_light            claude-haiku-5-5   s4 pass          
+   traffic_light            claude-haiku-5-5   s3 pass          
+   traffic_light            claude-haiku-5-5   s1 pass          
+
+problem                  category                              haiku-5-5
+adder_pipe_64bit         Arithmetic/Adder                            0/5
+asyn_fifo                Memory/FIFO                                 0/5
+pulse_detect             Miscellaneous/Others                        0/5
+freq_divbyfrac           Miscellaneous/Frequency divider             1/5
+freq_divbyodd            Miscellaneous/Frequency divider             3/5
+adder_32bit              Arithmetic/Adder                            4/5
+parallel2serial          Miscellaneous/Others                        4/5
+traffic_light            Miscellaneous/Others                        4/5
+JC_counter               Control/Counter                             5/5
+LFSR                     Memory/Shifter                              5/5
+LIFObuffer               Memory/LIFO                                 5/5
+RAM                      Miscellaneous/RISC-V                        5/5
+ROM                      Miscellaneous/RISC-V                        5/5
+accu                     Arithmetic/Accumulator                      5/5
+adder_16bit              Arithmetic/Adder                            5/5
+adder_8bit               Arithmetic/Adder                            5/5
+adder_bcd                Arithmetic/Adder                            5/5
+alu                      Miscellaneous/RISC-V                        5/5
+barrel_shifter           Memory/Shifter                              5/5
+calendar                 Miscellaneous/Others                        5/5
+comparator_3bit          Arithmetic/Comparator                       5/5
+comparator_4bit          Arithmetic/Comparator                       5/5
+counter_12               Control/Counter                             5/5
+div_16bit                Arithmetic/Divider                          5/5
+edge_detect              Miscellaneous/Others                        5/5
+fixed_point_adder        Arithmetic/Other                            5/5
+fixed_point_substractor  Arithmetic/Other                            5/5
+float_multi              Arithmetic/Other                            5/5
+freq_div                 Miscellaneous/Frequency divider             5/5
+freq_divbyeven           Miscellaneous/Frequency divider             5/5
+fsm                      Control/Finite State Machine                5/5
+instr_reg                Miscellaneous/RISC-V                        5/5
+multi_16bit              Arithmetic/Multiplier                       5/5
+multi_8bit               Arithmetic/Multiplier                       5/5
+multi_booth_8bit         Arithmetic/Multiplier                       5/5
+multi_pipe_4bit          Arithmetic/Multiplier                       5/5
+multi_pipe_8bit          Arithmetic/Multiplier                       5/5
+pe                       Miscellaneous/RISC-V                        5/5
+right_shifter            Memory/Shifter                              5/5
+sequence_detector        Control/Finite State Machine                5/5
+serial2parallel          Miscellaneous/Others                        5/5
+signal_generator         Miscellaneous/Signal generation             5/5
+square_wave              Miscellaneous/Signal generation             5/5
+sub_64bit                Arithmetic/Substractor                      5/5
+synchronizer             Miscellaneous/Others                        5/5
+up_down_counter          Control/Counter                             5/5
+width_8to16              Miscellaneous/Others                        5/5
+claude-haiku-5-5: 211/235 pass, 149215 in / 354961 out tokens

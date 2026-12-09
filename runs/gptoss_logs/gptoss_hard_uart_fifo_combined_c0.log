@@ -1,0 +1,7 @@
+[gptoss_hard_uart_fifo_combined_c0] uart_fifo combined sv openai/gpt-oss-120b x5
+   s0      functional_logic   T6[0] byte 0x3D: rx_data_o=0x9E expected 0x3D
+   s1      pass               
+   s2      functional_logic   T6[0] byte 0x3D: rx_empty_o is 0 before anything was received
+   s3      functional_logic   T6[0] byte 0x3D: rx_data_o=0x9E expected 0x3D
+   s4      functional_logic   T6[0] byte 0x3D: rx_data_o=0x7A expected 0x3D
+done -> runs/gptoss_hard_uart_fifo_combined_c0/results.jsonl

@@ -98,6 +98,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for i, b in enumerate(blocks, 1):
             d = json.loads(b)
+            if "signal" not in d:      # e.g. a register bit-field diagram: nothing to replay
+                print(f"  [SKIP] diagram {i}: not a signal diagram")
+                continue
+            d["signal"] = [s for s in d["signal"] if isinstance(s, dict)]
             clk = next((s for s in d["signal"] if s.get("name") == "clk"), None)
             if not clk or not clk["wave"].startswith("p"):
                 print(f"  [SKIP] diagram {i}: no per-cycle clk row; check by hand")

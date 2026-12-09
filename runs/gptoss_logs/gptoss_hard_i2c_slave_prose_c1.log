@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_slave_prose_c1] i2c_slave prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2 write 4: device address (write) not acknowledged
+   s1      pass               
+   s2      functional_logic   T2 write 4: device address (write) not acknowledged
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_slave_prose_c1/designs/i2c_slave__prose__sv__opena
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_slave_prose_c1/designs/i2c_slave__prose__sv__opena
+done -> runs/gptoss_hard_i2c_slave_prose_c1/results.jsonl

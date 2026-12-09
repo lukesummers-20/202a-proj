@@ -1,0 +1,12 @@
+[gptoss_fmt_spi_slave_rx_combined_c1] spi_slave_rx combined sv openai/gpt-oss-120b x10
+   s0      pass               
+   s1      pass               
+   s2      functional_logic   T2: data=0x4B expected 0xA5
+   s3      pass               
+   s4      functional_timing  T2: valid never asserted for byte 0xA5
+   s5      functional_timing  T2: valid never asserted for byte 0xA5
+   s6      functional_timing  T2: valid never asserted for byte 0xA5
+   s7      functional_timing  T2: valid never asserted for byte 0xA5
+   s8      functional_timing  T2: valid never asserted for byte 0xA5
+   s9      pass               
+done -> runs/gptoss_fmt_spi_slave_rx_combined_c1/results.jsonl

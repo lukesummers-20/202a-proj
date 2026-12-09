@@ -1,0 +1,46 @@
+id: packet_ctrl
+class: fsm            # combinational | fsm | datapath
+source: cvdp          # own | verilogeval | cvdp
+cvdp_id: cvdp_copilot_packet_controller_0001
+title: Packet controller - receive an 8-byte request, check header and checksum, transmit a 5-byte add/subtract response
+module: packet_controller
+top_for_sim: packet_controller
+formats: [prose]
+params: []            # the CVDP module has no parameters; the CVDP runner does a single build
+ports:
+  - {name: clk,            dir: input,  width: 1}
+  - {name: rst,            dir: input,  width: 1}
+  - {name: rx_valid_i,     dir: input,  width: 1}
+  - {name: rx_data_8_i,    dir: input,  width: 8}
+  - {name: tx_done_tick_i, dir: input,  width: 1}
+  - {name: tx_start_o,     dir: output, width: 1}
+  - {name: tx_data_8_o,    dir: output, width: 8}
+requirements:   # hidden from the model; [T] = exercised by the CVDP test, [S] = stated in the spec but not checked by the CVDP test
+  - "[T] Active-high asynchronous reset: tx_start_o=0, tx_data_8_o=0, byte count and any partial packet cleared (the CVDP test holds rst for 30 ns across >=2 clock edges, so it cannot tell async from sync)."
+  - "[T] One byte is taken on every rising clk edge with rx_valid_i=1 while waiting for a packet (the CVDP test sends one byte every second cycle)."
+  - "[T] Byte order: header[15:8], header[7:0], num1[15:8], num1[7:0], num2[15:8], num2[7:0], opcode, checksum."
+  - "[T] Valid packet: header == 16'hBACD and (sum of all 8 bytes) mod 256 == 0. Bad header (0xDEAD) or bad checksum: tx_start_o stays 0 (CVDP watches 20 cycles)."
+  - "[T] result = num1+num2 (opcode 0x00), num1-num2 (opcode 0x01), 0 (any other opcode); 16-bit wrap-around (50-100 = 0xFFCE, 0x8000+0x7FFF = 0xFFFF)."
+  - "[T] Response bytes in order: 0xAB, 0xCD, result[15:8], result[7:0], checksum = (0 - (0xAB+0xCD+result_hi+result_lo)) mod 256."
+  - "[T] tx_start_o is a LEVEL: 1 from the first response byte until the fifth tx_done_tick_i, without gaps. The CVDP test first looks at tx_start_o 10 cycles after the eighth byte, so a one-cycle strobe per byte fails (this is the only Haiku failure mode seen: 'Tx_start_o not asserted for byte 0')."
+  - "[T] tx_data_8_o holds the current byte until tx_done_tick_i=1 is sampled, then shows the next byte (CVDP reads it 2 edges after the tick edge, so it tolerates a one-cycle-late update; the spec says the same edge)."
+  - "[T] A second packet sent after the first response completes is processed normally (back-to-back test)."
+  - "[S] Exact latency: tx_start_o=1 and first byte on the 4th rising edge after the edge that delivers the eighth byte (CVDP only requires it within 60 cycles and then held)."
+  - "[S] On the fifth tx_done_tick_i edge tx_start_o becomes 0 and tx_data_8_o keeps its value (not checked by CVDP)."
+  - "[S] After an invalid packet the next byte starts a new packet (no resynchronisation; CVDP resets before every test, so recovery is not checked)."
+  - "[S] tx_done_tick_i is ignored while tx_start_o=0; an invalid packet leaves tx_data_8_o unchanged."
+  - "[S] Input assumption: no rx_valid_i during the 4 cycles after the eighth byte or while tx_start_o=1 (behaviour for bytes arriving then is deliberately left undefined and must not be tested)."
+spec_fixes:     # defects / ambiguities in the CVDP prompt and how each was resolved
+  - "The byte order of the packet (big-endian fields, opcode then checksum last) was only implied by 'Header: the first 16 bits'; now stated explicitly."
+  - "'Checksum: calculated to ensure the outgoing packet meets checksum validation' did not say the rule; now: the five response bytes sum to 0 mod 256 (what the test computes)."
+  - "'tx_start_o: High during transmission; low otherwise' was easy to read as a per-byte start strobe; now stated as a level held for the whole 5-byte response, with the exact edges on which it rises and falls."
+  - "The prompt did not say when the next byte appears or what tx_done_tick_i does; now: the next byte appears on the edge where tx_done_tick_i=1, and the fifth such edge ends the response."
+  - "No latency was given ('State transitions ... synchronized with the system clock'); fixed at 4 edges after the eighth byte, which is what the one-state-per-cycle FSM named in the prompt (and every passing design) produces."
+  - "The prompt named six FSM states (S_IDLE ... S_RESPONSE_READY); the test never observes them, so the prose does not name states."
+  - "'does not explicitly address signed arithmetic or overflow/underflow' replaced by the tested behaviour: 16-bit wrap-around."
+  - "'without specific provisions for back-to-back packet handling' replaced by an explicit input assumption (no bytes while a packet is being checked or a response is being sent) plus the tested requirement that a packet after a completed response works."
+  - "Reset values of the outputs were not given; set to 0."
+  - "'Design ... in verilog' removed (dialect comes from the pipeline prompt)."
+notes:
+  - "CVDP harness hazard: the test never drives rx_valid_i / tx_done_tick_i before its first reset, so in the first test they are Z for a few cycles after reset. A design that muxes state with a ternary on these inputs can go X there on Icarus. The project testbench should drive all inputs to 0 before releasing reset."
+  - "The CVDP test reads only the ports; nothing depends on internal names."

@@ -1,0 +1,79 @@
+{
+  "problem": "i2c_slave",
+  "sims": [
+    "icarus",
+    "verilator"
+  ],
+  "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+  },
+  "mutants": {
+    "m1_no_glitch_filter/icarus": {
+      "status": "fail",
+      "first_assert": "T9 write with glitches: device address (write) not acknowledged"
+    },
+    "m1_no_glitch_filter/verilator": {
+      "status": "fail",
+      "first_assert": "T9 write with glitches: device address (write) not acknowledged"
+    },
+    "m2_no_read_increment/icarus": {
+      "status": "fail",
+      "first_assert": "T3 read back: read byte 1 = 0x89 expected 0xAB"
+    },
+    "m2_no_read_increment/verilator": {
+      "status": "fail",
+      "first_assert": "T3 read back: read byte 1 = 0x89 expected 0xAB"
+    },
+    "m3_wrong_address/icarus": {
+      "status": "fail",
+      "first_assert": "T2 write 4: device address (write) not acknowledged"
+    },
+    "m3_wrong_address/verilator": {
+      "status": "fail",
+      "first_assert": "T2 write 4: device address (write) not acknowledged"
+    },
+    "m4_write_aliases/icarus": {
+      "status": "fail",
+      "first_assert": "T4 write read-only after data byte 0: reg0_o=0xFF expected 0x89"
+    },
+    "m4_write_aliases/verilator": {
+      "status": "fail",
+      "first_assert": "T4 write read-only after data byte 0: reg0_o=0xFF expected 0x89"
+    },
+    "m5_ack_foreign/icarus": {
+      "status": "fail",
+      "first_assert": "T7 device 0x3D write: foreign address was acknowledged"
+    },
+    "m5_ack_foreign/verilator": {
+      "status": "fail",
+      "first_assert": "T7 device 0x3D write: foreign address was acknowledged"
+    },
+    "m6_unmapped_ff/icarus": {
+      "status": "fail",
+      "first_assert": "T8 read unmapped: read byte 0 = 0xFF expected 0x00"
+    },
+    "m6_unmapped_ff/verilator": {
+      "status": "fail",
+      "first_assert": "T8 read unmapped: read byte 0 = 0xFF expected 0x00"
+    },
+    "m7_pointer_cleared_on_start/icarus": {
+      "status": "fail",
+      "first_assert": "T4 read inputs: read byte 0 = 0x89 expected 0x12"
+    },
+    "m7_pointer_cleared_on_start/verilator": {
+      "status": "fail",
+      "first_assert": "T4 read inputs: read byte 0 = 0x89 expected 0x12"
+    },
+    "m8_lsb_first_read/icarus": {
+      "status": "fail",
+      "first_assert": "T3 read back: read byte 0 = 0x91 expected 0x89"
+    },
+    "m8_lsb_first_read/verilator": {
+      "status": "fail",
+      "first_assert": "T3 read back: read byte 0 = 0x91 expected 0x89"
+    }
+  },
+  "kill_rate": "16/16",
+  "distinct_first_asserts": 8
+}

@@ -1,0 +1,12 @@
+[gptoss_fmt_prio_enc8_wave_c0] prio_enc8 wave sv openai/gpt-oss-120b x10
+   s0      pass               
+   s1      functional_logic   req=0x02: idx=0 expected 1
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      functional_logic   req=0x02: idx=0 expected 1
+   s6      pass               
+   s7      functional_logic   req=0x02: idx=0 expected 1
+   s8      functional_logic   req=0x02: idx=0 expected 1
+   s9      functional_logic   req=0x02: idx=0 expected 1
+done -> runs/gptoss_fmt_prio_enc8_wave_c0/results.jsonl

@@ -1,0 +1,1 @@
+{"status": "fail", "sim": "verilator", "log": "/private/tmp/claude-501/s/295853787553/scratchpad/rca2_rest/work/s_i2c_slave_wave_c3s3_ORIG/test.log", "first_assert": "T2 write 4 after data byte 0: reg0_o=0x00 expected 0x89", "wall_s": 16.89}

@@ -1,0 +1,93 @@
+[rtllm_screen] 40 generations to request from claude-opus-5-5
+[rtllm_screen] 40 designs to simulate
+   adder_pipe_64bit         claude-opus-5-5    s1 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_pipe_64bit         claude-opus-5-5    s0 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_pipe_64bit         claude-opus-5-5    s2 compile_error testbench.v:66: error: parameter `DATA_WIDTH` not found in `tb_adder64.u_pip_add64`.
+   adder_pipe_64bit         claude-opus-5-5    s4 pass          
+   asyn_fifo                claude-opus-5-5    s1 fail          ===========Error===========
+   asyn_fifo                claude-opus-5-5    s0 pass          
+   adder_pipe_64bit         claude-opus-5-5    s3 pass          
+   asyn_fifo                claude-opus-5-5    s2 fail          ===========Error===========
+   pulse_detect             claude-opus-5-5    s0 fail          ===========Error===========
+   pulse_detect             claude-opus-5-5    s3 fail          ===========Error===========
+   pulse_detect             claude-opus-5-5    s1 fail          ===========Error===========
+   pulse_detect             claude-opus-5-5    s2 fail          ===========Error===========
+   pulse_detect             claude-opus-5-5    s4 fail          ===========Error===========
+   freq_divbyfrac           claude-opus-5-5    s0 pass          
+   asyn_fifo                claude-opus-5-5    s3 fail          ===========Error===========
+   freq_divbyfrac           claude-opus-5-5    s1 pass          
+   asyn_fifo                claude-opus-5-5    s4 fail          ===========Error===========
+   freq_divbyfrac           claude-opus-5-5    s2 pass          
+   freq_divbyodd            claude-opus-5-5    s0 pass          
+   freq_divbyfrac           claude-opus-5-5    s3 pass          
+   freq_divbyodd            claude-opus-5-5    s1 pass          
+   freq_divbyodd            claude-opus-5-5    s2 pass          
+   freq_divbyodd            claude-opus-5-5    s3 pass          
+   freq_divbyfrac           claude-opus-5-5    s4 pass          
+   freq_divbyodd            claude-opus-5-5    s4 pass          
+   parallel2serial          claude-opus-5-5    s0 pass          
+   adder_32bit              claude-opus-5-5    s0 pass          
+   parallel2serial          claude-opus-5-5    s1 pass          
+   parallel2serial          claude-opus-5-5    s2 pass          
+   parallel2serial          claude-opus-5-5    s3 pass          
+   adder_32bit              claude-opus-5-5    s1 pass          
+   parallel2serial          claude-opus-5-5    s4 pass          
+   adder_32bit              claude-opus-5-5    s3 pass          
+   adder_32bit              claude-opus-5-5    s2 pass          
+   traffic_light            claude-opus-5-5    s0 pass          
+   traffic_light            claude-opus-5-5    s1 pass          
+   adder_32bit              claude-opus-5-5    s4 pass          
+   traffic_light            claude-opus-5-5    s2 pass          
+   traffic_light            claude-opus-5-5    s4 pass          
+   traffic_light            claude-opus-5-5    s3 pass          
+
+problem                  category                              haiku-5-5   opus-5-5
+pulse_detect             Miscellaneous/Others                        0/5        0/5
+asyn_fifo                Memory/FIFO                                 0/5        1/5
+adder_pipe_64bit         Arithmetic/Adder                            0/5        2/5
+freq_divbyfrac           Miscellaneous/Frequency divider             1/5        5/5
+freq_divbyodd            Miscellaneous/Frequency divider             3/5        5/5
+adder_32bit              Arithmetic/Adder                            4/5        5/5
+parallel2serial          Miscellaneous/Others                        4/5        5/5
+traffic_light            Miscellaneous/Others                        4/5        5/5
+JC_counter               Control/Counter                             5/5          -
+LFSR                     Memory/Shifter                              5/5          -
+LIFObuffer               Memory/LIFO                                 5/5          -
+RAM                      Miscellaneous/RISC-V                        5/5          -
+ROM                      Miscellaneous/RISC-V                        5/5          -
+accu                     Arithmetic/Accumulator                      5/5          -
+adder_16bit              Arithmetic/Adder                            5/5          -
+adder_8bit               Arithmetic/Adder                            5/5          -
+adder_bcd                Arithmetic/Adder                            5/5          -
+alu                      Miscellaneous/RISC-V                        5/5          -
+barrel_shifter           Memory/Shifter                              5/5          -
+calendar                 Miscellaneous/Others                        5/5          -
+comparator_3bit          Arithmetic/Comparator                       5/5          -
+comparator_4bit          Arithmetic/Comparator                       5/5          -
+counter_12               Control/Counter                             5/5          -
+div_16bit                Arithmetic/Divider                          5/5          -
+edge_detect              Miscellaneous/Others                        5/5          -
+fixed_point_adder        Arithmetic/Other                            5/5          -
+fixed_point_substractor  Arithmetic/Other                            5/5          -
+float_multi              Arithmetic/Other                            5/5          -
+freq_div                 Miscellaneous/Frequency divider             5/5          -
+freq_divbyeven           Miscellaneous/Frequency divider             5/5          -
+fsm                      Control/Finite State Machine                5/5          -
+instr_reg                Miscellaneous/RISC-V                        5/5          -
+multi_16bit              Arithmetic/Multiplier                       5/5          -
+multi_8bit               Arithmetic/Multiplier                       5/5          -
+multi_booth_8bit         Arithmetic/Multiplier                       5/5          -
+multi_pipe_4bit          Arithmetic/Multiplier                       5/5          -
+multi_pipe_8bit          Arithmetic/Multiplier                       5/5          -
+pe                       Miscellaneous/RISC-V                        5/5          -
+right_shifter            Memory/Shifter                              5/5          -
+sequence_detector        Control/Finite State Machine                5/5          -
+serial2parallel          Miscellaneous/Others                        5/5          -
+signal_generator         Miscellaneous/Signal generation             5/5          -
+square_wave              Miscellaneous/Signal generation             5/5          -
+sub_64bit                Arithmetic/Substractor                      5/5          -
+synchronizer             Miscellaneous/Others                        5/5          -
+up_down_counter          Control/Counter                             5/5          -
+width_8to16              Miscellaneous/Others                        5/5          -
+claude-haiku-5-5: 211/235 pass, 149215 in / 354961 out tokens
+claude-opus-5-5: 28/40 pass, 30365 in / 62275 out tokens

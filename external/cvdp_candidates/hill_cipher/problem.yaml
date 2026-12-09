@@ -1,0 +1,28 @@
+id: hill_cipher
+class: datapath       # combinational | fsm | datapath
+source: cvdp          # own | cvdp | rtllm
+cvdp_id: cvdp_copilot_hill_cipher_0001
+title: Hill cipher encryption of one 3-letter block (3x3 key, mod 26), fixed 3-edge latency
+module: hill_cipher
+top_for_sim: hill_cipher
+formats: [prose]
+params: []
+ports:
+  - {name: clk,        dir: input,  width: 1}
+  - {name: reset,      dir: input,  width: 1}
+  - {name: start,      dir: input,  width: 1}
+  - {name: plaintext,  dir: input,  width: 15}
+  - {name: key,        dir: input,  width: 45}
+  - {name: ciphertext, dir: output, width: 15}
+  - {name: done,       dir: output, width: 1}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "plaintext = {P0,P1,P2}, key = {K00,K01,K02,K10,K11,K12,K20,K21,K22}, ciphertext = {C0,C1,C2}; 5 bits each, MSB group first."
+  - "Ci = (Ki0*P0 + Ki1*P1 + Ki2*P2) mod 26 on the unsigned 5-bit values; inputs may be 0..31; no truncation before the final reduction."
+  - "Active-high asynchronous reset: ciphertext = 0 and done = 0, operation abandoned."
+  - "start sampled at edge 1 (idle); done is 0 after edges 1 and 2, 1 after edge 3, 0 after edge 4; ciphertext updates at edge 3 and then holds."
+  - "start is ignored while busy; outputs are registered."
+spec_fixes:
+  - "CVDP prompt gives the formula as (sum_j Kij) x Pj mod 26; the intended matrix product sum_j Kij*Pj mod 26 is used."
+  - "CVDP prompt says 'latency of three clock cycles' without defining the count; fixed as done rising at the third edge counting the edge that samples start (what the CVDP test measures)."
+  - "CVDP test model computes ((sum_j (Kij*Pj mod 26)) mod 64) mod 26, i.e. it bakes in a 6-bit truncation of the partial sum that gives a wrong letter when the reduced terms sum to 64 or more. Not specified here: the true product is required. The CVDP harness can therefore reject a correct design on a random case (about 2% per row with random inputs)."
+  - "CVDP prompt does not say how long done stays high or whether start is accepted while busy; fixed as a one-cycle pulse and start ignored while busy."

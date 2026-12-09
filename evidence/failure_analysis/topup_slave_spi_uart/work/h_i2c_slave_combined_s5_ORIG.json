@@ -1,0 +1,1 @@
+{"status": "fail", "sim": "verilator", "log": "/private/tmp/claude-501/s/295853787553/scratchpad/rca2_rest/work/h_i2c_slave_combined_s5_ORIG/test.log", "first_assert": "T2 write 4: device address (write) not acknowledged", "wall_s": 16.96}

@@ -1,0 +1,7 @@
+[gptoss_screen_sync_fifo] sync_fifo prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2 fill: empty=1 with 1 items stored
+   s1      pass               
+   s2      functional_logic   T2 fill: empty=1 with 1 items stored
+   s3      pass               
+   s4      pass               
+done -> runs/gptoss_screen_sync_fifo/results.jsonl

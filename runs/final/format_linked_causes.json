@@ -1,0 +1,8 @@
+{"note": "Errors whose frequency depends on the spec format. Counts include designs where the error sits behind another defect. Source: runs/final/failure_labels.jsonl and evidence/failure_analysis/. Rows 2-5 were found by inspecting failures (exploratory).",
+ "rows": [
+  {"model": "Sonnet 5.5", "problem": "i2c_slave", "error": "Device address halved (0x1E for 0x3C)", "n": [30, 30, 30, 30], "count": [9, 2, 0, 1]},
+  {"model": "Haiku 5.5", "problem": "i2c_master", "error": "Acknowledge bit inverted after a read", "n": [30, 30, 30, 30], "count": [7, 1, 0, 1]},
+  {"model": "Haiku 5.5", "problem": "spi_master", "error": "Last bit overwritten at byte hand-over", "n": [30, 30, 30, 30], "count": [6, 4, 0, 4]},
+  {"model": "gpt-oss-120b", "problem": "spi_slave_rx", "error": "Byte assembled LSB-first", "n": [30, 30, 30, 30], "count": [7, 0, 9, 1]},
+  {"model": "gpt-oss-120b", "problem": "i2c_master", "error": "Register bits in reversed order", "n": [8, 8, 10, 10], "count": [0, 0, 10, 1]}
+ ]}

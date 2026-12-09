@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_combined_c1] i2c_master combined sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3: SR=0x41 right after the command, expected TIP=1 IF=0
+   s1      functional_reset   T1 PRER low reset value: ack_o still 1 after the bus cycle ended
+   s2      functional_reset   T1: bus lines not released after reset
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_combined_c1/designs/i2c_master__combined__s
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_combined_c1/designs/i2c_master__combined__s
+done -> runs/gptoss_hard_i2c_master_combined_c1/results.jsonl

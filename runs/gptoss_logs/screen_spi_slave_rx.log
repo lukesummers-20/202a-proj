@@ -1,0 +1,7 @@
+[gptoss_screen_spi_slave_rx] spi_slave_rx prose sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_screen_spi_slave_rx/designs/spi_slave_rx__prose__sv__openai_gpt-oss-12
+   s1      functional_timing  T2: valid never asserted for byte 0xA5
+   s2      functional_timing  T2: valid never asserted for byte 0xA5
+   s3      functional_logic   T2: data=0xAA expected 0x55
+   s4      pass               
+done -> runs/gptoss_screen_spi_slave_rx/results.jsonl

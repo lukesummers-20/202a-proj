@@ -1,0 +1,41 @@
+id: uart_fifo
+class: fsm            # combinational | fsm | datapath
+source: opencores     # own | cvdp | rtllm | opencores
+origin: "OpenCores sasc (Rudolf Usselmann, permissive notice in file headers), github.com/freecores/sasc @ af5b8ec; see ref.v header"
+title: UART (8N1, 64 clk cycles per bit) with 4-byte transmit and receive FIFOs and CTS/RTS flow control
+module: uart_fifo
+top_for_sim: uart_fifo
+multi_module: true    # the model may add helper modules in the same file (prompts/system_multi.txt)
+formats: [prose, table, wave, combined]
+ref_lint_waived: [WIDTHTRUNC, SYNCASYNCNET]   # warnings of the OpenCores source, kept as published
+ports:
+  - {name: clk,        dir: input,  width: 1}
+  - {name: rst,        dir: input,  width: 1}
+  - {name: rxd_i,      dir: input,  width: 1}
+  - {name: txd_o,      dir: output, width: 1}
+  - {name: cts_i,      dir: input,  width: 1}
+  - {name: rts_o,      dir: output, width: 1}
+  - {name: tx_data_i,  dir: input,  width: 8}
+  - {name: tx_wr_i,    dir: input,  width: 1}
+  - {name: tx_full_o,  dir: output, width: 1}
+  - {name: rx_data_o,  dir: output, width: 8}
+  - {name: rx_rd_i,    dir: input,  width: 1}
+  - {name: rx_empty_o, dir: output, width: 1}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Frame: start bit 0, 8 data bits LSB first, one stop bit 1, no parity; line idle 1. One bit = 64 clk cycles."
+  - "Transmit: every bit of a frame on txd_o is held for exactly 64 clk cycles; txd_o is 1 between frames."
+  - "Transmit FIFO: 4 bytes, first in first out; tx_wr_i=1 at a rising clk edge stores tx_data_i; a byte leaves the FIFO when its start bit begins; tx_full_o=1 exactly while 4 bytes are stored (visible the cycle after the write)."
+  - "With cts_i=0 and a byte waiting, its start bit begins within 256 clk cycles of the later of: the write, the end of the previous stop bit, cts_i going to 0."
+  - "cts_i=1: no new frame starts (allowed slack: 4 clk cycles after cts_i rises); a frame already started is completed; bytes stay in the FIFO."
+  - "Receive: frames on rxd_i with a bit period of 63..65 clk cycles, asynchronous to the transmitter, next start bit may follow directly after one stop bit. Byte is in the receive FIFO no later than 128 clk cycles after the end of the stop bit."
+  - "Receive FIFO: 4 bytes, first in first out; rx_empty_o=0 while it holds a byte and rx_data_o is then the oldest byte; rx_rd_i=1 at a rising clk edge removes it (outputs updated within 2 clk cycles)."
+  - "A byte received while the receive FIFO is full is dropped; the 4 stored bytes are unchanged."
+  - "rts_o=1 while the receive FIFO holds 4 bytes, else 0 (may lag by up to 4 clk cycles)."
+  - "Transmit and receive are independent and work at the same time."
+  - "Synchronous active-high reset: both FIFOs emptied, frame in progress abandoned, txd_o=1, tx_full_o=0, rx_empty_o=1, rts_o=0."
+  - "Not specified / not tested: write while full, read while empty, rx_data_o while empty, stop bit 0 on rxd_i (framing error), glitches on rxd_i."
+spec_fixes:
+  - "The OpenCores core has no specification (README: 'Documentation: Sorry, there is none'); every rule above was read from the RTL and confirmed by running the testbench on it."
+  - "The core takes baud-rate enables from a separate generator (sasc_brg) with two divider inputs; the wrapper fixes them (div0=2, div1=4), which gives exactly 64 clk cycles per bit."
+  - "The core's reset is active low and partly asynchronous; the wrapper presents an active-high reset that the testbench drives synchronously."
+  - "Core latencies (up to ~3 bit periods from write to start bit, receive byte stored before the stop bit) are not required; only the bounds above are."

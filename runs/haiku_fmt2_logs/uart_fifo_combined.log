@@ -1,0 +1,22 @@
+[haiku_fmt2_uart_fifo_combined] uart_fifo combined sv claude-haiku-5-5 x20
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      pass               
+   s8      pass               
+   s9      pass               
+   s10     functional_logic   T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64
+   s11     pass               
+   s12     pass               
+   s13     pass               
+   s14     pass               
+   s15     pass               
+   s16     pass               
+   s17     pass               
+   s18     pass               
+   s19     pass               
+done -> runs/haiku_fmt2_uart_fifo_combined/results.jsonl

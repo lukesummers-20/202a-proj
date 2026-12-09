@@ -1,0 +1,7 @@
+[gptoss_screen_uart_fifo] uart_fifo prose sv openai/gpt-oss-120b x5
+   s0      functional_reset   T11 transmit after reset: transmitted byte 0x02 expected 0x5A
+   s1      functional_logic   T2[0] byte 0x55: TX frame 0: bit 0 of the frame is not held for exactly 64 clk cycles (txd
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_screen_uart_fifo/designs/uart_fifo__prose__sv__openai_gpt-o
+   s3      functional_logic   T6[0] byte 0x3D: rx_data_o=0x9E expected 0x3D
+   s4      pass               
+done -> runs/gptoss_screen_uart_fifo/results.jsonl

@@ -1,0 +1,41 @@
+id: i2c_slave
+class: fsm            # combinational | fsm | datapath
+source: opencores     # own | cvdp | rtllm | opencores
+origin: "OpenCores i2cslave (Steve Fielding, LGPL 2.1), github.com/freecores/i2cslave @ ffe84e9; see ref.v header"
+title: I2C slave with an 8-register map (4 read/write, 4 read-only), pointer auto-increment, input glitch filter
+module: i2c_slave
+top_for_sim: i2c_slave
+multi_module: true    # the model may add helper modules in the same file (prompts/system_multi.txt)
+formats: [prose, table, wave, combined]
+ref_lint_waived: [CASEINCOMPLETE]   # warnings of the OpenCores source, kept as published
+ports:
+  - {name: clk,    dir: input,  width: 1}
+  - {name: rst,    dir: input,  width: 1}
+  - {name: scl,    dir: input,  width: 1}
+  - {name: sda_i,  dir: input,  width: 1}
+  - {name: sda_o,  dir: output, width: 1}
+  - {name: reg0_o, dir: output, width: 8}
+  - {name: reg1_o, dir: output, width: 8}
+  - {name: reg2_o, dir: output, width: 8}
+  - {name: reg3_o, dir: output, width: 8}
+  - {name: reg4_i, dir: input,  width: 8}
+  - {name: reg5_i, dir: input,  width: 8}
+  - {name: reg6_i, dir: input,  width: 8}
+  - {name: reg7_i, dir: input,  width: 8}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "7-bit device address 0x3C. START = SDA falling while SCL high, STOP = SDA rising while SCL high; bytes MSB first; 9th bit is the acknowledge."
+  - "Address byte with own address is acknowledged (sda_o low during the 9th clock); any other address is not acknowledged and everything up to the next START is ignored with sda_o released."
+  - "Write transfer: first byte after the address sets the 8-bit register pointer; each further byte is written at the pointer, then pointer+1 (wraps 255->0). Every byte is acknowledged."
+  - "Read transfer: each byte is the register at the pointer, then pointer+1 (wraps). Master ACK -> next byte; master NAK -> slave releases SDA until the next START."
+  - "Register map: 0..3 read/write, drive reg0_o..reg3_o; 4..7 read reg4_i..reg7_i, writes ignored; 8..255 read 0x00, writes ignored (all still acknowledged)."
+  - "The pointer keeps its value across STOP / repeated START and between transfers."
+  - "A START at any point (repeated START) begins a new transfer."
+  - "A written register output has its new value no later than the SCL falling edge that ends that byte's acknowledge bit."
+  - "sda_o changes only while SCL is low: acknowledge / data bit valid before SCL rises and held while SCL is high; released in the low phase after."
+  - "scl and sda_i are asynchronous to clk and must be filtered: a pulse of up to 4 clk cycles on either line is ignored (it must not be taken as a clock edge, START or STOP)."
+  - "Master timing guarantee: SCL low and high phases >= 60 clk cycles; SDA changes >= 30 cycles after SCL falls and >= 30 cycles before SCL rises; START/STOP setup and hold >= 60 cycles. The slave therefore has 30 cycles after an SCL falling edge to drive or release sda_o."
+  - "Synchronous active-high reset: sda_o released, transfer abandoned. Register contents and the pointer are unspecified after reset until written."
+spec_fixes:
+  - "The OpenCores specification (14-page PDF) defines behaviour only by four example transfers; the rules above were read from the RTL and confirmed by running the testbench on it."
+  - "The bidirectional sda pin is split into sda_i / sda_o so the design can be simulated without a tri-state bus."
+  - "The core's fixed 48 MHz timing constants (10-tick debounce, 10-tick SCL delay, 4-tick SDA delay) are not required; only the observable guarantees (glitch rejection, response within 30 cycles) are."

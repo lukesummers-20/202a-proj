@@ -1,0 +1,12 @@
+[haiku_fmt_uart_fifo_wave] uart_fifo wave sv claude-haiku-5-5 x10
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      compile            %Error: runs/haiku_fmt_uart_fifo_wave/designs/uart_fifo__wave__sv__claude-haiku-5-5/s7_8b3
+   s8      pass               
+   s9      pass               
+done -> runs/haiku_fmt_uart_fifo_wave/results.jsonl

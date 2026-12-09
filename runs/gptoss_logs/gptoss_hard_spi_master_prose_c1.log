@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_prose_c1] spi_master prose sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3 CPOL=0 CPHA=0: byte 0: clk cycles between sck_o edges [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+   s1      functional_logic   T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)
+   s2      functional_logic   T3 CPOL=0 CPHA=0: saw 0 sck_o edges, expected 16 for 1 byte(s)
+   s3      functional_reset   T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_spi_master_prose_c1/designs/spi_master__prose__sv__ope
+done -> runs/gptoss_hard_spi_master_prose_c1/results.jsonl

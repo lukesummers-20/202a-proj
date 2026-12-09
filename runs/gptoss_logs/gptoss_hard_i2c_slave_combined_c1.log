@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_slave_combined_c1] i2c_slave combined sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3 read back: read byte 0 = 0xC4 expected 0x89
+   s1      functional_logic   T2 write 4: device address (write) not acknowledged
+   s2      compile            %Error: runs/gptoss_hard_i2c_slave_combined_c1/designs/i2c_slave__combined__sv__openai_gpt
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_slave_combined_c1/designs/i2c_slave__combined__sv_
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_slave_combined_c1/designs/i2c_slave__combined__sv_
+done -> runs/gptoss_hard_i2c_slave_combined_c1/results.jsonl

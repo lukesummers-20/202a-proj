@@ -1,0 +1,7 @@
+format,dialect,model,pass_at_1,ci_lo,ci_hi,n_problems,passes,samples,wilson_lo,wilson_hi
+combined,sv,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018
+prose,sv,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018
+prose,v2001,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018
+table,sv,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018
+table,v2001,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018
+wave,sv,mock-mixed,0.6,0.6,0.6,3,9,15,0.3575,0.8018

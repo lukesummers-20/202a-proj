@@ -1,0 +1,7 @@
+[gptoss_hard_uart_fifo_prose_c1] uart_fifo prose sv openai/gpt-oss-120b x5
+   s0      pass               
+   s1      pass               
+   s2      functional_logic   T2[0] byte 0x55: TX frame 0: bit 1 of the frame is not held for exactly 64 clk cycles (txd
+   s3      functional_reset   T11 receive after reset: rx_data_o=0x99 expected 0xA5
+   s4      functional_logic   T2[0] byte 0x55: TX frame 0: bit 1 of the frame is not held for exactly 64 clk cycles (txd
+done -> runs/gptoss_hard_uart_fifo_prose_c1/results.jsonl

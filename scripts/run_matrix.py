@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--sim", default="icarus", choices=["icarus", "verilator", "both"])
     ap.add_argument("--sim-timeout", type=int, default=120, help="wall-clock seconds per simulation")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--seed0", type=int, default=0, help="seed of sample 0 (lets parallel chunks of one cell use distinct seeds)")
     a = ap.parse_args()
 
     run_dir = ROOT / "runs" / a.run_id
@@ -85,16 +86,16 @@ def main():
                 print(f"[{a.run_id}] {pid} {fmt} {dia} {a.model} x{a.n}{'+T0' if a.greedy_extra else ''}",
                       flush=True)
                 gens = generate(pid, fmt, dia, a.provider, a.model, a.n, a.temperature, a.max_tokens,
-                                a.run_id, greedy_extra=a.greedy_extra)
+                                a.run_id, seed0=a.seed0, greedy_extra=a.greedy_extra)
                 cell = run_dir / "designs" / f"{pid}__{fmt}__{dia}__{a.model}".replace("/", "_")
                 cell.mkdir(parents=True, exist_ok=True)
                 for g in gens:
-                    code, why = extract(g["response"])
+                    code, why = extract(g["response"], multi=bool(prob.get("multi_module")))
                     dpath = cell / f"s{g['sample']}_{g['gen_id']}{DIALECTS[dia][3]}"
                     row = {k: g.get(k) for k in ("gen_id", "run_id", "problem", "format", "dialect", "provider",
                                                  "model", "model_version", "sample", "seed", "greedy",
                                                  "temperature", "max_tokens", "prompt_hash", "usage",
-                                                 "stop_reason", "latency_s", "timestamp")}
+                                                 "stop_reason", "latency_s", "timestamp", "host")}
                     row.update({"class": prob.get("class"), "source": prob.get("source"),
                                 "design_path": str(dpath.relative_to(ROOT)), "extract_reason": why})
                     if code is None:

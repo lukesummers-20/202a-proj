@@ -1,0 +1,1 @@
+{"status": "fail", "sim": "verilator", "log": "/private/tmp/claude-501/s/295853787553/scratchpad/rca2_rest/work/h_i2c_slave_prose_s16_ORIG/test.log", "first_assert": "T6 read at kept pointer: read byte 0 = 0xCD expected 0xEF", "wall_s": 18.92}

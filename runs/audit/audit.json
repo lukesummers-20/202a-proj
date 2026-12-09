@@ -5,12 +5,39 @@
  ],
  "rows": [
   {
+   "problem": "i2c_master",
+   "class": "fsm",
+   "refs_pass": "2/2",
+   "mutants_killed": "12/12",
+   "distinct_first_asserts": 12,
+   "sim_agreement": "13/13",
+   "status": "OK"
+  },
+  {
+   "problem": "i2c_slave",
+   "class": "fsm",
+   "refs_pass": "2/2",
+   "mutants_killed": "8/8",
+   "distinct_first_asserts": 8,
+   "sim_agreement": "9/9",
+   "status": "OK"
+  },
+  {
    "problem": "prio_enc8",
    "class": "combinational",
    "refs_pass": "4/4",
    "mutants_killed": "4/4",
    "distinct_first_asserts": 4,
    "sim_agreement": "6/6",
+   "status": "OK"
+  },
+  {
+   "problem": "spi_master",
+   "class": "fsm",
+   "refs_pass": "2/2",
+   "mutants_killed": "10/10",
+   "distinct_first_asserts": 11,
+   "sim_agreement": "11/11",
    "status": "OK"
   },
   {
@@ -30,9 +57,194 @@
    "distinct_first_asserts": 10,
    "sim_agreement": "10/10",
    "status": "OK"
+  },
+  {
+   "problem": "uart_fifo",
+   "class": "fsm",
+   "refs_pass": "2/2",
+   "mutants_killed": "8/8",
+   "distinct_first_asserts": 8,
+   "sim_agreement": "9/9",
+   "status": "OK"
   }
  ],
  "detail": {
+  "i2c_master": {
+   "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+   },
+   "mutants": {
+    "m10_release_scl_after_cmd/icarus": {
+     "status": "fail",
+     "first_assert": "T4 read byte 0: SCL not held low after a command without STOP"
+    },
+    "m10_release_scl_after_cmd/verilator": {
+     "status": "fail",
+     "first_assert": "T4 read byte 0: SCL not held low after a command without STOP"
+    },
+    "m11_short_start_hold/icarus": {
+     "status": "fail",
+     "first_assert": "T3: SR=0x81 after START + address, expected 0x41"
+    },
+    "m11_short_start_hold/verilator": {
+     "status": "fail",
+     "first_assert": "T3: SR=0x81 after START + address, expected 0x41"
+    },
+    "m12_lsb_first/icarus": {
+     "status": "fail",
+     "first_assert": "T3: SR=0xC1 after START + address, expected 0x41"
+    },
+    "m12_lsb_first/verilator": {
+     "status": "fail",
+     "first_assert": "T3: SR=0xC1 after START + address, expected 0x41"
+    },
+    "m1_no_stretch/icarus": {
+     "status": "fail",
+     "first_assert": "T8 write: RxACK=1 after the address byte, expected 0"
+    },
+    "m1_no_stretch/verilator": {
+     "status": "fail",
+     "first_assert": "T8 write: RxACK=1 after the address byte, expected 0"
+    },
+    "m2_no_data_arbitration/icarus": {
+     "status": "fail",
+     "first_assert": "T10: AL not set after SDA was low while the core sent 1 (SR=0x41)"
+    },
+    "m2_no_data_arbitration/verilator": {
+     "status": "fail",
+     "first_assert": "T10: AL not set after SDA was low while the core sent 1 (SR=0x41)"
+    },
+    "m3_no_stop_arbitration/icarus": {
+     "status": "fail",
+     "first_assert": "T11: AL not set after a STOP from another device during a read (SR=0x01)"
+    },
+    "m3_no_stop_arbitration/verilator": {
+     "status": "fail",
+     "first_assert": "T11: AL not set after a STOP from another device during a read (SR=0x01)"
+    },
+    "m4_ack_inverted/icarus": {
+     "status": "fail",
+     "first_assert": "T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)"
+    },
+    "m4_ack_inverted/verilator": {
+     "status": "fail",
+     "first_assert": "T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)"
+    },
+    "m5_prescale_low_only/icarus": {
+     "status": "fail",
+     "first_assert": "T9 PRER=0x0103 address: START: SDA fell 100 cycles after SCL rose, minimum 260 (clk cycle 17030, P=260)"
+    },
+    "m5_prescale_low_only/verilator": {
+     "status": "fail",
+     "first_assert": "T9 PRER=0x0103 address: START: SDA fell 100 cycles after SCL rose, minimum 260 (clk cycle 17030, P=260)"
+    },
+    "m6_al_sticky/icarus": {
+     "status": "fail",
+     "first_assert": "T10 recovery address: AL set without a conflict (SR=0x61)"
+    },
+    "m6_al_sticky/verilator": {
+     "status": "fail",
+     "first_assert": "T10 recovery address: AL set without a conflict (SR=0x61)"
+    },
+    "m7_enabled_always/icarus": {
+     "status": "fail",
+     "first_assert": "T2: bus activity while the core is disabled"
+    },
+    "m7_enabled_always/verilator": {
+     "status": "fail",
+     "first_assert": "T2: bus activity while the core is disabled"
+    },
+    "m8_busy_never_clears/icarus": {
+     "status": "fail",
+     "first_assert": "T3 write transfer BUSY: register 4 = 0x41 expected 0x00 (mask 0x40)"
+    },
+    "m8_busy_never_clears/verilator": {
+     "status": "fail",
+     "first_assert": "T3 write transfer BUSY: register 4 = 0x41 expected 0x00 (mask 0x40)"
+    },
+    "m9_inta_ignores_ien/icarus": {
+     "status": "fail",
+     "first_assert": "T7: inta_o is 1 with IEN=0"
+    },
+    "m9_inta_ignores_ien/verilator": {
+     "status": "fail",
+     "first_assert": "T7: inta_o is 1 with IEN=0"
+    }
+   }
+  },
+  "i2c_slave": {
+   "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+   },
+   "mutants": {
+    "m1_no_glitch_filter/icarus": {
+     "status": "fail",
+     "first_assert": "T9 write with glitches: device address (write) not acknowledged"
+    },
+    "m1_no_glitch_filter/verilator": {
+     "status": "fail",
+     "first_assert": "T9 write with glitches: device address (write) not acknowledged"
+    },
+    "m2_no_read_increment/icarus": {
+     "status": "fail",
+     "first_assert": "T3 read back: read byte 1 = 0x89 expected 0xAB"
+    },
+    "m2_no_read_increment/verilator": {
+     "status": "fail",
+     "first_assert": "T3 read back: read byte 1 = 0x89 expected 0xAB"
+    },
+    "m3_wrong_address/icarus": {
+     "status": "fail",
+     "first_assert": "T2 write 4: device address (write) not acknowledged"
+    },
+    "m3_wrong_address/verilator": {
+     "status": "fail",
+     "first_assert": "T2 write 4: device address (write) not acknowledged"
+    },
+    "m4_write_aliases/icarus": {
+     "status": "fail",
+     "first_assert": "T4 write read-only after data byte 0: reg0_o=0xFF expected 0x89"
+    },
+    "m4_write_aliases/verilator": {
+     "status": "fail",
+     "first_assert": "T4 write read-only after data byte 0: reg0_o=0xFF expected 0x89"
+    },
+    "m5_ack_foreign/icarus": {
+     "status": "fail",
+     "first_assert": "T7 device 0x3D write: foreign address was acknowledged"
+    },
+    "m5_ack_foreign/verilator": {
+     "status": "fail",
+     "first_assert": "T7 device 0x3D write: foreign address was acknowledged"
+    },
+    "m6_unmapped_ff/icarus": {
+     "status": "fail",
+     "first_assert": "T8 read unmapped: read byte 0 = 0xFF expected 0x00"
+    },
+    "m6_unmapped_ff/verilator": {
+     "status": "fail",
+     "first_assert": "T8 read unmapped: read byte 0 = 0xFF expected 0x00"
+    },
+    "m7_pointer_cleared_on_start/icarus": {
+     "status": "fail",
+     "first_assert": "T4 read inputs: read byte 0 = 0x89 expected 0x12"
+    },
+    "m7_pointer_cleared_on_start/verilator": {
+     "status": "fail",
+     "first_assert": "T4 read inputs: read byte 0 = 0x89 expected 0x12"
+    },
+    "m8_lsb_first_read/icarus": {
+     "status": "fail",
+     "first_assert": "T3 read back: read byte 0 = 0x91 expected 0x89"
+    },
+    "m8_lsb_first_read/verilator": {
+     "status": "fail",
+     "first_assert": "T3 read back: read byte 0 = 0x91 expected 0x89"
+    }
+   }
+  },
   "prio_enc8": {
    "refs": {
     "ref.sv/icarus": "pass",
@@ -72,6 +284,94 @@
     "m4_off_by_one/verilator": {
      "status": "fail",
      "first_assert": "req=0x01: idx=1 expected 0"
+    }
+   }
+  },
+  "spi_master": {
+   "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+   },
+   "mutants": {
+    "m10_cpol_idle/icarus": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=1 CPHA=0: byte 0: clk cycles between sck_o edges [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], expected all 2"
+    },
+    "m10_cpol_idle/verilator": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=1 CPHA=0: byte 0: clk cycles between sck_o edges [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], expected all 2"
+    },
+    "m1_lsb_first/icarus": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=0 CPHA=0: slave received ['0x65'] expected ['0xa6']"
+    },
+    "m1_lsb_first/verilator": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=0 CPHA=0: slave received ['0x65'] expected ['0xa6']"
+    },
+    "m2_cpha_ignored/icarus": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=0 CPHA=1: slave received ['0xb3'] expected ['0x59']"
+    },
+    "m2_cpha_ignored/verilator": {
+     "status": "fail",
+     "first_assert": "T3 CPOL=0 CPHA=1: slave received ['0xb3'] expected ['0x59']"
+    },
+    "m3_divider_table/icarus": {
+     "status": "fail",
+     "first_assert": "T5 rate code 0100 (divide by 64): byte 0: clk cycles between sck_o edges [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], expected all 32"
+    },
+    "m3_divider_table/verilator": {
+     "status": "fail",
+     "first_assert": "T5 rate code 0100 (divide by 64): byte 0: clk cycles between sck_o edges [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], expected all 32"
+    },
+    "m4_icnt_ignored/icarus": {
+     "status": "fail",
+     "first_assert": "T6 SPIF after 2 of 3 transfers: register 1 = 0x85 expected 0x00 (mask 0x80)"
+    },
+    "m4_icnt_ignored/verilator": {
+     "status": "fail",
+     "first_assert": "T6 SPIF after 2 of 3 transfers: register 1 = 0x85 expected 0x00 (mask 0x80)"
+    },
+    "m5_spif_any_write/icarus": {
+     "status": "fail",
+     "first_assert": "T6 SPIF after writing SPSR without bit 7: register 1 = 0x05 expected 0x80 (mask 0x80)"
+    },
+    "m5_spif_any_write/verilator": {
+     "status": "fail",
+     "first_assert": "T6 SPIF after writing SPSR without bit 7: register 1 = 0x05 expected 0x80 (mask 0x80)"
+    },
+    "m6_no_wcol/icarus": {
+     "status": "fail",
+     "first_assert": "T7 WCOL after writing a full FIFO: register 1 = 0x01 expected 0x40 (mask 0x40)"
+    },
+    "m6_no_wcol/verilator": {
+     "status": "fail",
+     "first_assert": "T7 WCOL after writing a full FIFO: register 1 = 0x01 expected 0x40 (mask 0x40)"
+    },
+    "m7_spe_keeps_spif/icarus": {
+     "status": "fail",
+     "first_assert": "T1 SPSR reset value: dat_o is X/Z (X0000101)"
+    },
+    "m7_spe_keeps_spif/verilator": {
+     "status": "fail",
+     "first_assert": "T5 rate code 0000 status after enable: register 1 = 0x85 expected 0x05 (mask 0xFF)"
+    },
+    "m8_mstr_writable/icarus": {
+     "status": "fail",
+     "first_assert": "T2 SPCR read back: register 0 = 0x2D expected 0x3D (mask 0xFF)"
+    },
+    "m8_mstr_writable/verilator": {
+     "status": "fail",
+     "first_assert": "T2 SPCR read back: register 0 = 0x2D expected 0x3D (mask 0xFF)"
+    },
+    "m9_inta_ignores_spie/icarus": {
+     "status": "fail",
+     "first_assert": "T6: inta_o is 1 with SPIE=0"
+    },
+    "m9_inta_ignores_spie/verilator": {
+     "status": "fail",
+     "first_assert": "T6: inta_o is 1 with SPIE=0"
     }
    }
   },
@@ -196,6 +496,78 @@
     "m8_rd_data_on_ignored_read/verilator": {
      "status": "fail",
      "first_assert": "T3 drain: rd_data=0xA1 expected 0xA4"
+    }
+   }
+  },
+  "uart_fifo": {
+   "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+   },
+   "mutants": {
+    "m1_msb_first_tx/icarus": {
+     "status": "fail",
+     "first_assert": "T2[0] byte 0x55: transmitted byte 0xAA expected 0x55"
+    },
+    "m1_msb_first_tx/verilator": {
+     "status": "fail",
+     "first_assert": "T2[0] byte 0x55: transmitted byte 0xAA expected 0x55"
+    },
+    "m2_cts_ignored/icarus": {
+     "status": "fail",
+     "first_assert": "T3 cts_i = 1: unexpected frame on txd_o"
+    },
+    "m2_cts_ignored/verilator": {
+     "status": "fail",
+     "first_assert": "T3 cts_i = 1: unexpected frame on txd_o"
+    },
+    "m3_rx_overwrite_when_full/icarus": {
+     "status": "fail",
+     "first_assert": "T8: rts_o is 0 with a full RX FIFO"
+    },
+    "m3_rx_overwrite_when_full/verilator": {
+     "status": "fail",
+     "first_assert": "T8: rts_o is 0 with a full RX FIFO"
+    },
+    "m4_wrong_baud/icarus": {
+     "status": "fail",
+     "first_assert": "T2[0] byte 0x55: TX frame 0: bit 0 of the frame is not held for exactly 64 clk cycles (txd_o changes 60 cycles after the start of the start bit)"
+    },
+    "m4_wrong_baud/verilator": {
+     "status": "fail",
+     "first_assert": "T2[0] byte 0x55: TX frame 0: bit 0 of the frame is not held for exactly 64 clk cycles (txd_o changes 60 cycles after the start of the start bit)"
+    },
+    "m5_rts_never/icarus": {
+     "status": "fail",
+     "first_assert": "T7: rts_o is 0 with 4 bytes in the RX FIFO"
+    },
+    "m5_rts_never/verilator": {
+     "status": "fail",
+     "first_assert": "T7: rts_o is 0 with 4 bytes in the RX FIFO"
+    },
+    "m6_rx_msb_first/icarus": {
+     "status": "fail",
+     "first_assert": "T6[0] byte 0x3D: rx_data_o=0xBC expected 0x3D"
+    },
+    "m6_rx_msb_first/verilator": {
+     "status": "fail",
+     "first_assert": "T6[0] byte 0x3D: rx_data_o=0xBC expected 0x3D"
+    },
+    "m7_tx_full_at_3/icarus": {
+     "status": "fail",
+     "first_assert": "T3: tx_full_o is 1 with only 3 bytes in the TX FIFO"
+    },
+    "m7_tx_full_at_3/verilator": {
+     "status": "fail",
+     "first_assert": "T3: tx_full_o is 1 with only 3 bytes in the TX FIFO"
+    },
+    "m8_no_resync/icarus": {
+     "status": "fail",
+     "first_assert": "T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64"
+    },
+    "m8_no_resync/verilator": {
+     "status": "fail",
+     "first_assert": "T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64"
     }
    }
   }

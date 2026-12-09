@@ -1,0 +1,44 @@
+id: i2c_master
+class: fsm
+source: opencores
+origin: "OpenCores i2c master (Richard Herveille; permissive notice in file headers), master-only revision as shipped in github.com/freecores/i2cslave @ ffe84e9 model/; see ref.v header"
+title: I2C master with prescaler, command/status registers, clock stretching, arbitration-lost detection, interrupt
+module: i2c_master
+top_for_sim: i2c_master
+multi_module: true
+formats: [prose, table, wave, combined]
+ref_lint_waived: [WIDTHTRUNC]   # warnings of the OpenCores source, kept as published
+ports:
+  - {name: clk,    dir: input,  width: 1}
+  - {name: rst,    dir: input,  width: 1}
+  - {name: cyc_i,  dir: input,  width: 1}
+  - {name: stb_i,  dir: input,  width: 1}
+  - {name: we_i,   dir: input,  width: 1}
+  - {name: adr_i,  dir: input,  width: 3}
+  - {name: dat_i,  dir: input,  width: 8}
+  - {name: dat_o,  dir: output, width: 8}
+  - {name: ack_o,  dir: output, width: 1}
+  - {name: inta_o, dir: output, width: 1}
+  - {name: scl_i,  dir: input,  width: 1}
+  - {name: scl_o,  dir: output, width: 1}
+  - {name: sda_i,  dir: input,  width: 1}
+  - {name: sda_o,  dir: output, width: 1}
+requirements:   # hidden from the model
+  - "Bus: access = cyc_i & stb_i; ack_o one cycle wide, the cycle after the access is first sampled; dat_o valid with ack_o; each access takes effect once."
+  - "Registers: 0/1 PRER low/high (reset 0xFFFF), 2 CTR (bit 7 EN, bit 6 IEN; reset 0), 3 TXR (write) / RXR (read), 4 CR (write) / SR (read). Addresses 5..7 unused."
+  - "CR: 7 STA, 6 STO, 5 RD, 4 WR, 3 ACK (0 = acknowledge a read byte, 1 = do not), 0 IACK (clears IF). Written commands are ignored while EN = 0."
+  - "SR: 7 RxACK (acknowledge bit received for the last written byte, 0 = acknowledged), 6 BUSY (1 from a START to the next STOP on the bus), 5 AL, 4:2 zero, 1 TIP, 0 IF."
+  - "Command = optional START (also repeated START), then a byte written from TXR + acknowledge bit read (WR) or a byte read into RXR + acknowledge bit sent (RD), then optional STOP; STO alone = STOP only."
+  - "TIP = 1 from the write of a command containing RD or WR until it has completed; IF set on completion of any command and on arbitration loss; inta_o = IF & IEN."
+  - "Between commands without STOP the core keeps SCL low; after STOP and after reset both lines are released."
+  - "Timing with P = PRER + 1 clk cycles: SCL low >= P, SCL high >= P, SCL period 4P..6P+4 within a command when not stretched; sda_o changes only while SCL is low (except START/STOP) and >= P before SCL rises; START/STOP setup and hold >= P."
+  - "Clock stretching: after releasing scl_o the core waits until scl_i is high before timing the high phase."
+  - "Read data and acknowledge bits are sampled from sda_i while SCL is high."
+  - "Arbitration lost when (a) the core has released sda_o for a written 1 (data bit, or its own not-acknowledge) and sda_i is 0 while SCL is high, or (b) a STOP is seen on the bus during a command that is not the core's own STOP. Then: both lines released, command abandoned (TIP 0), AL = 1, IF = 1. AL is cleared by the next command with STA."
+  - "Synchronous active-high reset: registers at reset values, lines released, SR = 0."
+spec_fixes:
+  - "The datasheet gives the SCL rate only as clk / (5 * (PRER + 1)); the spec gives minimum times and a period window instead, which the reference meets (its period is 5P + 1 on this testbench's bus)."
+  - "The split scl_i / scl_o and sda_i / sda_o pins replace the core's pad signals (o = the core's active-low output enable)."
+  - "Unspecified and untested: RxACK after a read command, TIP during a STOP-only command, RXR outside a completed read, addresses 5..7, STA without RD/WR, RD together with WR, clearing EN or changing PRER while a command is active, CTR bits 5:0."
+  - "The asynchronous reset input of the core is tied inactive; only the synchronous reset is used."
+  - "Testbench relaxed 2026-12-09: a core may pull SCL low before a first START (the idle-spanning SCL high phase is not timed), and a command may take up to one full 16-bit prescaler period longer to start; neither was specified. Runs before that date are rescored in results_rescored.jsonl."

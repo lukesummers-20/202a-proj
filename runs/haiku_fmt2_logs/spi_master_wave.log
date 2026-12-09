@@ -1,0 +1,22 @@
+[haiku_fmt2_spi_master_wave] spi_master wave sv claude-haiku-5-5 x20
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      functional_logic   T2 SPER read back: register 3 = 0x81 expected 0xA5 (mask 0xFF)
+   s7      pass               
+   s8      pass               
+   s9      pass               
+   s10     pass               
+   s11     pass               
+   s12     pass               
+   s13     compile            %Error: runs/haiku_fmt2_spi_master_wave/designs/spi_master__wave__sv__claude-haiku-5-5/s13
+   s14     pass               
+   s15     pass               
+   s16     pass               
+   s17     pass               
+   s18     pass               
+   s19     functional_logic   T5 rate code 0100 (divide by 64): byte 0: clk cycles between sck_o edges [1, 1, 1, 1, 1, 1
+done -> runs/haiku_fmt2_spi_master_wave/results.jsonl

@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_wave_c1] spi_master wave sv openai/gpt-oss-120b x5
+   s0      functional_reset   T1 SPSR reset value: register 1 = 0xA1 expected 0x05 (mask 0xFF)
+   s1      compile            %Error: runs/gptoss_hard_spi_master_wave_c1/designs/spi_master__wave__sv__openai_gpt-oss-1
+   s2      functional_logic   T3 CPOL=0 CPHA=0: saw 21 sck_o edges, expected 16 for 1 byte(s)
+   s3      compile            %Error: runs/gptoss_hard_spi_master_wave_c1/designs/spi_master__wave__sv__openai_gpt-oss-1
+   s4      compile            %Error: runs/gptoss_hard_spi_master_wave_c1/designs/spi_master__wave__sv__openai_gpt-oss-1
+done -> runs/gptoss_hard_spi_master_wave_c1/results.jsonl

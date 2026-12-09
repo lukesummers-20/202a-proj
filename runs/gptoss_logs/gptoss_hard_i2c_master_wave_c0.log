@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_wave_c0] i2c_master wave sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_wave_c0/designs/i2c_master__wave__sv__opena
+   s2      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+   s3      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+   s4      compile            %Error: runs/gptoss_hard_i2c_master_wave_c0/designs/i2c_master__wave__sv__openai_gpt-oss-1
+done -> runs/gptoss_hard_i2c_master_wave_c0/results.jsonl

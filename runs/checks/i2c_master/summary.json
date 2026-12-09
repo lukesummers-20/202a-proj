@@ -1,0 +1,111 @@
+{
+  "problem": "i2c_master",
+  "sims": [
+    "icarus",
+    "verilator"
+  ],
+  "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+  },
+  "mutants": {
+    "m10_release_scl_after_cmd/icarus": {
+      "status": "fail",
+      "first_assert": "T4 read byte 0: SCL not held low after a command without STOP"
+    },
+    "m10_release_scl_after_cmd/verilator": {
+      "status": "fail",
+      "first_assert": "T4 read byte 0: SCL not held low after a command without STOP"
+    },
+    "m11_short_start_hold/icarus": {
+      "status": "fail",
+      "first_assert": "T3: SR=0x81 after START + address, expected 0x41"
+    },
+    "m11_short_start_hold/verilator": {
+      "status": "fail",
+      "first_assert": "T3: SR=0x81 after START + address, expected 0x41"
+    },
+    "m12_lsb_first/icarus": {
+      "status": "fail",
+      "first_assert": "T3: SR=0xC1 after START + address, expected 0x41"
+    },
+    "m12_lsb_first/verilator": {
+      "status": "fail",
+      "first_assert": "T3: SR=0xC1 after START + address, expected 0x41"
+    },
+    "m1_no_stretch/icarus": {
+      "status": "fail",
+      "first_assert": "T8 write: RxACK=1 after the address byte, expected 0"
+    },
+    "m1_no_stretch/verilator": {
+      "status": "fail",
+      "first_assert": "T8 write: RxACK=1 after the address byte, expected 0"
+    },
+    "m2_no_data_arbitration/icarus": {
+      "status": "fail",
+      "first_assert": "T10: AL not set after SDA was low while the core sent 1 (SR=0x41)"
+    },
+    "m2_no_data_arbitration/verilator": {
+      "status": "fail",
+      "first_assert": "T10: AL not set after SDA was low while the core sent 1 (SR=0x41)"
+    },
+    "m3_no_stop_arbitration/icarus": {
+      "status": "fail",
+      "first_assert": "T11: AL not set after a STOP from another device during a read (SR=0x01)"
+    },
+    "m3_no_stop_arbitration/verilator": {
+      "status": "fail",
+      "first_assert": "T11: AL not set after a STOP from another device during a read (SR=0x01)"
+    },
+    "m4_ack_inverted/icarus": {
+      "status": "fail",
+      "first_assert": "T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)"
+    },
+    "m4_ack_inverted/verilator": {
+      "status": "fail",
+      "first_assert": "T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)"
+    },
+    "m5_prescale_low_only/icarus": {
+      "status": "fail",
+      "first_assert": "T9 PRER=0x0103 address: START: SDA fell 100 cycles after SCL rose, minimum 260 (clk cycle 17030, P=260)"
+    },
+    "m5_prescale_low_only/verilator": {
+      "status": "fail",
+      "first_assert": "T9 PRER=0x0103 address: START: SDA fell 100 cycles after SCL rose, minimum 260 (clk cycle 17030, P=260)"
+    },
+    "m6_al_sticky/icarus": {
+      "status": "fail",
+      "first_assert": "T10 recovery address: AL set without a conflict (SR=0x61)"
+    },
+    "m6_al_sticky/verilator": {
+      "status": "fail",
+      "first_assert": "T10 recovery address: AL set without a conflict (SR=0x61)"
+    },
+    "m7_enabled_always/icarus": {
+      "status": "fail",
+      "first_assert": "T2: bus activity while the core is disabled"
+    },
+    "m7_enabled_always/verilator": {
+      "status": "fail",
+      "first_assert": "T2: bus activity while the core is disabled"
+    },
+    "m8_busy_never_clears/icarus": {
+      "status": "fail",
+      "first_assert": "T3 write transfer BUSY: register 4 = 0x41 expected 0x00 (mask 0x40)"
+    },
+    "m8_busy_never_clears/verilator": {
+      "status": "fail",
+      "first_assert": "T3 write transfer BUSY: register 4 = 0x41 expected 0x00 (mask 0x40)"
+    },
+    "m9_inta_ignores_ien/icarus": {
+      "status": "fail",
+      "first_assert": "T7: inta_o is 1 with IEN=0"
+    },
+    "m9_inta_ignores_ien/verilator": {
+      "status": "fail",
+      "first_assert": "T7: inta_o is 1 with IEN=0"
+    }
+  },
+  "kill_rate": "24/24",
+  "distinct_first_asserts": 12
+}

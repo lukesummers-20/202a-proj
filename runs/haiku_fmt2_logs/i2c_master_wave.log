@@ -1,0 +1,22 @@
+[haiku_fmt2_i2c_master_wave] i2c_master wave sv claude-haiku-5-5 x20
+   s0      functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s1      pass               
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      pass               
+   s6      compile            %Error: runs/haiku_fmt2_i2c_master_wave/designs/i2c_master__wave__sv__claude-haiku-5-5/s6_
+   s7      functional_logic   T4 RXR after read byte 2: register 3 = 0x00 expected 0xFF (mask 0xFF)
+   s8      pass               
+   s9      pass               
+   s10     pass               
+   s11     functional_logic   T8 write data byte 1: STOP: SDA rose 1 cycles after SCL rose, minimum 8 (clk cycle 8246, P
+   s12     functional_logic   T9 PRER=0x0103 address: SCL high for 80 cycles, minimum 260 (clk cycle 13929, P=260)
+   s13     pass               
+   s14     functional_logic   T8 read read byte 1: STOP: SDA rose 2 cycles after SCL rose, minimum 8 (clk cycle 9617, P=
+   s15     pass               
+   s16     pass               
+   s17     functional_logic   T3: SR=0x21 after START + address, expected 0x41
+   s18     functional_logic   T4 RXR after read byte 0: register 3 = 0x20 expected 0x3C (mask 0xFF)
+   s19     pass               
+done -> runs/haiku_fmt2_i2c_master_wave/results.jsonl

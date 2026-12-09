@@ -1,0 +1,306 @@
+[cvdp_screen] 390 generations to request from claude-haiku-5-5
+[cvdp_screen] 390 designs to simulate
+   64b66b_encoder_0001                              claude-haiku-5-5   s0 pass          
+   64b66b_encoder_0001                              claude-haiku-5-5   s1 pass          
+   64b66b_encoder_0001                              claude-haiku-5-5   s2 pass          
+   64b66b_encoder_0001                              claude-haiku-5-5   s3 pass          
+   64b66b_encoder_0001                              claude-haiku-5-5   s4 pass          
+   16qam_mapper_0001                                claude-haiku-5-5   s3 pass          
+   16qam_mapper_0001                                claude-haiku-5-5   s1 pass          
+   16qam_mapper_0001                                claude-haiku-5-5   s2 pass          
+   16qam_mapper_0001                                claude-haiku-5-5   s4 pass          
+   16qam_mapper_0001                                claude-haiku-5-5   s0 pass          
+   8x3_priority_encoder_0001                        claude-haiku-5-5   s0 pass          
+   8x3_priority_encoder_0001                        claude-haiku-5-5   s1 pass          
+   8x3_priority_encoder_0001                        claude-haiku-5-5   s2 pass          
+   8x3_priority_encoder_0001                        claude-haiku-5-5   s3 pass          
+   8x3_priority_encoder_0001                        claude-haiku-5-5   s4 pass          
+   Carry_Lookahead_Adder_0001                       claude-haiku-5-5   s2 pass          
+   Carry_Lookahead_Adder_0001                       claude-haiku-5-5   s0 pass          
+   Carry_Lookahead_Adder_0001                       claude-haiku-5-5   s3 pass          
+   Carry_Lookahead_Adder_0001                       claude-haiku-5-5   s1 pass          
+   Carry_Lookahead_Adder_0001                       claude-haiku-5-5   s4 pass          
+   GFCM_0001                                        claude-haiku-5-5   s4 fail          AssertionError: Glitch detected, clkout is 1
+   GFCM_0001                                        claude-haiku-5-5   s3 fail          AssertionError: Glitch detected, clkout is 1
+   GFCM_0001                                        claude-haiku-5-5   s2 fail          AssertionError: Glitch detected, clkout is 1
+   GFCM_0001                                        claude-haiku-5-5   s1 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_GFCM_0001__cl
+   GFCM_0001                                        claude-haiku-5-5   s0 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_GFCM_0001__cl
+   apb_dsp_unit_0001                                claude-haiku-5-5   s0 pass          
+   apb_dsp_unit_0001                                claude-haiku-5-5   s3 pass          
+   apb_dsp_unit_0001                                claude-haiku-5-5   s1 fail          raise ValueError(
+   apb_gpio_0001                                    claude-haiku-5-5   s0 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_dsp_unit_0001                                claude-haiku-5-5   s4 pass          
+   apb_gpio_0001                                    claude-haiku-5-5   s2 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_gpio_0001                                    claude-haiku-5-5   s1 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_dsp_unit_0001                                claude-haiku-5-5   s2 pass          
+   apb_history_shift_register_0001                  claude-haiku-5-5   s0 fail          AssertionError: pslverr not asserted on invalid address
+   apb_gpio_0001                                    claude-haiku-5-5   s3 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_gpio_0001                                    claude-haiku-5-5   s4 fail          AssertionError: Some test cases failed. Check the log for details:
+   16qam_mapper_0006                                claude-haiku-5-5   s0 pass          
+   apb_history_shift_register_0001                  claude-haiku-5-5   s1 fail          AssertionError: control_register changed despite clock gating: Expected 0x4, got 0
+   apb_history_shift_register_0001                  claude-haiku-5-5   s4 fail          AssertionError: pslverr not asserted on invalid address
+   apb_history_shift_register_0001                  claude-haiku-5-5   s2 fail          AssertionError: pslverr not asserted on invalid address
+   apb_history_shift_register_0001                  claude-haiku-5-5   s3 fail          AssertionError: pslverr not asserted on invalid address
+   axi_stream_upscale_0001                          claude-haiku-5-5   s1 fail          AssertionError: [ERROR] s_axis_ready : 1
+   axi_stream_upscale_0001                          claude-haiku-5-5   s0 fail          AssertionError: [ERROR] s_axis_ready : 1
+   axi_stream_upscale_0001                          claude-haiku-5-5   s2 fail          AssertionError: [ERROR] s_axis_ready : 1
+   axi_stream_upscale_0001                          claude-haiku-5-5   s3 fail          AssertionError: [ERROR] s_axis_ready : 1
+   axi_stream_upscale_0001                          claude-haiku-5-5   s4 fail          AssertionError: [ERROR] s_axis_ready : 1
+   16qam_mapper_0006                                claude-haiku-5-5   s3 pass          
+   16qam_mapper_0006                                claude-haiku-5-5   s2 pass          
+   16qam_mapper_0006                                claude-haiku-5-5   s1 pass          
+   16qam_mapper_0006                                claude-haiku-5-5   s4 pass          
+   axi_register_0001                                claude-haiku-5-5   s1 pass          
+   axis_joiner_0001                                 claude-haiku-5-5   s0 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   axi_register_0001                                claude-haiku-5-5   s0 pass          
+   axis_joiner_0001                                 claude-haiku-5-5   s1 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   barrel_shifter_0001                              claude-haiku-5-5   s0 pass          
+   barrel_shifter_0001                              claude-haiku-5-5   s1 pass          
+   axis_joiner_0001                                 claude-haiku-5-5   s2 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   barrel_shifter_0001                              claude-haiku-5-5   s3 pass          
+   barrel_shifter_0001                              claude-haiku-5-5   s4 pass          
+   barrel_shifter_0001                              claude-haiku-5-5   s2 pass          
+   axis_joiner_0001                                 claude-haiku-5-5   s3 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   axil_precision_counter_0001                      claude-haiku-5-5   s3 fail          AssertionError: Elapsed time register after reset: Expected 0, got 16
+   axi_register_0001                                claude-haiku-5-5   s4 pass          
+   axi_register_0001                                claude-haiku-5-5   s2 pass          
+   axi_register_0001                                claude-haiku-5-5   s3 pass          
+   axis_joiner_0001                                 claude-haiku-5-5   s4 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   bcd_to_excess_3_0001                             claude-haiku-5-5   s0 pass          
+   bcd_to_excess_3_0001                             claude-haiku-5-5   s1 pass          
+   bcd_to_excess_3_0001                             claude-haiku-5-5   s3 pass          
+   bcd_counter_0001                                 claude-haiku-5-5   s0 pass          
+   bcd_to_excess_3_0001                             claude-haiku-5-5   s2 pass          
+   bcd_counter_0001                                 claude-haiku-5-5   s1 pass          
+   bcd_to_excess_3_0001                             claude-haiku-5-5   s4 pass          
+   binary_to_one_hot_decoder_0001                   claude-haiku-5-5   s1 pass          
+   axil_precision_counter_0001                      claude-haiku-5-5   s1 fail          AssertionError: Elapsed time register after reset: Expected 0, got 8
+   binary_to_one_hot_decoder_0001                   claude-haiku-5-5   s0 pass          
+   binary_to_one_hot_decoder_0001                   claude-haiku-5-5   s2 pass          
+   binary_to_one_hot_decoder_0001                   claude-haiku-5-5   s4 pass          
+   bcd_counter_0001                                 claude-haiku-5-5   s4 pass          
+   binary_to_one_hot_decoder_0001                   claude-haiku-5-5   s3 pass          
+   caesar_cipher_0001                               claude-haiku-5-5   s2 pass          
+   bcd_counter_0001                                 claude-haiku-5-5   s3 pass          
+   caesar_cipher_0001                               claude-haiku-5-5   s3 pass          
+   axil_precision_counter_0001                      claude-haiku-5-5   s4 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_axil_precisio
+   caesar_cipher_0001                               claude-haiku-5-5   s1 pass          
+   caesar_cipher_0001                               claude-haiku-5-5   s0 pass          
+   caesar_cipher_0001                               claude-haiku-5-5   s4 pass          
+   bcd_counter_0001                                 claude-haiku-5-5   s2 pass          
+   car_parking_management_0001                      claude-haiku-5-5   s0 pass          
+   cascaded_adder_0001                              claude-haiku-5-5   s1 pass          
+   cascaded_adder_0001                              claude-haiku-5-5   s0 pass          
+   car_parking_management_0001                      claude-haiku-5-5   s2 pass          
+   cascaded_adder_0001                              claude-haiku-5-5   s3 pass          
+   car_parking_management_0001                      claude-haiku-5-5   s1 pass          
+   car_parking_management_0001                      claude-haiku-5-5   s4 pass          
+   clock_divider_0003                               claude-haiku-5-5   s0 pass          
+   clock_divider_0003                               claude-haiku-5-5   s1 pass          
+   car_parking_management_0001                      claude-haiku-5-5   s3 pass          
+   clock_divider_0003                               claude-haiku-5-5   s4 pass          
+   clock_divider_0003                               claude-haiku-5-5   s2 pass          
+   clock_divider_0003                               claude-haiku-5-5   s3 pass          
+   comparator_0001                                  claude-haiku-5-5   s0 pass          
+   comparator_0001                                  claude-haiku-5-5   s1 pass          
+   complex_multiplier_0001                          claude-haiku-5-5   s1 pass          
+   complex_multiplier_0001                          claude-haiku-5-5   s0 pass          
+   comparator_0001                                  claude-haiku-5-5   s3 pass          
+   comparator_0001                                  claude-haiku-5-5   s2 pass          
+   comparator_0001                                  claude-haiku-5-5   s4 pass          
+   complex_multiplier_0001                          claude-haiku-5-5   s2 pass          
+   cascaded_adder_0001                              claude-haiku-5-5   s4 pass          
+   complex_multiplier_0001                          claude-haiku-5-5   s4 pass          
+   complex_multiplier_0001                          claude-haiku-5-5   s3 pass          
+   concatenate_0001                                 claude-haiku-5-5   s0 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   concatenate_0001                                 claude-haiku-5-5   s2 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   concatenate_0001                                 claude-haiku-5-5   s1 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   concatenate_0001                                 claude-haiku-5-5   s4 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   concatenate_0001                                 claude-haiku-5-5   s3 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   configurable_digital_low_pass_filter_0001        claude-haiku-5-5   s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_configurable_
+   configurable_digital_low_pass_filter_0001        claude-haiku-5-5   s1 pass          
+   configurable_digital_low_pass_filter_0001        claude-haiku-5-5   s0 pass          
+   configurable_digital_low_pass_filter_0001        claude-haiku-5-5   s2 pass          
+   axil_precision_counter_0001                      claude-haiku-5-5   s2 pass          
+   configurable_digital_low_pass_filter_0001        claude-haiku-5-5   s4 pass          
+   configurable_digital_low_pass_filter_0004        claude-haiku-5-5   s1 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0004        claude-haiku-5-5   s0 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   convolutional_encoder_0001                       claude-haiku-5-5   s0 pass          
+   convolutional_encoder_0001                       claude-haiku-5-5   s1 pass          
+   convolutional_encoder_0001                       claude-haiku-5-5   s2 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   convolutional_encoder_0001                       claude-haiku-5-5   s3 pass          
+   convolutional_encoder_0001                       claude-haiku-5-5   s4 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   configurable_digital_low_pass_filter_0004        claude-haiku-5-5   s2 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0014        claude-haiku-5-5   s0 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_configurable_
+   configurable_digital_low_pass_filter_0004        claude-haiku-5-5   s3 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   cascaded_adder_0001                              claude-haiku-5-5   s2 pass          
+   configurable_digital_low_pass_filter_0004        claude-haiku-5-5   s4 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   data_width_converter_0003                        claude-haiku-5-5   s0 pass          
+   data_width_converter_0003                        claude-haiku-5-5   s1 pass          
+   data_width_converter_0003                        claude-haiku-5-5   s2 pass          
+   data_bus_controller_0001                         claude-haiku-5-5   s0 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   data_width_converter_0003                        claude-haiku-5-5   s3 pass          
+   data_bus_controller_0001                         claude-haiku-5-5   s1 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   configurable_digital_low_pass_filter_0014        claude-haiku-5-5   s1 pass          
+   data_width_converter_0003                        claude-haiku-5-5   s4 pass          
+   dbi_0001                                         claude-haiku-5-5   s0 pass          
+   dbi_0001                                         claude-haiku-5-5   s1 pass          
+   data_bus_controller_0001                         claude-haiku-5-5   s2 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   configurable_digital_low_pass_filter_0014        claude-haiku-5-5   s4 fail          AssertionError: assert 536838144 == 0
+   dbi_0001                                         claude-haiku-5-5   s3 pass          
+   dbi_0001                                         claude-haiku-5-5   s2 pass          
+   data_bus_controller_0001                         claude-haiku-5-5   s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_data_bus_cont
+   dbi_0001                                         claude-haiku-5-5   s4 pass          
+   data_bus_controller_0001                         claude-haiku-5-5   s4 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   configurable_digital_low_pass_filter_0014        claude-haiku-5-5   s2 pass          
+   digital_dice_roller_0001                         claude-haiku-5-5   s0 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_dice_roller_0001                         claude-haiku-5-5   s1 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_dice_roller_0001                         claude-haiku-5-5   s2 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_dice_roller_0001                         claude-haiku-5-5   s3 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_dice_roller_0001                         claude-haiku-5-5   s4 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   decode_firstbit_0001                             claude-haiku-5-5   s1 pass          
+   edge_detector_0001                               claude-haiku-5-5   s0 pass          
+   digital_stopwatch_0001                           claude-haiku-5-5   s1 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_stopwatch_0001                           claude-haiku-5-5   s0 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   edge_detector_0001                               claude-haiku-5-5   s1 pass          
+   edge_detector_0001                               claude-haiku-5-5   s2 pass          
+   digital_stopwatch_0001                           claude-haiku-5-5   s2 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   digital_stopwatch_0001                           claude-haiku-5-5   s4 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   edge_detector_0001                               claude-haiku-5-5   s3 pass          
+   digital_stopwatch_0001                           claude-haiku-5-5   s3 fail          raise AttributeError(f"{self._path} contains no child object named {name}")
+   ethernet_packet_parser_0001                      claude-haiku-5-5   s3 compile_error error: Unable to find the root module "field_extract" in the Verilog source.
+   edge_detector_0001                               claude-haiku-5-5   s4 pass          
+   ethernet_packet_parser_0001                      claude-haiku-5-5   s2 compile_error error: Unable to find the root module "field_extract" in the Verilog source.
+   ethernet_packet_parser_0001                      claude-haiku-5-5   s0 compile_error error: Unable to find the root module "field_extract" in the Verilog source.
+   decode_firstbit_0001                             claude-haiku-5-5   s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_decode_firstb
+   configurable_digital_low_pass_filter_0014        claude-haiku-5-5   s3 fail          AssertionError: assert -1 == 0
+   ethernet_packet_parser_0001                      claude-haiku-5-5   s1 compile_error error: Unable to find the root module "field_extract" in the Verilog source.
+   ethernet_packet_parser_0001                      claude-haiku-5-5   s4 compile_error error: Unable to find the root module "field_extract" in the Verilog source.
+   decode_firstbit_0001                             claude-haiku-5-5   s2 fail          E       RuntimeError: Command failed with return code: 134
+   decode_firstbit_0001                             claude-haiku-5-5   s0 pass          
+   decode_firstbit_0001                             claude-haiku-5-5   s4 pass          
+   factorial_0001                                   claude-haiku-5-5   s0 pass          
+   factorial_0001                                   claude-haiku-5-5   s1 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s0 pass          
+   factorial_0001                                   claude-haiku-5-5   s2 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s1 pass          
+   fibonacci_series_0001                            claude-haiku-5-5   s0 fail          AssertionError: Expected 1, but got 2 from DUT.
+   events_to_apb_0001                               claude-haiku-5-5   s2 pass          
+   events_to_apb_0001                               claude-haiku-5-5   s4 fail          AssertionError: Design should return to IDLE after 15 cycles, but it happened afte
+   events_to_apb_0001                               claude-haiku-5-5   s3 fail          AssertionError: Design should return to IDLE after 15 cycles, but it happened afte
+   factorial_0001                                   claude-haiku-5-5   s4 pass          
+   fibonacci_series_0001                            claude-haiku-5-5   s1 fail          AssertionError: Expected 1, but got 2 from DUT.
+   factorial_0001                                   claude-haiku-5-5   s3 pass          
+   fibonacci_series_0001                            claude-haiku-5-5   s2 pass          
+   fibonacci_series_0001                            claude-haiku-5-5   s3 fail          AssertionError: Expected 1, but got 2 from DUT.
+   fibonacci_series_0001                            claude-haiku-5-5   s4 fail          AssertionError: Expected 1, but got 2 from DUT.
+   fifo_async_0001                                  claude-haiku-5-5   s1 fail          raise ValueError(
+   fifo_async_0001                                  claude-haiku-5-5   s0 fail          raise ValueError(
+   fifo_async_0001                                  claude-haiku-5-5   s3 fail          raise ValueError(
+   fifo_async_0001                                  claude-haiku-5-5   s2 fail          raise ValueError(
+   fifo_async_0001                                  claude-haiku-5-5   s4 fail          raise ValueError(
+   filo_0005                                        claude-haiku-5-5   s0 pass          
+   filo_0005                                        claude-haiku-5-5   s2 pass          
+   fsm_seq_detector_0001                            claude-haiku-5-5   s1 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-haiku-5-5   s2 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   filo_0005                                        claude-haiku-5-5   s1 pass          
+   fsm_seq_detector_0001                            claude-haiku-5-5   s4 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-haiku-5-5   s0 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-haiku-5-5   s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   gf_multiplier_0001                               claude-haiku-5-5   s1 pass          
+   gf_multiplier_0001                               claude-haiku-5-5   s0 pass          
+   gf_multiplier_0001                               claude-haiku-5-5   s2 pass          
+   filo_0005                                        claude-haiku-5-5   s3 pass          
+   gf_multiplier_0001                               claude-haiku-5-5   s4 pass          
+   gf_multiplier_0001                               claude-haiku-5-5   s3 pass          
+   hamming_code_tx_and_rx_0001                      claude-haiku-5-5   s0 pass          
+   hamming_code_tx_and_rx_0001                      claude-haiku-5-5   s2 pass          
+   filo_0005                                        claude-haiku-5-5   s4 pass          
+   hamming_code_tx_and_rx_0001                      claude-haiku-5-5   s1 pass          
+   hamming_code_tx_and_rx_0001                      claude-haiku-5-5   s3 pass          
+   hamming_code_tx_and_rx_0001                      claude-haiku-5-5   s4 pass          
+   hamming_code_tx_and_rx_0003                      claude-haiku-5-5   s1 pass          
+   hamming_code_tx_and_rx_0003                      claude-haiku-5-5   s0 pass          
+   hamming_code_tx_and_rx_0003                      claude-haiku-5-5   s2 pass          
+   hamming_code_tx_and_rx_0003                      claude-haiku-5-5   s3 pass          
+   hamming_code_tx_and_rx_0003                      claude-haiku-5-5   s4 pass          
+   hebbian_rule_0017                                claude-haiku-5-5   s2 compile_error error: Unable to find the root module "hebb_gates" in the Verilog source.
+   hebbian_rule_0017                                claude-haiku-5-5   s1 compile_error error: Unable to find the root module "hebb_gates" in the Verilog source.
+   hebbian_rule_0017                                claude-haiku-5-5   s0 compile_error error: Unable to find the root module "hebb_gates" in the Verilog source.
+   hill_cipher_0001                                 claude-haiku-5-5   s1 fail          AssertionError: Clock latency should be equal to 3.
+   gcd_0001                                         claude-haiku-5-5   s1 fail          AssertionError: The design latency to calculate the GCD is incorrect. A=1, B=1, Ou
+   hill_cipher_0001                                 claude-haiku-5-5   s2 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_hill_cipher_0
+   hill_cipher_0001                                 claude-haiku-5-5   s0 fail          AssertionError: Test Case 2 (Maximum Values) failed: Expected 0, got 6342
+   gcd_0001                                         claude-haiku-5-5   s0 fail          AssertionError: The design latency to calculate the GCD is incorrect. A=31, B=1, O
+   gcd_0001                                         claude-haiku-5-5   s3 pass          
+   hebbian_rule_0017                                claude-haiku-5-5   s3 compile_error error: Unable to find the root module "hebb_gates" in the Verilog source.
+   hill_cipher_0001                                 claude-haiku-5-5   s4 fail          AssertionError: Test Case 2 (Maximum Values) failed: Expected 0, got 6342
+   hill_cipher_0001                                 claude-haiku-5-5   s3 fail          AssertionError: Clock latency should be equal to 3.
+   hebbian_rule_0017                                claude-haiku-5-5   s4 compile_error error: Unable to find the root module "hebb_gates" in the Verilog source.
+   gcd_0001                                         claude-haiku-5-5   s2 fail          AssertionError: The design latency to calculate the GCD is incorrect. A=31, B=1, O
+   load_store_unit_0001                             claude-haiku-5-5   s1 fail          AssertionError: Dmem address mismatch: Expected:2252309783, Got:2232911127
+   load_store_unit_0001                             claude-haiku-5-5   s0 fail          AssertionError: Dmem address mismatch: Expected:2252309783, Got:2232877056
+   load_store_unit_0001                             claude-haiku-5-5   s2 pass          
+   load_store_unit_0001                             claude-haiku-5-5   s3 fail          AssertionError: Dmem address mismatch: Expected:2252309783, Got:2232877056
+   load_store_unit_0001                             claude-haiku-5-5   s4 fail          AssertionError: Dmem address mismatch: Expected:591454983, Got:1088620288
+   matrix_multiplier_0001                           claude-haiku-5-5   s0 pass          
+   matrix_multiplier_0001                           claude-haiku-5-5   s2 pass          
+   matrix_multiplier_0001                           claude-haiku-5-5   s1 pass          
+   morse_code_0001                                  claude-haiku-5-5   s0 pass          
+   morse_code_0001                                  claude-haiku-5-5   s1 pass          
+   morse_code_0001                                  claude-haiku-5-5   s2 pass          
+   matrix_multiplier_0001                           claude-haiku-5-5   s3 pass          
+   morse_code_0001                                  claude-haiku-5-5   s3 pass          
+   matrix_multiplier_0001                           claude-haiku-5-5   s4 pass          
+   morse_code_0001                                  claude-haiku-5-5   s4 pass          
+   moving_average_0001                              claude-haiku-5-5   s0 pass          
+   gcd_0001                                         claude-haiku-5-5   s4 fail          AssertionError: The design latency to calculate the GCD is incorrect. A=1, B=1, Ou
+   moving_average_0001                              claude-haiku-5-5   s1 pass          
+   moving_average_0001                              claude-haiku-5-5   s2 pass          
+   moving_average_0001                              claude-haiku-5-5   s3 pass          
+   microcode_sequencer_0001                         claude-haiku-5-5   s0 fail          AssertionError: Fetch R Instruction - d_out mismatch
+   microcode_sequencer_0001                         claude-haiku-5-5   s4 fail          AssertionError: Fetch R Instruction - d_out mismatch
+   microcode_sequencer_0001                         claude-haiku-5-5   s2 fail          AssertionError: Fetch R+D Instruction - d_out mismatch
+   moving_average_0001                              claude-haiku-5-5   s4 pass          
+   nbit_swizzling_0001                              claude-haiku-5-5   s0 pass          
+   nbit_swizzling_0001                              claude-haiku-5-5   s1 pass          
+   nbit_swizzling_0001                              claude-haiku-5-5   s3 pass          
+   palindrome_3b_0002                               claude-haiku-5-5   s0 pass          
+   nbit_swizzling_0001                              claude-haiku-5-5   s4 pass          
+   palindrome_3b_0002                               claude-haiku-5-5   s1 pass          
+   packet_controller_0001                           claude-haiku-5-5   s2 pass          
+   packet_controller_0001                           claude-haiku-5-5   s1 fail          AssertionError: Tx_start_o not asserted for byte 0
+   packet_controller_0001                           claude-haiku-5-5   s0 fail          AssertionError: Tx_start_o not asserted for byte 0
+   packet_controller_0001                           claude-haiku-5-5   s4 pass          
+   nbit_swizzling_0001                              claude-haiku-5-5   s2 pass          
+   palindrome_3b_0002                               claude-haiku-5-5   s3 pass          
+   packet_controller_0001                           claude-haiku-5-5   s3 pass          
+   palindrome_3b_0002                               claude-haiku-5-5   s2 pass          
+   palindrome_3b_0002                               claude-haiku-5-5   s4 pass          
+   microcode_sequencer_0001                         claude-haiku-5-5   s3 fail          AssertionError: Fetch PC Instruction 1 - d_out mismatch
+   microcode_sequencer_0001                         claude-haiku-5-5   s1 fail          AssertionError: Fetch PC Instruction 1 - d_out mismatch
+   perfect_squares_0001                             claude-haiku-5-5   s0 pass          
+   axil_precision_counter_0001                      claude-haiku-5-5   s0 timeout            0.00ns WARNING  gpi                                Unable to create read_mux 
+   perceptron_0001                                  claude-haiku-5-5   s0 pass          
+   perceptron_0001                                  claude-haiku-5-5   s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_perceptron_00
+   perfect_squares_0001                             claude-haiku-5-5   s1 pass          
+   perfect_squares_0001                             claude-haiku-5-5   s2 pass          
+   perceptron_0001                                  claude-haiku-5-5   s4 pass          
+   perfect_squares_0001                             claude-haiku-5-5   s3 pass          
+   piso_0001                                        claude-haiku-5-5   s0 pass          
+   perfect_squares_0001                             claude-haiku-5-5   s4 pass          
+   piso_0001                                        claude-haiku-5-5   s2 pass          
+   piso_0001                                        claude-haiku-5-5   s1 pass          
+   piso_0001                                        claude-haiku-5-5   s4 pass          
+   piso_0001                                        claude-haiku-5-5   s3 fail          AssertionError: Serial data sequence is not correct
+   prbs_gen_0003                                    claude-haiku-5-5   s0 fail          AssertionError: Mismatch at cycle 0: Expected 10111000, Got 11001010
+   prbs_gen_0003                                    claude-haiku-5-5   s1 fail          AssertionError: Mismatch at cycle 0: Expected 10111000, Got 11001010
+   prbs_gen_0003                                    claude-haiku-5-5   s2 fail          AssertionError: Mismatch at cycle 0: Expected 10111000, Got 11001010
+   prbs_gen_0003                                    claude-haiku-5-5   s3 fail          AssertionError: Mismatch at cycle 0: Expected 10111000, Got 11001010
+   prbs_gen_0003                                    claude-haiku-5-5   s4 fail          AssertionError: Mismatch at cycle 0: Expected 10111000, Got 11001010
+   reverse_bits_0001                                claude-haiku-5-5   s0 pass          
+   reverse_bits_0001                                claude-haiku-5-5   s1 pass          
+   reverse_bits_0001                                claude-haiku-5-5   s2 pass          
+   reverse_bits_0001                                claude-haiku-5-5   s3 pass          
+   restoring_division_0001                          claude-haiku-5-5   s1 pass          
+   reverse_bits_0001                                claude-haiku-5-5   s4 pass          

@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_prose_c0] i2c_master prose sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_hard_i2c_master_prose_c0/designs/i2c_master__prose__sv__openai_gpt-oss
+   s1      functional_logic   T3: SR=0x00 right after the command, expected TIP=1 IF=0
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_prose_c0/designs/i2c_master__prose__sv__ope
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_prose_c0/designs/i2c_master__prose__sv__ope
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_prose_c0/designs/i2c_master__prose__sv__ope
+done -> runs/gptoss_hard_i2c_master_prose_c0/results.jsonl

@@ -1,0 +1,1243 @@
+[
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s0",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s3",
+  "format": "combined",
+  "orig": "erlapping bits of same packed variable: 'spi_slave_rx.valid'",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "compile_error",
+    "ts to potentially overlapping bits of same packed variable: 'spi_slave_rx.valid'"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s9",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s2",
+  "format": "combined",
+  "orig": "T2: data=0x4B expected 0xA5",
+  "applicable": [],
+  "tried": {},
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s4",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0x00 expected 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s6",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s7",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s8",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s0",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s1",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s2",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s4",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s8",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s3",
+  "format": "prose",
+  "orig": "v:65:19: syntax error, unexpected IDENTIFIER, expecting \"'{\"",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "compile_error",
+    "x_prose_c0_s3/swap.sv:65:19: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s6",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s8",
+  "format": "prose",
+  "orig": "T2: data=0x00 expected 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s9",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s0",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s5",
+  "format": "prose",
+  "orig": "T2: data=0xAA expected 0x55",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s7",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s8",
+  "format": "prose",
+  "orig": "T2: data=0x00 expected 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s0",
+  "format": "prose",
+  "orig": "T2: data=0xAA expected 0x55",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s2",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0x00 expected 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s3",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "swap_bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s5",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s6",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s7",
+  "format": "prose",
+  "orig": "v:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\"",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "compile_error",
+    "x_prose_c2_s7/swap.sv:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+   ],
+   "declinit": [
+    "compile_error",
+    "ose_c2_s7/declinit.sv:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+   ],
+   "swap_declinit": [
+    "compile_error",
+    "2_s7/swap_declinit.sv:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s9",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s1",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s3",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s6",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s0",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s1",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s2",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s4",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s7",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s8",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s9",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0x00 expected 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s0",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s2",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s4",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s5",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s1",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0x00 expected 0xA5"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "fail",
+    "T2: data=0x00 expected 0xA5"
+   ],
+   "swap_declinit": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder_declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s2",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s3",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s4",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s5",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s6",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s8",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder_declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s9",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s1",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ]
+  },
+  "fix": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s3",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s4",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s5",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: data=0xAA expected 0x55"
+   ],
+   "bitorder": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s5",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap",
+   "declinit"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "declinit": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "swap_declinit": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "swap",
+   "declinit"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s6",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "applicable": [
+   "swap",
+   "bitorder"
+  ],
+  "tried": {
+   "swap": [
+    "fail",
+    "T2: valid never asserted for byte 0xA5"
+   ],
+   "bitorder": [
+    "pass",
+    ""
+   ]
+  },
+  "fix": [
+   "bitorder"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "applicable": [
+   "swap"
+  ],
+  "tried": {},
+  "fix": [
+   "swap"
+  ]
+ }
+]

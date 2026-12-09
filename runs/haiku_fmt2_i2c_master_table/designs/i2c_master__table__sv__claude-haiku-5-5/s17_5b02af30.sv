@@ -1,0 +1,251 @@
+module i2c_master (
+    input  logic       clk,     // system clock
+    input  logic       rst,     // active-high synchronous reset
+    input  logic       cyc_i,   // bus cycle valid
+    input  logic       stb_i,   // bus strobe
+    input  logic       we_i,    // 1 = write, 0 = read
+    input  logic [2:0] adr_i,   // register address
+    input  logic [7:0] dat_i,   // write data
+    output logic [7:0] dat_o,   // read data
+    output logic       ack_o,   // bus acknowledge
+    output logic       inta_o,  // interrupt request
+    input  logic       scl_i,   // I2C clock line as seen on the bus
+    output logic       scl_o,   // 0 = this device pulls the clock line low, 1 = released
+    input  logic       sda_i,   // I2C data line as seen on the bus
+    output logic       sda_o    // 0 = this device pulls the data line low, 1 = released
+);
+
+  typedef enum logic [2:0] {
+    PH_IDLE  = 3'd0,
+    PH_HOLD  = 3'd1,
+    PH_START = 3'd2,
+    PH_BYTE  = 3'd3,
+    PH_ACK   = 3'd4,
+    PH_STOP  = 3'd5
+  } phase_t;
+
+  phase_t      phase;
+  logic [1:0]  q;
+  logic [15:0] cnt;
+  logic [2:0]  bitcnt;
+  logic [15:0] prer;
+  logic        en, ien;
+  logic [7:0]  txr, txsr, rxr;
+  logic        c_rd, c_wr, c_sto, ackv;
+  logic        rxack, busy, al, tip, iflag;
+  logic        holding;
+  logic        prev_sda;
+
+  logic        acc, qend, slot_active, cmd_accept, al_bit, al_ev, stop_bus_ev;
+  logic [7:0]  rd_mux;
+
+  assign acc         = cyc_i & stb_i & ~ack_o;
+  assign qend        = (cnt == prer);
+  assign slot_active = (phase == PH_START) || (phase == PH_BYTE) ||
+                       (phase == PH_ACK)   || (phase == PH_STOP);
+  assign cmd_accept  = acc & we_i & (adr_i == 3'd4) & en &
+                       (dat_i[4] | dat_i[5] | dat_i[6]) &
+                       ((phase == PH_IDLE) || (phase == PH_HOLD));
+  assign al_bit     = ((phase == PH_BYTE) && c_wr && txsr[7]) ||
+                      ((phase == PH_ACK) && !c_wr && ackv);
+  assign al_ev      = slot_active && (q == 2'd2) && qend && al_bit && !sda_i;
+  assign stop_bus_ev = slot_active && (phase != PH_STOP) && scl_i && !prev_sda && sda_i;
+
+  // Register read multiplexer
+  always_comb begin
+    case (adr_i)
+      3'd0:    rd_mux = prer[7:0];
+      3'd1:    rd_mux = prer[15:8];
+      3'd2:    rd_mux = {en, ien, 6'b0};
+      3'd3:    rd_mux = rxr;
+      3'd4:    rd_mux = {rxack, busy, al, 3'b0, tip, iflag};
+      default: rd_mux = 8'h00;
+    endcase
+  end
+
+  // Bus line outputs (derived from state registers)
+  always_comb begin
+    scl_o = 1'b1;
+    sda_o = 1'b1;
+    case (phase)
+      PH_IDLE: begin
+        scl_o = 1'b1; sda_o = 1'b1;
+      end
+      PH_HOLD: begin
+        scl_o = 1'b0; sda_o = 1'b1;
+      end
+      PH_START: begin
+        case (q)
+          2'd0:    begin scl_o = 1'b0; sda_o = 1'b1; end
+          2'd1:    begin scl_o = 1'b1; sda_o = 1'b1; end
+          2'd2:    begin scl_o = 1'b1; sda_o = 1'b0; end
+          default: begin scl_o = 1'b0; sda_o = 1'b0; end
+        endcase
+      end
+      PH_BYTE: begin
+        scl_o = (q == 2'd1) || (q == 2'd2);
+        sda_o = c_wr ? txsr[7] : 1'b1;
+      end
+      PH_ACK: begin
+        scl_o = (q == 2'd1) || (q == 2'd2);
+        sda_o = c_wr ? 1'b1 : ackv;
+      end
+      PH_STOP: begin
+        case (q)
+          2'd0:    begin scl_o = 1'b0; sda_o = 1'b0; end
+          2'd1:    begin scl_o = 1'b1; sda_o = 1'b0; end
+          default: begin scl_o = 1'b1; sda_o = 1'b1; end
+        endcase
+      end
+      default: begin
+        scl_o = 1'b1; sda_o = 1'b1;
+      end
+    endcase
+  end
+
+  // Interrupt output
+  always_comb begin
+    inta_o = iflag & ien;
+  end
+
+  always_ff @(posedge clk) begin
+    if (rst) begin
+      phase    <= PH_IDLE;
+      q        <= 2'd0;
+      cnt      <= 16'd0;
+      bitcnt   <= 3'd0;
+      prer     <= 16'hFFFF;
+      en       <= 1'b0;
+      ien      <= 1'b0;
+      txr      <= 8'h00;
+      txsr     <= 8'h00;
+      rxr      <= 8'h00;
+      c_rd     <= 1'b0;
+      c_wr     <= 1'b0;
+      c_sto    <= 1'b0;
+      ackv     <= 1'b0;
+      rxack    <= 1'b0;
+      busy     <= 1'b0;
+      al       <= 1'b0;
+      tip      <= 1'b0;
+      iflag    <= 1'b0;
+      holding  <= 1'b0;
+      prev_sda <= 1'b1;
+      ack_o    <= 1'b0;
+      dat_o    <= 8'h00;
+    end else begin
+      ack_o    <= acc;
+      prev_sda <= sda_i;
+
+      if (acc && !we_i) dat_o <= rd_mux;
+
+      // Bus START / STOP detection for BUSY
+      if (scl_i && prev_sda && !sda_i)      busy <= 1'b1;
+      else if (scl_i && !prev_sda && sda_i) busy <= 1'b0;
+
+      // Register writes
+      if (acc && we_i) begin
+        case (adr_i)
+          3'd0: prer[7:0]  <= dat_i;
+          3'd1: prer[15:8] <= dat_i;
+          3'd2: begin
+            en  <= dat_i[7];
+            ien <= dat_i[6];
+          end
+          3'd3: txr <= dat_i;
+          3'd4: if (dat_i[0]) iflag <= 1'b0;
+          default: ;
+        endcase
+      end
+
+      if (cmd_accept) begin
+        c_rd  <= dat_i[5];
+        c_wr  <= dat_i[4];
+        c_sto <= dat_i[6];
+        ackv  <= dat_i[3];
+        if (dat_i[7]) al <= 1'b0;
+        tip    <= dat_i[4] | dat_i[5];
+        txsr   <= txr;
+        bitcnt <= 3'd0;
+        cnt    <= 16'd0;
+        q      <= 2'd0;
+        if (dat_i[7]) begin
+          phase <= PH_START;
+          q     <= holding ? 2'd0 : 2'd1;
+        end else if (dat_i[4] | dat_i[5]) begin
+          phase <= PH_BYTE;
+        end else begin
+          phase <= PH_STOP;
+        end
+      end else if (slot_active) begin
+        if (al_ev || stop_bus_ev) begin
+          // arbitration lost: release lines, abandon command
+          phase   <= PH_IDLE;
+          holding <= 1'b0;
+          al      <= 1'b1;
+          iflag   <= 1'b1;
+          tip     <= 1'b0;
+          cnt     <= 16'd0;
+          q       <= 2'd0;
+        end else if (q == 2'd1 && !scl_i) begin
+          // clock stretching: wait for the line to go high
+          cnt <= 16'd0;
+        end else if (!qend) begin
+          cnt <= cnt + 16'd1;
+        end else begin
+          cnt <= 16'd0;
+          if (q != 2'd3) begin
+            q <= q + 2'd1;
+            if (q == 2'd2) begin
+              if (phase == PH_BYTE && !c_wr) rxr <= {rxr[6:0], sda_i};
+              if (phase == PH_ACK && c_wr)   rxack <= sda_i;
+            end
+          end else begin
+            q <= 2'd0;
+            case (phase)
+              PH_START: begin
+                holding <= 1'b1;
+                bitcnt  <= 3'd0;
+                if (c_wr | c_rd) begin
+                  phase <= PH_BYTE;
+                end else if (c_sto) begin
+                  phase <= PH_STOP;
+                end else begin
+                  phase <= PH_HOLD;
+                  tip   <= 1'b0;
+                  iflag <= 1'b1;
+                end
+              end
+              PH_BYTE: begin
+                if (c_wr) txsr <= {txsr[6:0], 1'b0};
+                if (bitcnt == 3'd7) begin
+                  phase  <= PH_ACK;
+                  bitcnt <= 3'd0;
+                end else begin
+                  bitcnt <= bitcnt + 3'd1;
+                end
+              end
+              PH_ACK: begin
+                if (c_sto) begin
+                  phase <= PH_STOP;
+                end else begin
+                  phase <= PH_HOLD;
+                  tip   <= 1'b0;
+                  iflag <= 1'b1;
+                end
+              end
+              PH_STOP: begin
+                phase   <= PH_IDLE;
+                holding <= 1'b0;
+                tip     <= 1'b0;
+                iflag   <= 1'b1;
+              end
+              default: ;
+            endcase
+          end
+        end
+      end
+    end
+  end
+
+endmodule

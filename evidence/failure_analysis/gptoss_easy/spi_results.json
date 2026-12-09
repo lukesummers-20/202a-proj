@@ -1,0 +1,1058 @@
+[
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s0",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising = !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s3",
+  "format": "combined",
+  "orig": "erlapping bits of same packed variable: 'spi_slave_rx.valid'",
+  "expr": "sclk_rising =  sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising =  !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "compile_error",
+   "ts to potentially overlapping bits of same packed variable: 'spi_slave_rx.valid'"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rising = !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c0_s9",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rising =  !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s2",
+  "format": "combined",
+  "orig": "T2: data=0x4B expected 0xA5",
+  "expr": null
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s4",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_syncd & ~sclk_sync[0]",
+  "new": "sclk_rising = ~sclk_syncd & sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ],
+  "icarus": [
+   "compile_error",
+   "4/swap.sv:50: error: Unable to bind wire/reg/memory `data_reg' in `spi_slave_rx'"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rise = sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rise = !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s6",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_curr && !sclk_prev",
+  "new": "sclk_rising = !sclk_curr && sclk_prev",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s7",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rise = sclk_sync1 & ~sclk_sync0",
+  "new": "sclk_rise = ~sclk_sync1 & sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c1_s8",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s0",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising <= (sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising <= (!sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s1",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rising = !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s2",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s4",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising = !sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s5",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rising = !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_combined_c2_s8",
+  "format": "combined",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync0 && !sclk_sync1",
+  "new": "sclk_rising = !sclk_sync0 && sclk_sync1",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "compile_error",
+   "ave_rx_prose_c0_s1/swap.sv:56: error: This assignment requires an explicit cast."
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s3",
+  "format": "prose",
+  "orig": "v:65:19: syntax error, unexpected IDENTIFIER, expecting \"'{\"",
+  "expr": "sclk_rising = sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising = !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "compile_error",
+   "x_prose_c0_s3/swap.sv:65:19: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+  ],
+  "icarus": [
+   "compile_error",
+   "ca2_gptoss_easy/spi/gptoss_fmt_spi_slave_rx_prose_c0_s3/swap.sv:65: syntax error"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s6",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = (sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising = (!sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "compile_error",
+   "ave_rx_prose_c0_s6/swap.sv:36: error: This assignment requires an explicit cast."
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s8",
+  "format": "prose",
+  "orig": "T2: data=0x00 expected 0xA5",
+  "expr": "sclk_rising = sclk_sync_curr & ~sclk_sync_prev",
+  "new": "sclk_rising = ~sclk_sync_curr & sclk_sync_prev",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c0_s9",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync_1 & ~sclk_sync_0",
+  "new": "sclk_rising =  ~sclk_sync_1 & sclk_sync_0",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s0",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "compile_error",
+   "ca2_gptoss_easy/spi/gptoss_fmt_spi_slave_rx_prose_c1_s0/swap.sv:18: syntax error"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rise = sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rise = !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s5",
+  "format": "prose",
+  "orig": "T2: data=0xAA expected 0x55",
+  "expr": "sclk_rise = sclk_sync1 & ~sclk_prev",
+  "new": "sclk_rise = ~sclk_sync1 & sclk_prev",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s7",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising = !sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c1_s8",
+  "format": "prose",
+  "orig": "T2: data=0x00 expected 0xA5",
+  "expr": "sclk_rising = ( sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising = ( !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s0",
+  "format": "prose",
+  "orig": "T2: data=0xAA expected 0x55",
+  "expr": "sclk_rising =  sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising =  !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s1",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s2",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s3",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "compile_error",
+   "ave_rx_prose_c2_s3/swap.sv:45: error: This assignment requires an explicit cast."
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s4",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising   =  sclk_sync[1] && !sclk_sync_d",
+  "new": "sclk_rising   =  !sclk_sync[1] && sclk_sync_d",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s5",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s6",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s7",
+  "format": "prose",
+  "orig": "v:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\"",
+  "expr": "sclk_rising = sclk_sync_1 & ~sclk_sync_0",
+  "new": "sclk_rising = ~sclk_sync_1 & sclk_sync_0",
+  "verilator": [
+   "compile_error",
+   "x_prose_c2_s7/swap.sv:93:15: syntax error, unexpected IDENTIFIER, expecting \"'{\""
+  ],
+  "icarus": [
+   "compile_error",
+   "ca2_gptoss_easy/spi/gptoss_fmt_spi_slave_rx_prose_c2_s7/swap.sv:93: syntax error"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_prose_c2_s9",
+  "format": "prose",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s1",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s3",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c0_s6",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising =  !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "compile_error",
+   "cedural assignment to variable 'valid' because it is also continuously assigned."
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s0",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising =  !sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s1",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rise = (sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rise = (!sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s2",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 & ~sclk_sync0",
+  "new": "sclk_rising = ~sclk_sync1 & sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s4",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s7",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_curr & ~sclk_prev",
+  "new": "sclk_rising = ~sclk_curr & sclk_prev",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s8",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c1_s9",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rise = sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rise = !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data is X/Z (XXXXXXXX)"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s0",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync0 && !sclk_sync1",
+  "new": "sclk_rising = !sclk_sync0 && sclk_sync1",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s2",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = (sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising = (!sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s4",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 & ~sclk_sync0",
+  "new": "sclk_rising = ~sclk_sync1 & sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_table_c2_s5",
+  "format": "table",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = sclk_sync1 & ~sclk_sync0",
+  "new": "sclk_rising = ~sclk_sync1 & sclk_sync0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] & ~sclk_sync[0]",
+  "new": "sclk_rising =  ~sclk_sync[1] & sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s1",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync1 && !sclk_sync0",
+  "new": "sclk_rising =  !sclk_sync1 && sclk_sync0",
+  "verilator": [
+   "fail",
+   "T2: data=0x00 expected 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data is X/Z (XXXXXXXX)"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s2",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = (sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising = (!sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s3",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising  =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising  =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s4",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s5",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "expr": "sclk_rising = (sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising = (!sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s6",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising  =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising  =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s8",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c0_s9",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising = (~sclk_sync[0]) & sclk_sync[1]",
+  "new": "sclk_rising = (sclk_sync[0]) & ~sclk_sync[1]",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s1",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[0] && !sclk_sync[1]",
+  "new": "sclk_rising =  !sclk_sync[0] && sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "compile_error",
+   "cedural assignment to variable 'valid' because it is also continuously assigned."
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s3",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync && !sclk_sync_q",
+  "new": "sclk_rising =  !sclk_sync && sclk_sync_q",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s4",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "expr": "sclk_rising <= (!sync_sclk[1]) && sync_sclk[0]",
+  "new": "sclk_rising <= (sync_sclk[1]) && !sync_sclk[0]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s5",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising   =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising   =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c1_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ],
+  "icarus": [
+   "fail",
+   "T2: data=0xAA expected 0x55"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s0",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising =  !sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s5",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync[1] && !sclk_sync[0]",
+  "new": "sclk_rising =  !sclk_sync[1] && sclk_sync[0]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s6",
+  "format": "wave",
+  "orig": "T2: data=0xAA expected 0x55",
+  "expr": "sclk_rising =  sclk_sync[0] & ~sclk_sync[1]",
+  "new": "sclk_rising =  ~sclk_sync[0] & sclk_sync[1]",
+  "verilator": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ],
+  "icarus": [
+   "fail",
+   "T2: valid never asserted for byte 0xA5"
+  ]
+ },
+ {
+  "tag": "gptoss_fmt_spi_slave_rx_wave_c2_s7",
+  "format": "wave",
+  "orig": "T2: valid never asserted for byte 0xA5",
+  "expr": "sclk_rising =  sclk_sync_1 && !sclk_sync_0",
+  "new": "sclk_rising =  !sclk_sync_1 && sclk_sync_0",
+  "verilator": [
+   "pass",
+   ""
+  ],
+  "icarus": [
+   "pass",
+   ""
+  ]
+ }
+]

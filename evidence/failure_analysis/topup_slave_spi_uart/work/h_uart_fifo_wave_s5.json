@@ -1,0 +1,1 @@
+{"status": "fail", "sim": "verilator", "log": "/private/tmp/claude-501/s/295853787553/scratchpad/rca2_rest/work/h_uart_fifo_wave_s5/test.log", "first_assert": "T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64", "wall_s": 12.08}

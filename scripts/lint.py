@@ -40,12 +40,13 @@ def load_problem(problem):
 def check_ports(code, problem):
     prob = load_problem(problem)
     code = strip_comments(code)
-    m = re.search(r"\bmodule\s+(\w+)", code)
-    if not m:
+    names = re.findall(r"\bmodule\s+(\w+)", code)
+    if not names:
         return False, "no module keyword"
-    if m.group(1) != prob["module"]:
-        return False, f"module name {m.group(1)} != {prob['module']}"
-    missing = [p["name"] for p in prob["ports"] if not re.search(r"\b" + p["name"] + r"\b", code)]
+    if prob["module"] not in names:        # helper modules may come first in a multi-module file
+        return False, f"module name {names[0]} != {prob['module']}"
+    top = re.search(r"\bmodule\s+" + prob["module"] + r"\b.*?\bendmodule\b", code, re.S).group(0)
+    missing = [p["name"] for p in prob["ports"] if not re.search(r"\b" + p["name"] + r"\b", top)]
     return (not missing), (f"missing ports {missing}" if missing else None)
 
 

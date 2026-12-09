@@ -1,0 +1,22 @@
+[haiku_fmt2_i2c_master_table] i2c_master table sv claude-haiku-5-5 x20
+   s0      compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s1      pass               
+   s2      pass               
+   s3      functional_logic   T3: SCL not held low between commands
+   s4      compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s5      functional_logic   T3 data byte 2: IF not set (command did not complete), SR=0x42
+   s6      pass               
+   s7      functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s8      compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s9      pass               
+   s10     compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s11     compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s12     pass               
+   s13     functional_logic   T3 address: IF not set (command did not complete), SR=0x02
+   s14     functional_logic   T8 read read byte 1: STOP: SDA rose 2 cycles after SCL rose, minimum 8 (clk cycle 9617, P=
+   s15     compile            %Error: runs/haiku_fmt2_i2c_master_table/designs/i2c_master__table__sv__claude-haiku-5-5/s
+   s16     pass               
+   s17     pass               
+   s18     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s19     functional_logic   T8 write data byte 1: STOP: SDA rose 1 cycles after SCL rose, minimum 8 (clk cycle 8254, P
+done -> runs/haiku_fmt2_i2c_master_table/results.jsonl

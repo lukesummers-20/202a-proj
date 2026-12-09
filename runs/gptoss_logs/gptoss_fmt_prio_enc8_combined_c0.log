@@ -1,0 +1,12 @@
+[gptoss_fmt_prio_enc8_combined_c0] prio_enc8 combined sv openai/gpt-oss-120b x10
+   s0      functional_logic   req=0x02: idx=0 expected 1
+   s1      functional_logic   req=0x02: idx=0 expected 1
+   s2      pass               
+   s3      pass               
+   s4      pass               
+   s5      functional_logic   req=0x02: idx=0 expected 1
+   s6      functional_logic   req=0x02: valid=0 expected 1
+   s7      functional_logic   req=0x02: idx=0 expected 1
+   s8      functional_logic   req=0x02: idx=0 expected 1
+   s9      pass               
+done -> runs/gptoss_fmt_prio_enc8_combined_c0/results.jsonl

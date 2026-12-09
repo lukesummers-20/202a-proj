@@ -1,0 +1,209 @@
+[cvdp_screen] 125 generations to request from claude-opus-5-5
+[cvdp_screen] 125 designs to simulate
+   fsm_seq_detector_0001                            claude-opus-5-5    s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-opus-5-5    s4 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-opus-5-5    s1 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   perf_counters_0001                               claude-opus-5-5    s4 pass          
+   perf_counters_0001                               claude-opus-5-5    s1 pass          
+   perf_counters_0001                               claude-opus-5-5    s0 fail          assert int(dut.p_count_o.value) == expected_value, f"Error: Counter value {int(dut
+   perf_counters_0001                               claude-opus-5-5    s3 fail          assert int(dut.p_count_o.value) == expected_value, f"Error: Counter value {int(dut
+   perf_counters_0001                               claude-opus-5-5    s2 fail          assert int(dut.p_count_o.value) == expected_value, f"Error: Counter value {int(dut
+   fsm_seq_detector_0001                            claude-opus-5-5    s0 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   fsm_seq_detector_0001                            claude-opus-5-5    s2 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_fsm_seq_detec
+   axi_stream_upscale_0001                          claude-opus-5-5    s2 pass          
+   fibonacci_series_0001                            claude-opus-5-5    s0 fail          AssertionError: Expected 1, but got 2 from DUT.
+   axi_stream_upscale_0001                          claude-opus-5-5    s3 pass          
+   axi_stream_upscale_0001                          claude-opus-5-5    s4 fail          AssertionError: [ERROR] s_axis_valid : 0
+   axi_stream_upscale_0001                          claude-opus-5-5    s1 fail          AssertionError: [ERROR] s_axis_valid : 0
+   axi_stream_upscale_0001                          claude-opus-5-5    s0 pass          
+   fibonacci_series_0001                            claude-opus-5-5    s3 fail          AssertionError: Expected 1, but got 2 from DUT.
+   fibonacci_series_0001                            claude-opus-5-5    s2 fail          AssertionError: Expected 1, but got 2 from DUT.
+   fibonacci_series_0001                            claude-opus-5-5    s4 fail          AssertionError: Expected 1, but got 2 from DUT.
+   fibonacci_series_0001                            claude-opus-5-5    s1 fail          AssertionError: Expected 0, but got 1 from DUT.
+   set_bit_calculator_0001                          claude-opus-5-5    s0 pass          
+   configurable_digital_low_pass_filter_0014        claude-opus-5-5    s1 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_configurable_
+   configurable_digital_low_pass_filter_0014        claude-opus-5-5    s4 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_configurable_
+   configurable_digital_low_pass_filter_0014        claude-opus-5-5    s3 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_configurable_
+   set_bit_calculator_0001                          claude-opus-5-5    s4 pass          
+   set_bit_calculator_0001                          claude-opus-5-5    s1 pass          
+   piso_0001                                        claude-opus-5-5    s0 pass          
+   set_bit_calculator_0001                          claude-opus-5-5    s2 pass          
+   events_to_apb_0001                               claude-opus-5-5    s0 pass          
+   set_bit_calculator_0001                          claude-opus-5-5    s3 pass          
+   gcd_0001                                         claude-opus-5-5    s1 pass          
+   gcd_0001                                         claude-opus-5-5    s2 pass          
+   piso_0001                                        claude-opus-5-5    s1 pass          
+   piso_0001                                        claude-opus-5-5    s3 pass          
+   piso_0001                                        claude-opus-5-5    s4 pass          
+   piso_0001                                        claude-opus-5-5    s2 pass          
+   gcd_0001                                         claude-opus-5-5    s4 fail          AssertionError: Test failed with A=4, B=2. Expected 2, got 0
+   events_to_apb_0001                               claude-opus-5-5    s3 pass          
+   events_to_apb_0001                               claude-opus-5-5    s2 pass          
+   gcd_0001                                         claude-opus-5-5    s0 pass          
+   events_to_apb_0001                               claude-opus-5-5    s4 pass          
+   events_to_apb_0001                               claude-opus-5-5    s1 pass          
+   gcd_0001                                         claude-opus-5-5    s3 pass          
+   apb_history_shift_register_0001                  claude-opus-5-5    s3 fail          AssertionError: pslverr not asserted on invalid address
+   apb_history_shift_register_0001                  claude-opus-5-5    s2 fail          AssertionError: pslverr not asserted on invalid address
+   apb_history_shift_register_0001                  claude-opus-5-5    s1 fail          AssertionError: pslverr not asserted on invalid address
+   apb_history_shift_register_0001                  claude-opus-5-5    s0 pass          
+   apb_history_shift_register_0001                  claude-opus-5-5    s4 pass          
+   axis_joiner_0001                                 claude-opus-5-5    s0 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   configurable_digital_low_pass_filter_0014        claude-opus-5-5    s0 fail          AssertionError: assert 1 == 0
+   configurable_digital_low_pass_filter_0014        claude-opus-5-5    s2 fail          AssertionError: assert 1 == 0
+   concatenate_0001                                 claude-opus-5-5    s0 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   axis_joiner_0001                                 claude-opus-5-5    s1 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   concatenate_0001                                 claude-opus-5-5    s1 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   sorter_0001                                      claude-opus-5-5    s4 pass          
+   sorter_0001                                      claude-opus-5-5    s0 pass          
+   apb_gpio_0001                                    claude-opus-5-5    s2 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_gpio_0001                                    claude-opus-5-5    s1 fail          AssertionError: Some test cases failed. Check the log for details:
+   sorter_0001                                      claude-opus-5-5    s3 pass          
+   sorter_0001                                      claude-opus-5-5    s2 pass          
+   axis_joiner_0001                                 claude-opus-5-5    s3 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   axis_joiner_0001                                 claude-opus-5-5    s2 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   concatenate_0001                                 claude-opus-5-5    s2 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   concatenate_0001                                 claude-opus-5-5    s4 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   sorter_0001                                      claude-opus-5-5    s1 pass          
+   axis_joiner_0001                                 claude-opus-5-5    s4 fail          AssertionError: [ERROR] m_axis_tdata value is : 00000000
+   apb_gpio_0001                                    claude-opus-5-5    s0 fail          AssertionError: Some test cases failed. Check the log for details:
+   apb_gpio_0001                                    claude-opus-5-5    s3 fail          AssertionError: Some test cases failed. Check the log for details:
+   concatenate_0001                                 claude-opus-5-5    s3 fail          AssertionError: FSM should transition to PROCESS on i_enable: Expected 1, but got 
+   apb_gpio_0001                                    claude-opus-5-5    s4 fail          AssertionError: Some test cases failed. Check the log for details:
+   hill_cipher_0001                                 claude-opus-5-5    s1 pass          
+   hill_cipher_0001                                 claude-opus-5-5    s2 pass          
+   hill_cipher_0001                                 claude-opus-5-5    s0 pass          
+   hill_cipher_0001                                 claude-opus-5-5    s3 pass          
+   hill_cipher_0001                                 claude-opus-5-5    s4 fail          AssertionError: Clock latency should be equal to 3.
+   configurable_digital_low_pass_filter_0004        claude-opus-5-5    s0 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0004        claude-opus-5-5    s2 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0004        claude-opus-5-5    s1 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0004        claude-opus-5-5    s4 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   configurable_digital_low_pass_filter_0004        claude-opus-5-5    s3 fail          AssertionError: [ERROR] DUT output data does not match model output data on Test C
+   secure_read_write_register_bank_0001             claude-opus-5-5    s0 pass          
+   secure_read_write_register_bank_0001             claude-opus-5-5    s1 pass          
+   secure_read_write_register_bank_0001             claude-opus-5-5    s2 pass          
+   secure_read_write_register_bank_0001             claude-opus-5-5    s3 pass          
+   vending_machine_0001                             claude-opus-5-5    s0 fail          AssertionError: Change should not be returned change in this clock cycle
+   vending_machine_0001                             claude-opus-5-5    s1 fail          AssertionError: Change should not be returned change in this clock cycle
+   secure_read_write_register_bank_0001             claude-opus-5-5    s4 pass          
+   wb2ahb_0001                                      claude-opus-5-5    s1 fail          AssertionError: ERROR: hwrite should be 1, got 0
+   wb2ahb_0001                                      claude-opus-5-5    s0 fail          AssertionError: ERROR: hwrite should be 1, got 0
+   vending_machine_0001                             claude-opus-5-5    s2 fail          AssertionError: Change should not be returned change in this clock cycle
+   wb2ahb_0001                                      claude-opus-5-5    s3 fail          AssertionError: ERROR: hwrite should be 1, got 0
+   wb2ahb_0001                                      claude-opus-5-5    s2 fail          AssertionError: ERROR: hwrite should be 1, got 0
+   wb2ahb_0001                                      claude-opus-5-5    s4 fail          AssertionError: ERROR: hwrite should be 1, got 0
+   decode_firstbit_0001                             claude-opus-5-5    s1 pass          
+   decode_firstbit_0001                             claude-opus-5-5    s4 compile_error /Users/luke/Desktop/ucla/202a-proj/runs/cvdp_screen/sim_cvdp_copilot_decode_firstb
+   prbs_gen_0003                                    claude-opus-5-5    s0 pass          
+   packet_controller_0001                           claude-opus-5-5    s2 pass          
+   packet_controller_0001                           claude-opus-5-5    s1 pass          
+   decode_firstbit_0001                             claude-opus-5-5    s0 pass          
+   prbs_gen_0003                                    claude-opus-5-5    s2 pass          
+   vending_machine_0001                             claude-opus-5-5    s3 fail          AssertionError: Change should not be returned change in this clock cycle
+   packet_controller_0001                           claude-opus-5-5    s3 pass          
+   vending_machine_0001                             claude-opus-5-5    s4 fail          AssertionError: Expected item to be dispensed!
+   packet_controller_0001                           claude-opus-5-5    s0 pass          
+   packet_controller_0001                           claude-opus-5-5    s4 pass          
+   prbs_gen_0003                                    claude-opus-5-5    s1 pass          
+   decode_firstbit_0001                             claude-opus-5-5    s2 pass          
+   apb_dsp_unit_0001                                claude-opus-5-5    s3 fail          AssertionError: Memory at address 100 should hold 0x55: Expected 85, but got 0
+   apb_dsp_unit_0001                                claude-opus-5-5    s0 fail          AssertionError: Memory at address 100 should hold 0x55: Expected 85, but got 0
+   apb_dsp_unit_0001                                claude-opus-5-5    s4 fail          AssertionError: Memory at address 100 should hold 0x55: Expected 85, but got 0
+   apb_dsp_unit_0001                                claude-opus-5-5    s2 fail          AssertionError: Memory at address 100 should hold 0x55: Expected 85, but got 0
+   decode_firstbit_0001                             claude-opus-5-5    s3 pass          
+   apb_dsp_unit_0001                                claude-opus-5-5    s1 fail          AssertionError: Memory at address 100 should hold 0x55: Expected 85, but got 0
+   perceptron_0001                                  claude-opus-5-5    s2 pass          
+   prbs_gen_0003                                    claude-opus-5-5    s3 pass          
+   perceptron_0001                                  claude-opus-5-5    s0 pass          
+   perceptron_0001                                  claude-opus-5-5    s1 pass          
+   perceptron_0001                                  claude-opus-5-5    s4 pass          
+   prbs_gen_0003                                    claude-opus-5-5    s4 pass          
+   perceptron_0001                                  claude-opus-5-5    s3 pass          
+   configurable_digital_low_pass_filter_0001        claude-opus-5-5    s0 pass          
+   configurable_digital_low_pass_filter_0001        claude-opus-5-5    s1 pass          
+   configurable_digital_low_pass_filter_0001        claude-opus-5-5    s2 pass          
+   configurable_digital_low_pass_filter_0001        claude-opus-5-5    s4 pass          
+   configurable_digital_low_pass_filter_0001        claude-opus-5-5    s3 pass          
+
+problem                                            diff     haiku-5-5   opus-5-5
+fsm_seq_detector_0001                              easy           0/5        0/5
+perf_counters_0001                                 easy           0/5        2/5
+axi_stream_upscale_0001                            easy           0/5        3/5
+GFCM_0001                                          easy           0/5          -
+digital_dice_roller_0001                           easy           0/5          -
+digital_stopwatch_0001                             easy           0/5          -
+sequencial_binary_to_one_hot_decoder_0001          easy           0/5          -
+serial_in_parallel_out_0004                        easy           0/5          -
+fibonacci_series_0001                              easy           1/5        0/5
+gcd_0001                                           easy           1/5        4/5
+configurable_digital_low_pass_filter_0014          easy           2/5        0/5
+events_to_apb_0001                                 easy           3/5        5/5
+set_bit_calculator_0001                            easy           3/5        5/5
+convolutional_encoder_0001                         easy           3/5          -
+piso_0001                                          easy           4/5        5/5
+sorter_0001                                        easy           4/5        5/5
+64b66b_encoder_0001                                easy           5/5          -
+8x3_priority_encoder_0001                          easy           5/5          -
+Carry_Lookahead_Adder_0001                         easy           5/5          -
+barrel_shifter_0001                                easy           5/5          -
+bcd_counter_0001                                   easy           5/5          -
+bcd_to_excess_3_0001                               easy           5/5          -
+binary_to_one_hot_decoder_0001                     easy           5/5          -
+caesar_cipher_0001                                 easy           5/5          -
+cascaded_adder_0001                                easy           5/5          -
+clock_divider_0003                                 easy           5/5          -
+comparator_0001                                    easy           5/5          -
+complex_multiplier_0001                            easy           5/5          -
+data_width_converter_0003                          easy           5/5          -
+edge_detector_0001                                 easy           5/5          -
+gf_multiplier_0001                                 easy           5/5          -
+hamming_code_tx_and_rx_0001                        easy           5/5          -
+hamming_code_tx_and_rx_0003                        easy           5/5          -
+matrix_multiplier_0001                             easy           5/5          -
+morse_code_0001                                    easy           5/5          -
+moving_average_0001                                easy           5/5          -
+nbit_swizzling_0001                                easy           5/5          -
+palindrome_3b_0002                                 easy           5/5          -
+perfect_squares_0001                               easy           5/5          -
+reverse_bits_0001                                  easy           5/5          -
+unpacker_one_hot_0001                              easy           5/5          -
+apb_gpio_0001                                      medium         0/5        0/5
+axis_joiner_0001                                   medium         0/5        0/5
+concatenate_0001                                   medium         0/5        0/5
+configurable_digital_low_pass_filter_0004          medium         0/5        0/5
+vending_machine_0001                               medium         0/5        0/5
+wb2ahb_0001                                        medium         0/5        0/5
+apb_history_shift_register_0001                    medium         0/5        2/5
+hill_cipher_0001                                   medium         0/5        4/5
+prbs_gen_0003                                      medium         0/5        5/5
+data_bus_controller_0001                           medium         0/5          -
+ethernet_packet_parser_0001                        medium         0/5          -
+fifo_async_0001                                    medium         0/5          -
+hebbian_rule_0017                                  medium         0/5          -
+microcode_sequencer_0001                           medium         0/5          -
+static_branch_predict_0001                         medium         0/5          -
+sync_serial_communication_0001                     medium         0/5          -
+ttc_lite_0001                                      medium         0/5          -
+secure_read_write_register_bank_0001               medium         1/5        5/5
+axil_precision_counter_0001                        medium         1/5          -
+load_store_unit_0001                               medium         1/5          -
+decode_firstbit_0001                               medium         3/5        4/5
+packet_controller_0001                             medium         3/5        5/5
+apb_dsp_unit_0001                                  medium         4/5        0/5
+configurable_digital_low_pass_filter_0001          medium         4/5        5/5
+perceptron_0001                                    medium         4/5        5/5
+16qam_mapper_0001                                  medium         5/5          -
+16qam_mapper_0006                                  medium         5/5          -
+axi_register_0001                                  medium         5/5          -
+car_parking_management_0001                        medium         5/5          -
+dbi_0001                                           medium         5/5          -
+factorial_0001                                     medium         5/5          -
+filo_0005                                          medium         5/5          -
+restoring_division_0001                            medium         5/5          -
+secure_read_write_bus_0001                         medium         5/5          -
+sync_lifo_0001                                     medium         5/5          -
+thermostat_0001                                    medium         5/5          -
+vga_controller_0001                                medium         5/5          -
+claude-haiku-5-5: 227/390 pass, 724975 in / 1389375 out tokens
+claude-opus-5-5: 64/125 pass, 246485 in / 292435 out tokens

@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_table_c0] i2c_master table sv openai/gpt-oss-120b x5
+   s0      functional_reset   T1 PRER low reset value: register 0 = 0x00 expected 0xFF (mask 0xFF)
+   s1      compile            %Error: runs/gptoss_hard_i2c_master_table_c0/designs/i2c_master__table__sv__openai_gpt-oss
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_table_c0/designs/i2c_master__table__sv__ope
+   s3      functional_reset   T1: bus lines not released after reset
+   s4      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_table_c0/designs/i2c_master__table__sv__ope
+done -> runs/gptoss_hard_i2c_master_table_c0/results.jsonl

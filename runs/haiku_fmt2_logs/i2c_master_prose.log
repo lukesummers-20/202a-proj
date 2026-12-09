@@ -1,0 +1,22 @@
+[haiku_fmt2_i2c_master_prose] i2c_master prose sv claude-haiku-5-5 x20
+   s0      functional_logic   T9 PRER=0x0103 address: SCL high for 96 cycles, minimum 260 (clk cycle 14317, P=260)
+   s1      pass               
+   s2      pass               
+   s3      functional_logic   T3 data byte 2: sda_o changed 0 cycles before SCL rose, minimum 8 (clk cycle 1854, P=8)
+   s4      functional_logic   T3 data byte 0: sda_o changed 1 cycles before SCL rose, minimum 8 (clk cycle 931, P=8)
+   s5      pass               
+   s6      pass               
+   s7      pass               
+   s8      pass               
+   s9      functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s10     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s11     functional_reset   T1 PRER low reset value: no ack_o for a bus cycle (address 0)
+   s12     functional_logic   T8 write address: START: SDA fell 1 cycles after SCL rose, minimum 8 (clk cycle 7092, P=8)
+   s13     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s14     functional_logic   T4 RXR after read byte 2: register 3 = 0x00 expected 0xFF (mask 0xFF)
+   s15     functional_logic   T3: SR=0x21 after START + address, expected 0x41
+   s16     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s17     functional_logic   T4 RXR after read byte 1: register 3 = 0xFF expected 0x00 (mask 0xFF)
+   s18     pass               
+   s19     pass               
+done -> runs/haiku_fmt2_i2c_master_prose/results.jsonl

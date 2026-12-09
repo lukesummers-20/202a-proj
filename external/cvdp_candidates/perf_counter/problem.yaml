@@ -1,0 +1,31 @@
+id: perf_counter
+class: datapath       # combinational | fsm | datapath
+source: cvdp          # own | verilogeval | cvdp
+cvdp_id: cvdp_copilot_perf_counters_0001
+title: Event counter with software read-and-clear, parameterised width
+module: cvdp_copilot_perf_counters
+top_for_sim: cvdp_copilot_perf_counters
+formats: [prose]
+params:
+  - {name: CNT_W, default: 4}
+ports:
+  - {name: clk,        dir: input,  width: 1}
+  - {name: reset,      dir: input,  width: 1}
+  - {name: sw_req_i,   dir: input,  width: 1}
+  - {name: cpu_trig_i, dir: input,  width: 1}
+  - {name: p_count_o,  dir: output, width: CNT_W}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Parameter CNT_W, default 4. The CVDP runner never overrides it and its overflow test runs 2^CNT_W cycles, so the default must be small."
+  - "One internal event count of CNT_W bits in posedge-clk flip-flops with an active-high asynchronous reset to 0."
+  - "Edge with sw_req_i=0: count' = count + cpu_trig_i, wrapping modulo 2^CNT_W."
+  - "Edge with sw_req_i=1: count' = cpu_trig_i (zero-extended): cleared on the read edge itself, a coincident trigger is kept."
+  - "The clear repeats at every edge while sw_req_i stays 1."
+  - "p_count_o is combinational: sw_req_i ? count : 0. It is 0 whenever sw_req_i is 0, including after reset."
+  - "CVDP checks: p_count_o == 1 after sw_req_i=1 and cpu_trig_i=1 have been held over two edges; p_count_o == 0 after reset; with cpu_trig_i=1 and sw_req_i=0 for 2^CNT_W+1 edges p_count_o == 0; then p_count_o == 1 one edge after sw_req_i is raised."
+spec_fixes:
+  - "Default of CNT_W is not stated in the CVDP prompt; fixed at 4 (the value that lets the CVDP overflow test finish; all five Haiku designs chose 32 and timed out)."
+  - "Prompt text says the counter resets 'in the next cycle' after a read; the test needs the clear on the read edge itself (a design that clears one edge later fails). Specified as clear at the edge where sw_req_i is 1."
+  - "Prompt does not say what happens when cpu_trig_i and sw_req_i coincide; the test needs the trigger to be kept (count becomes 1)."
+  - "Prompt does not say whether p_count_o is registered; the test needs the combinational read-out sw_req_i ? count : 0."
+  - "The WaveDrom diagram embedded in the prompt contradicts the text and the test (the count is not cleared after the read, and p_count_o shows 1 where the count is 3); it is dropped."
+  - "CVDP harness defect: it releases reset and changes inputs exactly on rising clock edges and samples the combinational output at the edge, so logically identical designs pass or fail depending on simulator event ordering (Opus designs 7b68c0f5 passes, 6b5b79e1 fails; same logic). The pipeline testbench must drive inputs away from the edge and sample in ReadOnly."

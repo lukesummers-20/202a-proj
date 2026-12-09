@@ -1,0 +1,7 @@
+[gptoss_screen_i2c_master] i2c_master prose sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_screen_i2c_master/designs/i2c_master__prose__sv__openai_gpt-oss-120b/s
+   s1      functional_reset   T1 SR reset value: register 4 = 0x80 expected 0x00 (mask 0xFF)
+   s2      functional_reset   T1 PRER low reset value: ack_o still 1 after the bus cycle ended
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_screen_i2c_master/designs/i2c_master__prose__sv__openai_gpt
+   s4      functional_reset   T1 PRER low reset value: ack_o still 1 after the bus cycle ended
+done -> runs/gptoss_screen_i2c_master/results.jsonl

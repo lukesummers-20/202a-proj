@@ -1,0 +1,42 @@
+id: secure_regbank
+class: fsm            # combinational | fsm | datapath
+source: cvdp          # own | cvdp | rtllm
+cvdp_id: cvdp_copilot_secure_read_write_register_bank_0001
+title: Register bank that is readable and writable only after a two-write unlock sequence
+module: secure_read_write_register_bank
+top_for_sim: secure_read_write_register_bank
+formats: [prose]
+params:               # CVDP test_runner.py builds once with these defaults (no sweep)
+  - {name: p_address_width, default: 8}
+  - {name: p_data_width,    default: 8}
+  - {name: p_unlock_code_0, default: "8'hAB"}
+  - {name: p_unlock_code_1, default: "8'hCD"}
+ports:
+  - {name: i_addr,              dir: input,  width: p_address_width}
+  - {name: i_data_in,           dir: input,  width: p_data_width}
+  - {name: i_read_write_enable, dir: input,  width: 1}
+  - {name: i_capture_pulse,     dir: input,  width: 1}
+  - {name: i_rst_n,             dir: input,  width: 1}
+  - {name: o_data_out,          dir: output, width: p_data_width}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "i_capture_pulse is the only clock; every operation is sampled on its rising edge. i_read_write_enable=0 is a write, 1 is a read."
+  - "State: locked/unlocked flag, an 'armed' flag, and one p_data_width-bit register per address 2..2^p_address_width-1."
+  - "Asynchronous active-low reset i_rst_n: locked, not armed, o_data_out=0. Stored registers need not be cleared (their value is unspecified until written)."
+  - "Write of p_unlock_code_0 to address 0: armed=1, lock state unchanged. [CVDP test: steps 1, 10, 16]"
+  - "Write of any other value to address 0: locked, armed=0. [CVDP test: step 7, 21]"
+  - "Write of p_unlock_code_1 to address 1: unlocked if armed, otherwise lock state unchanged; armed=0. [CVDP test: steps 2, 13, 17]"
+  - "Write of any other value to address 1: locked, armed=0. [CVDP test: step 22, prompt]"
+  - "Every other operation (any read, or a write to address >= 2) leaves the lock state unchanged and clears armed, so the two unlock writes must be on consecutive rising edges. [CVDP test: steps 10-15, reads between the two writes; the write case is not exercised by CVDP]"
+  - "A write to address >= 2 is stored only if the bank was unlocked before that edge; otherwise it is ignored. Writes to addresses 0 and 1 are never readable."
+  - "Stored values survive locking and re-unlocking. [CVDP test: step 18 reads back the value written in step 3]"
+  - "o_data_out is registered and updated on every rising edge: a read of address >= 2 while unlocked (before the edge) gives the stored value; every other operation (write, read of address 0 or 1, read while locked) gives 0. [CVDP test: steps 5-6, 8-9, 11-15, 18-20, 23]"
+  - "All decisions use the lock state before the edge."
+  - "Unlock codes are compared over p_data_width bits."
+spec_fixes:     # defects in the CVDP prompt and how each was resolved
+  - "'The writing of address 0 and address 1 should be concurrent' means consecutive: the CVDP test puts two reads between the writes and expects the bank to stay locked. This is the requirement 4 of 5 Haiku samples missed. Stated explicitly as 'the very next rising edge'."
+  - "Prompt lists the parameter as p_address_width but the port text says p_addr_width; p_address_width is used."
+  - "Prompt does not say whether o_data_out is registered or what it shows between operations; the test samples it half a period after a read edge. Resolved as registered, 0 after every operation that is not a successful read."
+  - "Prompt says reset 'resets the unlock state machine' only; o_data_out reset value (0) added. Stored data on reset left unspecified."
+  - "Not defined by prompt or test, resolved here: correct-code writes to address 0 or 1 while already unlocked do not lock; a correct address-1 write without the preceding address-0 write changes nothing; a write to address >= 2 between the two unlock writes also breaks the sequence."
+  - "'Addresses 0 and 1 are write-only': reads of them return 0 even when unlocked (CVDP test steps 19-20)."
+  - "Prompt asks for a testbench and 'Verification and Test Cases'; removed (the pipeline asks for the module only)."

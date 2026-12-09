@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_prose_c0] spi_master prose sv openai/gpt-oss-120b x5
+   s0      compile            %Error: runs/gptoss_hard_spi_master_prose_c0/designs/spi_master__prose__sv__openai_gpt-oss
+   s1      compile            %Error: runs/gptoss_hard_spi_master_prose_c0/designs/spi_master__prose__sv__openai_gpt-oss
+   s2      compile            %Error: runs/gptoss_hard_spi_master_prose_c0/designs/spi_master__prose__sv__openai_gpt-oss
+   s3      functional_logic   T3 CPOL=0 CPHA=0 status after the transfer: register 1 = 0x05 expected 0x84 (mask 0xFF)
+   s4      compile            %Error: runs/gptoss_hard_spi_master_prose_c0/designs/spi_master__prose__sv__openai_gpt-oss
+done -> runs/gptoss_hard_spi_master_prose_c0/results.jsonl

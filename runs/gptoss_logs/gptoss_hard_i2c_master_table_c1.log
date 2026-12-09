@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_table_c1] i2c_master table sv openai/gpt-oss-120b x5
+   s0      functional_logic   T3 address: sda_o changed 0 cycles before SCL rose, minimum 8 (clk cycle 295, P=8)
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_table_c1/designs/i2c_master__table__sv__ope
+   s2      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_table_c1/designs/i2c_master__table__sv__ope
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_table_c1/designs/i2c_master__table__sv__ope
+   s4      functional_logic   T3 address: SCL low for 3 cycles, minimum 8 (clk cycle 315, P=8)
+done -> runs/gptoss_hard_i2c_master_table_c1/results.jsonl

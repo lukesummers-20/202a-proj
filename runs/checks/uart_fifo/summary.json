@@ -1,0 +1,79 @@
+{
+  "problem": "uart_fifo",
+  "sims": [
+    "icarus",
+    "verilator"
+  ],
+  "refs": {
+    "ref.v/icarus": "pass",
+    "ref.v/verilator": "pass"
+  },
+  "mutants": {
+    "m1_msb_first_tx/icarus": {
+      "status": "fail",
+      "first_assert": "T2[0] byte 0x55: transmitted byte 0xAA expected 0x55"
+    },
+    "m1_msb_first_tx/verilator": {
+      "status": "fail",
+      "first_assert": "T2[0] byte 0x55: transmitted byte 0xAA expected 0x55"
+    },
+    "m2_cts_ignored/icarus": {
+      "status": "fail",
+      "first_assert": "T3 cts_i = 1: unexpected frame on txd_o"
+    },
+    "m2_cts_ignored/verilator": {
+      "status": "fail",
+      "first_assert": "T3 cts_i = 1: unexpected frame on txd_o"
+    },
+    "m3_rx_overwrite_when_full/icarus": {
+      "status": "fail",
+      "first_assert": "T8: rts_o is 0 with a full RX FIFO"
+    },
+    "m3_rx_overwrite_when_full/verilator": {
+      "status": "fail",
+      "first_assert": "T8: rts_o is 0 with a full RX FIFO"
+    },
+    "m4_wrong_baud/icarus": {
+      "status": "fail",
+      "first_assert": "T2[0] byte 0x55: TX frame 0: bit 0 of the frame is not held for exactly 64 clk cycles (txd_o changes 60 cycles after the start of the start bit)"
+    },
+    "m4_wrong_baud/verilator": {
+      "status": "fail",
+      "first_assert": "T2[0] byte 0x55: TX frame 0: bit 0 of the frame is not held for exactly 64 clk cycles (txd_o changes 60 cycles after the start of the start bit)"
+    },
+    "m5_rts_never/icarus": {
+      "status": "fail",
+      "first_assert": "T7: rts_o is 0 with 4 bytes in the RX FIFO"
+    },
+    "m5_rts_never/verilator": {
+      "status": "fail",
+      "first_assert": "T7: rts_o is 0 with 4 bytes in the RX FIFO"
+    },
+    "m6_rx_msb_first/icarus": {
+      "status": "fail",
+      "first_assert": "T6[0] byte 0x3D: rx_data_o=0xBC expected 0x3D"
+    },
+    "m6_rx_msb_first/verilator": {
+      "status": "fail",
+      "first_assert": "T6[0] byte 0x3D: rx_data_o=0xBC expected 0x3D"
+    },
+    "m7_tx_full_at_3/icarus": {
+      "status": "fail",
+      "first_assert": "T3: tx_full_o is 1 with only 3 bytes in the TX FIFO"
+    },
+    "m7_tx_full_at_3/verilator": {
+      "status": "fail",
+      "first_assert": "T3: tx_full_o is 1 with only 3 bytes in the TX FIFO"
+    },
+    "m8_no_resync/icarus": {
+      "status": "fail",
+      "first_assert": "T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64"
+    },
+    "m8_no_resync/verilator": {
+      "status": "fail",
+      "first_assert": "T9 bit period 63, byte 3: rx_data_o=0xB2 expected 0x64"
+    }
+  },
+  "kill_rate": "16/16",
+  "distinct_first_asserts": 8
+}

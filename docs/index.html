@@ -1,11 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>202A Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 11: Does the form of a hardware spec change how well LLMs write RTL? Final report</title>
+<meta name="description" content="UCLA ECE M202A Fall 2026, Project 11 final report: the same hardware designs specified as prose, table, waveform and all three, graded by one audited testbench.">
+<style>
+:root{--bg:#ffffff;--fg:#1b1b1b;--mut:#5f6368;--line:#dcdfe3;--soft:#f5f6f8;--acc:#1757ac;--sig:#eaf3ff;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e9eaec;--mut:#a3a8ae;--line:#33373c;--soft:#1f2226;--acc:#84b9f3;--sig:#1d2c40;--code:#24282d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main,header.top,footer{max-width:920px;margin:0 auto;padding:0 20px}
+header.top{padding-top:40px}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.45rem;margin:2.4em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+p,li{max-width:76ch;overflow-wrap:break-word}
+main{min-width:0}
+a{color:var(--acc)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);border-radius:4px}
+code{padding:.1em .3em}
+pre{padding:12px 14px;overflow-x:auto;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+.kicker{color:var(--mut);font-size:.95rem;margin:0}
+.badge{display:inline-block;background:var(--acc);color:var(--bg);font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:10px;vertical-align:middle;margin-left:6px}
+.summary{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 20px;margin:20px 0}
+.summary ul{margin:.4em 0;padding-left:1.2em}
+nav.toc{font-size:.93rem;margin:18px 0 0;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
+nav.toc a{white-space:nowrap}
+.links a{display:inline-block;margin:0 14px 6px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.probs td:nth-child(3){min-width:12em}
+thead th{border-bottom:2px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.sig td,tr.sig th{background:var(--sig)}
+.mut{color:var(--mut)}
+figure{margin:22px 0}
+figure img{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px}
+figcaption{color:var(--mut);font-size:.9rem;margin-top:6px;max-width:80ch}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.pipe .st{flex:1 1 130px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.86rem;position:relative}
+.pipe .st b{display:block;font-size:.92rem;margin-bottom:2px}
+.pipe .st span{color:var(--mut)}
+.pipe .st .n{color:var(--acc);font-weight:700;margin-right:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.two{grid-template-columns:1fr}h1{font-size:1.6rem}}
+.box{border:1px solid var(--line);border-radius:8px;padding:4px 16px 10px}
+.claim{border:1px solid var(--line);border-radius:8px;padding:2px 18px 8px;margin:16px 0}
+.claim h3{margin-top:.9em}
+.cond{color:var(--mut);font-size:.92rem}
+footer{color:var(--mut);font-size:.85rem;padding-top:30px;padding-bottom:50px}
+</style>
 </head>
 <body>
-  <h1>202A Project</h1>
+<header class="top">
+<p class="kicker">UCLA ECE M202A, Fall 2026 · Project 11 · Luke Summers <span class="badge">Final report</span></p>
+<h1>Does the form of a hardware spec change how well LLMs write RTL?</h1>
+<p class="kicker">The same seven designs, specified as prose, as tables, as timing diagrams and as all three, written by four language models and graded by one audited testbench per design.</p>
+<p class="links">
+<a href="https://github.com/lukesummers-20/202a-proj">Repository</a>
+<a href="slides/final-presentation.pdf">Final slides (PDF)</a>
+<a href="https://github.com/lukesummers-20/202a-proj/blob/main/REPRODUCING.md">Reproduction steps</a>
+<a href="https://github.com/lukesummers-20/202a-proj/blob/main/CONTRIBUTIONS.md">Contributions</a>
+<a href="https://github.com/lukesummers-20/202a-proj/tree/main/runs/final">Result files</a>
+</p>
+<nav class="toc" aria-label="Sections">
+<a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#prior">Prior work</a><a href="#scope">Scope changes</a><a href="#approach">Approach</a><a href="#built">Built vs reused</a><a href="#eval">Evaluation</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#limits">Limitations</a><a href="#demo">Demo</a><a href="#contrib">Contributions</a><a href="#next">Conclusions</a><a href="#refs">References</a><a href="#materials">Materials</a>
+</nav>
+</header>
+<main>
+
+<section id="summary">
+<div class="summary">
+Engineers describe small digital circuits in datasheets using sentences, tables and timing diagrams. People who ask a language model to write the circuit usually give it sentences only. This project explores whether that choice matters, if the same circuit is described in four different forms, does the model write a correct circuit more often for some forms than for others?</p>
+<ul>
+<li><strong>Overall pass rates barely depend on the format.</strong> Across 1,420 generated designs, no model shows a general advantage for prose, table or waveform. Putting all three in the prompt was never clearly worse than the best single format, and where it leads, the lead is within the uncertainty.</li>
+<li><strong>The format decides which specific facts a model gets wrong.</strong> One model halved an I2C device address in 9 of 30 designs written from prose and in 0 of 30 written from the timing diagram, which draws the byte on the wire. That is the one effect in the study that is statistically significant after correction.</li>
+<li><strong>Each format has its own failure mode.</strong> Prose loses single facts buried in a paragraph; a table that spells out an expression gets copied correctly; register layouts drawn as bit-field diagrams were transcribed in reversed bit order.</li>
+<li><strong>Model strength matters far more than format.</strong> The same problems range from 0–10% to 97–98% correct depending on the model, and most failures are coding slips that no spec format addresses.</li>
+</ul>
+</div>
+</section>
+
+<section id="problem">
+<h2>1. Problem and motivation</h2>
+<p>Start with one sentence from one of the specifications used here, for a small device that sits on an I2C bus:</p>
+<pre><code>This device has the device address 0x3C.</code></pre>
+<p>On the wire, an I2C master sends that 7-bit address in the upper seven bits of a byte, followed by one direction bit. For a write the byte is therefore <code>0x78</code>. The timing-diagram version of the same specification says so in its first caption:</p>
+<pre><code>Diagram 1 — START, address byte 0x78 (device address 0x3C, direction bit 0 = write), acknowledged by this device</code></pre>
+<p>A reader who takes "0x3C" to be the whole byte will shift it right by one and compare against <code>0x1E</code>. The resulting circuit never answers on the bus. Both texts are correct, and both describe the same device, yet they do not make that mistake equally likely.</p>
+<p>That is the question of this project. Small FPGA blocks in embedded and sensing systems are documented with a mix of prose, register tables and waveforms. When a language model is asked to write the register-transfer-level description of such a block, the prompt is almost always prose. If the form of the specification changes how often the result is correct, then how to write the prompt is an engineering decision with a measurable cost.</p>
+<p><strong>Research question.</strong> For the same design and the same testbench, does the specification format (prose, table, WaveDrom waveform, or all three combined) change the functional correctness of RTL written by a language model? A testbench here is a program that drives the circuit's pins in simulation and checks its outputs. Correctness is measured as <em>pass@1</em>: the fraction of independently generated designs that pass every test.</p>
+</section>
+
+<section id="prior">
+<h2>2. Existing work and this project's contribution</h2>
+<p>Public benchmarks for model-written RTL each give one specification per design, nearly always prose, sometimes with an embedded table or waveform:</p>
+<ul>
+<li><strong>VerilogEval</strong> (NVIDIA): HDLBits-style exercises with a prose description and a reference testbench.</li>
+<li><strong>RTLLM</strong> (HKUST): about 50 designs with a prose description, a reference design and a fixed-vector testbench.</li>
+<li><strong>CVDP</strong> (NVIDIA): a larger set of design and verification tasks, including specification-to-RTL problems graded with cocotb.</li>
+<li><strong>ChipVerilog</strong>, <strong>RealBench</strong> and similar: larger, hierarchy-heavy designs, often scored by formal equivalence to a reference.</li>
+</ul>
+<p>These benchmarks compare models. Because each design has one fixed specification, they cannot say whether a different form of the same specification would have changed the outcome, and a failure cannot be attributed to the specification's form.</p>
+<p><strong>What this project contributes:</strong></p>
+<ol>
+<li><strong>A controlled comparison.</strong> Seven designs, each written in three formats that are individually sufficient to implement it, plus their concatenation. Every format of a design is graded by the same testbench, so the specification format is the only thing that varies.</li>
+<li><strong>Audited graders.</strong> Before a testbench grades any model output it must pass its reference design and fail every one of 55 hand-made wrong designs on the simulators.</li>
+<li><strong>Root-caused failures.</strong> All 395 failing designs have a labelled cause; 323 of those causes were confirmed by patching the design and re-running the testbench.</li>
+<li><strong>A finding about when format matters.</strong> Format has little effect on aggregate pass rate, and a clear effect on specific, identifiable facts.</li>
+</ol>
+<p>What is not new: the pass@k metric, the simulators and test framework, and the four larger reference designs, which are adapted from OpenCores (credited <a href="#built">below</a>).</p>
+</section>
+
+<section id="approach">
+<h2>3. Technical approach</h2>
+<div class="pipe" role="img" aria-label="Pipeline: specification in one of four formats, then model generation, code extraction, lint, simulation with a cocotb testbench on two simulators, scoring, and failure analysis">
+<div class="st"><b><span class="n">1</span>Specification</b><span>prose · table · waveform · combined, plus a fixed module header</span></div>
+<div class="st"><b><span class="n">2</span>Generate</b><span>one zero-shot prompt per sample; every raw response stored</span></div>
+<div class="st"><b><span class="n">3</span>Extract</b><span>code block containing the module(s)</span></div>
+<div class="st"><b><span class="n">4</span>Lint</b><span>Slang parse, Verilator lint, port check</span></div>
+<div class="st"><b><span class="n">5</span>Simulate</b><span>same cocotb testbench for every format; Verilator and Icarus</span></div>
+<div class="st"><b><span class="n">6</span>Score</b><span>pass@1 per cell, intervals, paired contrasts</span></div>
+<div class="st"><b><span class="n">7</span>Diagnose</b><span>patch the defect, re-simulate, label the cause</span></div>
+</div>
+
+<h3>Specification formats</h3>
+<p>Each problem has three hand-written specifications. <strong>Prose</strong> is continuous text. <strong>Table</strong> is a set of Markdown tables: interface, register map, rules, timing limits and environment guarantees. <strong>Waveform</strong> is a sequence of WaveDrom timing diagrams, given to the model as their JSON text with a one-line caption each; no images are used. <strong>Combined</strong> is the three concatenated under headings. A design rule for the experiment is that each single format must be sufficient on its own to implement the reference.</p>
+<p>The formats differ in length. On the hard set the waveform specification is two to three times as long as the prose, and the combined prompt is the sum of all three (about 19,000 to 34,000 characters), so "combined" also means about five times as much specification text as prose alone.</p>
+
+<h3>Prompt</h3>
+<p>One fixed zero-shot prompt is used throughout: a system message with the output rules (one fenced code block, synthesizable, no testbench, ports unchanged), then the specification, the dialect instructions and the exact module header to use verbatim. For the hard set the system message additionally allows helper modules in the same file. There are no examples, no retries and no feedback from the simulator.</p>
+
+<h3>Grading</h3>
+<ul>
+<li><strong>Testbenches</strong> are written in cocotb and work at protocol level through the pins only. They are tolerant wherever the specification leaves timing open, and strict where it fixes a limit.</li>
+<li><strong>Audit.</strong> A testbench is accepted only if the reference passes and every mutant fails, on both simulators. The current audit: 7 of 7 problems accepted, 55 of 55 mutants detected.</li>
+<li><strong>Two simulators.</strong> Every design is run on Verilator 5.054 and Icarus Verilog 13.0. Verilator decides the score for SystemVerilog, because Icarus rejects some legal SystemVerilog; disagreements are recorded per sample.</li>
+<li><strong>Samples are independent draws.</strong> The Claude models do not accept a temperature setting and run at their default sampling; gpt-oss-120b runs at temperature 1.0 with a different seed per sample.</li>
+</ul>
+
+<h3>Scoring rules fixed after seeing data</h3>
+<p>Three rules were added after the first runs. Each is recorded per sample next to the original outcome, so every table can be recomputed without it.</p>
+<ol>
+<li><strong>One testbench was relaxed.</strong> The <code>i2c_master</code> testbench failed two designs for pulling the clock line low before a first START condition, which no specification format forbids, and had a completion time limit that no format states. Both checks were removed; the reference still passes and all twelve mutants still fail. Four Haiku samples changed from fail to pass.</li>
+<li><strong>The last code block is scored.</strong> The prompt asks for a single code block, but three Sonnet responses contain a draft followed by a corrected version. Scoring the last block changes two samples from fail to pass.</li>
+<li><strong>A keyword collision is reported separately.</strong> Thirteen <code>i2c_master</code> designs name a signal <code>iff</code> (after the "IF" interrupt flag), which is a reserved word in SystemVerilog, so they do not compile. They count as failures in the primary score. A sensitivity score with that identifier renamed is reported alongside: ten of the thirteen then pass.</li>
+</ol>
+</section>
+
+<section id="built">
+<h2>4. What was built and what was reused</h2>
+<div class="two">
+<div class="box">
+<h3>Created for this project</h3>
+<ul>
+<li>Prose, table and waveform specifications for 7 problems (21 documents), with generator scripts for three of the waveform specifications</li>
+<li>Seven cocotb testbenches and 55 mutants</li>
+<li>Reference designs for the three easy problems; wrapper modules and pin conventions for the four OpenCores cores</li>
+<li>The pipeline: generation with streaming and retries for two API families, extraction, lint, isolated simulation, matrix runner, scoring, testbench audit, rescoring, merging, paired contrasts, figures</li>
+<li>1,420 graded generations from four models, all stored with prompts and raw responses</li>
+<li>A cause label for 395 failing designs, with the patched designs kept as evidence</li>
+</ul>
+</div>
+<div class="box">
+<h3>Reused</h3>
+<ul>
+<li><strong>Reference RTL from OpenCores</strong>, used unchanged apart from removing simulation delays and adding a wrapper: <code>i2cSlave</code> by Steve Fielding (LGPL 2.1); <code>simple_spi</code> and the <code>i2c</code> master core by Richard Herveille (permissive notice in the file headers); <code>sasc</code> by Rudolf Usselmann (permissive notice). Original notices are preserved in each <code>ref.v</code>.</li>
+<li><strong>Tools:</strong> Verilator, Icarus Verilog, cocotb, Slang (pyslang), WaveDrom's JSON format, matplotlib</li>
+<li><strong>Models:</strong> Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 through the Anthropic API; gpt-oss-120b (open weights, Apache 2.0) through OpenRouter, pinned to one host serving unquantised weights</li>
+<li><strong>Screening only, not in the results:</strong> RTLLM v2.1 (MIT) and NVIDIA CVDP v1.1.0 (CC BY 4.0, code Apache 2.0)</li>
+<li>The pass@k estimator and the Wilson interval are standard</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="eval">
+<h2>5. Evaluation setup</h2>
+<h3>Problems</h3>
+<div class="tw"><table class="probs">
+<thead><tr><th>Set</th><th>Problem</th><th>What it is</th><th class="num">Prose, chars</th><th class="num">Table, chars</th><th class="num">Waveform, chars</th><th class="num">Reference, lines</th><th class="num">Testbench, lines</th><th class="num">Mutants</th></tr></thead>
+<tbody>
+<tr><td>easy</td><th scope="row"><code>prio_enc8</code></th><td>8-to-3 priority encoder (combinational)</td><td class="num">573</td><td class="num">674</td><td class="num">599</td><td class="num">14</td><td class="num">29</td><td class="num">4</td></tr>
+<tr><td>easy</td><th scope="row"><code>sync_fifo</code></th><td>Synchronous FIFO, depth 4</td><td class="num">1,034</td><td class="num">1,400</td><td class="num">2,450</td><td class="num">39</td><td class="num">117</td><td class="num">8</td></tr>
+<tr><td>easy</td><th scope="row"><code>spi_slave_rx</code></th><td>SPI mode-0 byte receiver</td><td class="num">1,397</td><td class="num">1,653</td><td class="num">2,912</td><td class="num">56</td><td class="num">123</td><td class="num">5</td></tr>
+<tr><td>hard</td><th scope="row"><code>i2c_slave</code></th><td>I2C slave, 8-register map, glitch filter</td><td class="num">4,621</td><td class="num">4,820</td><td class="num">12,276</td><td class="num">684</td><td class="num">322</td><td class="num">8</td></tr>
+<tr><td>hard</td><th scope="row"><code>spi_master</code></th><td>SPI master, two FIFOs, 4 modes, clock divider, interrupt</td><td class="num">6,279</td><td class="num">7,533</td><td class="num">18,053</td><td class="num">446</td><td class="num">342</td><td class="num">10</td></tr>
+<tr><td>hard</td><th scope="row"><code>uart_fifo</code></th><td>UART with FIFOs and CTS/RTS flow control</td><td class="num">3,845</td><td class="num">5,453</td><td class="num">9,849</td><td class="num">512</td><td class="num">384</td><td class="num">8</td></tr>
+<tr><td>hard</td><th scope="row"><code>i2c_master</code></th><td>I2C master, prescaler, clock stretching, arbitration</td><td class="num">6,622</td><td class="num">8,306</td><td class="num">18,679</td><td class="num">993</td><td class="num">551</td><td class="num">12</td></tr>
+</tbody></table></div>
+<p class="mut">The combined format is the sum of the three. Reference line counts for the hard set include the upstream licence headers.</p>
+
+<h3>Models and samples per cell</h3>
+<p>A cell is one model, one problem and one format. All final runs are SystemVerilog.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Easy set (3 problems × 4 formats)</th><th>Hard set (4 problems × 4 formats)</th><th class="num">Samples</th><th class="num">API cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claude Opus 5.5</th><td>n = 5 (pilot)</td><td>screening only; not in the results</td><td class="num">60</td><td class="num">$1.32</td></tr>
+<tr><th scope="row">Claude Sonnet 5.5</th><td>n = 5 (pilot)</td><td>n = 10; n = 30 on <code>i2c_slave</code></td><td class="num">300</td><td class="num">$30.33</td></tr>
+<tr><th scope="row">Claude Haiku 5.5</th><td>n = 5 (pilot)</td><td>n = 30</td><td class="num">540</td><td class="num">$5.29</td></tr>
+<tr><th scope="row">gpt-oss-120b</th><td>n = 30</td><td>n = 10</td><td class="num">520</td><td class="num">$0.37</td></tr>
+</tbody></table></div>
+<p>Sample counts are uneven on purpose: more samples were spent where the pass rate is between the extremes. Sonnet's <code>i2c_slave</code> cells were raised from 10 to 30 after the first 10 showed the address effect; the reported test uses all 30. On the hard set a typical Haiku response is about 18,000 to 21,000 output tokens including its reasoning, Sonnet's about 8,000 to 10,000 and gpt-oss's about 7,000 to 8,000; no response in the final table was cut off by the output limit.</p>
+
+<h3>Metrics and statistics</h3>
+<ul>
+<li><strong>pass@1</strong> per cell: designs passing every test, divided by designs generated. A response with no usable code, a compile error, a failed assertion or a timeout all count as failures.</li>
+<li><strong>Uncertainty of a rate:</strong> Wilson 95% interval.</li>
+<li><strong>Format contrasts paired by problem:</strong> for two formats, the difference in pass rate is taken within each problem and averaged over problems, so every problem has equal weight. Its interval comes from a bootstrap that resamples designs within each cell (20,000 replicates), and its p-value from a permutation test that shuffles format labels within each problem. The six pairwise contrasts of a model and set are Holm-corrected.</li>
+<li><strong>Single cells</strong> are compared with Fisher's exact test.</li>
+<li><strong>Success criteria set before the final runs:</strong> either some pair of formats differs with an interval excluding zero on problems that are not at ceiling, or the formats are shown to be within about ten points of each other.</li>
+</ul>
+<p>The intervals describe sampling noise of the model on these seven problems. They do not describe how results would change with a different set of problems or a different prompt wording; with three and four problems per set, that cannot be estimated here.</p>
+</section>
+
+<section id="results">
+<h2>6. Results</h2>
+<figure>
+<img src="figures/fig_passrate_heatmap.png" alt="Grid of pass counts for four models, seven problems and four formats. Opus, Sonnet and Haiku pass almost every easy-set sample. On the hard set Sonnet passes 9 or 10 of 10 except i2c_slave prose at 21 of 30; Haiku ranges from 13 of 30 to 29 of 30; gpt-oss passes 0 to 4 of 10. On the easy set gpt-oss ranges from 9 of 30 to 29 of 30." width="1150">
+<figcaption>Figure 1. Designs passing the testbench out of designs generated, for every cell. Opus was not run on the hard set.</figcaption>
+</figure>
+
+<h3>Pass rate by format, pooled over problems</h3>
+<div class="tw"><table><thead><tr><th>Model</th><th>Set</th><th>Prose</th><th>Table</th><th>Waveform</th><th>Combined</th></tr></thead><tbody><tr><th scope='row'>Opus 5.5</th><td>easy</td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td></tr><tr><th scope='row'>Sonnet 5.5</th><td>easy</td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td></tr><tr><th scope='row'>Haiku 5.5</th><td>easy</td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>14/15 <span class='mut'>(93%; 70–99)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td><td>15/15 <span class='mut'>(100%; 80–100)</span></td></tr><tr><th scope='row'>gpt-oss-120b</th><td>easy</td><td>59/90 <span class='mut'>(66%; 55–75)</span></td><td>60/90 <span class='mut'>(67%; 56–76)</span></td><td>54/90 <span class='mut'>(60%; 50–70)</span></td><td>57/90 <span class='mut'>(63%; 53–73)</span></td></tr><tr><th scope='row'>Sonnet 5.5</th><td>hard</td><td>49/60 <span class='mut'>(82%; 70–89)</span></td><td>58/60 <span class='mut'>(97%; 89–99)</span></td><td>58/60 <span class='mut'>(97%; 89–99)</span></td><td>59/60 <span class='mut'>(98%; 91–100)</span></td></tr><tr><th scope='row'>Haiku 5.5</th><td>hard</td><td>95/120 <span class='mut'>(79%; 71–86)</span></td><td>88/120 <span class='mut'>(73%; 65–80)</span></td><td>96/120 <span class='mut'>(80%; 72–86)</span></td><td>102/120 <span class='mut'>(85%; 78–90)</span></td></tr><tr><th scope='row'>gpt-oss-120b</th><td>hard</td><td>4/40 <span class='mut'>(10%; 4–23)</span></td><td>3/40 <span class='mut'>(8%; 3–20)</span></td><td>0/40 <span class='mut'>(0%; 0–9)</span></td><td>4/40 <span class='mut'>(10%; 4–23)</span></td></tr></tbody></table></div>
+<p class="mut">Passes / samples, with the rate and its Wilson 95% interval in percent.</p>
+<figure>
+<img src="figures/fig_format_pooled.png" alt="Dot plot with intervals of pass rate per format for four groups. Sonnet hard set: prose 82 percent, the other three 97 to 98 percent. Haiku hard set: 73 to 85 percent with overlapping intervals. gpt-oss easy set: 60 to 67 percent. gpt-oss hard set: 0 to 10 percent." width="830">
+<figcaption>Figure 2. Pass rate per format for the four groups that are neither at ceiling for every cell nor untested. Lines are Wilson 95% intervals.</figcaption>
+</figure>
+
+<h3>Format contrasts paired by problem</h3>
+<div class="tw"><table><thead><tr><th>Model, set</th><th>Contrast (A − B)</th><th>Difference, points</th><th>95% interval</th><th>p</th><th>p, Holm</th></tr></thead><tbody><tr class='sig'><th scope='row'>Sonnet 5.5, hard</th><td>Prose − Table</td><td class='num'>-10.8</td><td class='num'>-19.2 to -3.3</td><td class='num'>0.010</td><td class='num'>0.049</td></tr><tr><th scope='row'>Sonnet 5.5, hard</th><td>Prose − Waveform</td><td class='num'>-9.2</td><td class='num'>-18.3 to +0.0</td><td class='num'>0.091</td><td class='num'>0.365</td></tr><tr class='sig'><th scope='row'>Sonnet 5.5, hard</th><td>Prose − Combined</td><td class='num'>-11.7</td><td class='num'>-20.0 to -4.2</td><td class='num'>0.003</td><td class='num'>0.016</td></tr><tr><th scope='row'>Sonnet 5.5, hard</th><td>Table − Waveform</td><td class='num'>+1.7</td><td class='num'>-2.5 to +7.5</td><td class='num'>0.881</td><td class='num'>1.000</td></tr><tr><th scope='row'>Sonnet 5.5, hard</th><td>Table − Combined</td><td class='num'>-0.8</td><td class='num'>-3.3 to +1.7</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>Sonnet 5.5, hard</th><td>Waveform − Combined</td><td class='num'>-2.5</td><td class='num'>-8.3 to +1.7</td><td class='num'>0.749</td><td class='num'>1.000</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Prose − Table</td><td class='num'>+5.8</td><td class='num'>-4.2 to +15.8</td><td class='num'>0.319</td><td class='num'>1.000</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Prose − Waveform</td><td class='num'>-0.8</td><td class='num'>-10.0 to +9.2</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Prose − Combined</td><td class='num'>-5.8</td><td class='num'>-15.0 to +3.3</td><td class='num'>0.277</td><td class='num'>1.000</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Table − Waveform</td><td class='num'>-6.7</td><td class='num'>-16.7 to +3.3</td><td class='num'>0.263</td><td class='num'>1.000</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Table − Combined</td><td class='num'>-11.7</td><td class='num'>-20.8 to -2.5</td><td class='num'>0.026</td><td class='num'>0.159</td></tr><tr><th scope='row'>Haiku 5.5, hard</th><td>Waveform − Combined</td><td class='num'>-5.0</td><td class='num'>-14.2 to +4.2</td><td class='num'>0.382</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Prose − Table</td><td class='num'>-1.1</td><td class='num'>-13.3 to +11.1</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Prose − Waveform</td><td class='num'>+5.6</td><td class='num'>-6.7 to +17.8</td><td class='num'>0.473</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Prose − Combined</td><td class='num'>+2.2</td><td class='num'>-10.0 to +14.4</td><td class='num'>0.864</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Table − Waveform</td><td class='num'>+6.7</td><td class='num'>-5.6 to +18.9</td><td class='num'>0.400</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Table − Combined</td><td class='num'>+3.3</td><td class='num'>-10.0 to +16.7</td><td class='num'>0.734</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, easy</th><td>Waveform − Combined</td><td class='num'>-3.3</td><td class='num'>-15.6 to +10.0</td><td class='num'>0.739</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Prose − Table</td><td class='num'>+2.5</td><td class='num'>-7.5 to +12.5</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Prose − Waveform</td><td class='num'>+10.0</td><td class='num'>+2.5 to +20.0</td><td class='num'>0.107</td><td class='num'>0.536</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Prose − Combined</td><td class='num'>-0.0</td><td class='num'>-10.0 to +12.5</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Table − Waveform</td><td class='num'>+7.5</td><td class='num'>+0.0 to +15.0</td><td class='num'>0.207</td><td class='num'>0.828</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Table − Combined</td><td class='num'>-2.5</td><td class='num'>-12.5 to +7.5</td><td class='num'>1.000</td><td class='num'>1.000</td></tr><tr><th scope='row'>gpt-oss-120b, hard</th><td>Waveform − Combined</td><td class='num'>-10.0</td><td class='num'>-17.5 to -2.5</td><td class='num'>0.088</td><td class='num'>0.530</td></tr></tbody></table></div>
+<p class="mut">Highlighted rows have a Holm-adjusted p below 0.05. Differences are in percentage points; a negative value means format A passed less often than format B.</p>
+
+<h3>Errors whose frequency depends on the format</h3>
+<div class="tw"><table><thead><tr><th>Error</th><th>Model, problem</th><th>Prose</th><th>Table</th><th>Waveform</th><th>Combined</th></tr></thead><tbody><tr><th scope='row'>Device address halved (0x1E for 0x3C)</th><td>Sonnet 5.5, <code>i2c_slave</code></td><td class='num'>9/30</td><td class='num'>2/30</td><td class='num'>0/30</td><td class='num'>1/30</td></tr><tr><th scope='row'>Acknowledge bit inverted after a read</th><td>Haiku 5.5, <code>i2c_master</code></td><td class='num'>7/30</td><td class='num'>1/30</td><td class='num'>0/30</td><td class='num'>1/30</td></tr><tr><th scope='row'>Last bit overwritten at byte hand-over</th><td>Haiku 5.5, <code>spi_master</code></td><td class='num'>6/30</td><td class='num'>4/30</td><td class='num'>0/30</td><td class='num'>4/30</td></tr><tr><th scope='row'>Byte assembled LSB-first</th><td>gpt-oss-120b, <code>spi_slave_rx</code></td><td class='num'>7/30</td><td class='num'>0/30</td><td class='num'>9/30</td><td class='num'>1/30</td></tr><tr><th scope='row'>Register bits in reversed order</th><td>gpt-oss-120b, <code>i2c_master</code></td><td class='num'>0/8</td><td class='num'>0/8</td><td class='num'>10/10</td><td class='num'>1/10</td></tr></tbody></table></div>
+<p class="mut">Designs containing the error out of designs examined, including designs where it sits behind another defect. The last row has fewer than ten in two columns because some designs could not be classified.</p>
+<figure>
+<img src="figures/fig_format_linked.png" alt="Bar chart of five format-linked errors by format, as percentages. The halved device address and the inverted acknowledge bit are most frequent in prose and absent in waveform. The LSB-first byte is absent in table. Reversed register bit order occurs in all ten waveform designs." width="920">
+<figcaption>Figure 3. The five errors in the table above, as a share of designs.</figcaption>
+</figure>
+
+<h3>What the failures are</h3>
+<figure>
+<img src="figures/fig_failure_causes.png" alt="Three bar charts of failure causes. Haiku hard set, 99 failures: hand-over between consecutive bytes 25, keyword iff 12, prescaler 9, acknowledge polarity 9, clock stretching 9. gpt-oss easy set, 130 failures: inverted clock-edge detector 53, casez with x wildcard 48. gpt-oss hard set, 149 failures: variable driven by two processes 30, declaration after a statement 12." width="1150">
+<figcaption>Figure 4. Primary cause of each failing design, for the three groups with enough failures to chart.</figcaption>
+</figure>
+</section>
+
+<section id="findings">
+<h2>7. Findings</h2>
+
+<div class="claim">
+<h3>Finding 1. There is no general best format</h3>
+<p>For Haiku on the hard set the four formats pass 73%, 79%, 80% and 85% of the time, with overlapping intervals, and none of the six contrasts survives correction. For gpt-oss on the easy set the four are within seven points (60% to 67%) and every contrast has a p-value of 0.40 or more. Combined was the highest for Haiku and Sonnet on the hard set and never significantly worse than any single format.</p>
+<p class="cond"><strong>Holds for:</strong> these seven problems, one prompt wording, 90 to 120 samples per format. The contrast intervals are about ±10 points wide, so a true difference of a few points in either direction is not excluded. The pre-set criterion of showing the formats to be within ten points is nearly, not strictly, met: the widest Haiku interval reaches −21 points for table against combined.</p>
+</div>
+
+<div class="claim">
+<h3>Finding 2. One misreading produces the only significant format effect</h3>
+<p>For Sonnet on the hard set, prose passes 12 points less often than combined (Holm-adjusted p = 0.016) and 11 points less often than table (adjusted p = 0.049). All of it comes from <code>i2c_slave</code>, where prose passes 21 of 30 against 28, 29 and 29 of 30. The cause is the example from the top of this page: 9 of the 30 prose designs compare the address against <code>0x1E</code>, against 2 with the table, 1 with combined and 0 with the waveform (prose against waveform, Fisher exact p ≈ 0.002). One of the designs carries the comment <code>// 0x3C</code> next to the constant <code>7'h1E</code>. Changing that constant makes every one of them pass.</p>
+<p class="cond"><strong>Holds for:</strong> one model on one problem. The effect was noticed at 10 samples per cell and the cells were then extended to 30; the test uses all 30. The pooled contrast depends on the last-block scoring rule (see <a href="#limits">limitations</a>); the address count does not. Haiku made the same error once in 120 designs, gpt-oss once in 40.</p>
+</div>
+
+<div class="claim">
+<h3>Finding 3. Each format has characteristic errors</h3>
+<ul>
+<li><strong>Prose loses single facts stated mid-paragraph.</strong> Besides the address, Haiku inverted the acknowledge bit of the I2C master in 7 of 30 prose designs, 1 table, 1 combined and 0 waveform. Every format states the rule; the table puts "0 = acknowledge" next to the bit and the waveform draws the line going low.</li>
+<li><strong>A table that gives the expression is copied.</strong> gpt-oss assembled the SPI byte in the wrong bit order in 7 prose and 9 waveform designs out of 30 each, and in 0 table designs. The table contains the shift expression literally; prose and waveform say "most significant bit first".</li>
+<li><strong>Bit-field diagrams invite reversed bit order.</strong> Register layouts in the waveform specifications list bit 0 first. gpt-oss wrote the <code>i2c_master</code> status register in reversed order in all 10 waveform designs and in none of the 16 prose and table designs that could be classified. Haiku read a register layout in the wrong bit order once on <code>spi_master</code>, also from the waveform.</li>
+<li><strong>Having the right diagram in the prompt does not guarantee it is used.</strong> Haiku's most common error on <code>spi_master</code>, overwriting the last bit of a byte when the next one follows immediately, never occurred from the waveform alone (0 of 30) but occurred in 4 of 30 combined designs, whose prompt contains the diagram showing the correct behaviour.</li>
+</ul>
+<p class="cond"><strong>Status:</strong> exploratory. These four patterns were found by reading failures, not predicted beforehand, and have not been tested on new problems. Counts are small.</p>
+</div>
+
+<div class="claim">
+<h3>Finding 4. Most failures have nothing to do with the specification</h3>
+<p>Of the 395 labelled failures, 386 are plain design errors against a requirement that the given format states, and 9 are errors against something the given format only implies. The largest groups are coding slips spread evenly over the four formats:</p>
+<ul>
+<li>gpt-oss, easy set: an edge detector written backwards (54 of 71 failing <code>spi_slave_rx</code> designs) and <code>casez</code> patterns that use <code>x</code> as the wildcard, which <code>casez</code> does not treat as one (all 48 failing <code>prio_enc8</code> designs; replacing <code>x</code> with <code>?</code> makes all 48 pass).</li>
+<li>gpt-oss, hard set: 55 of 149 failures do not compile, all for illegal code, most often one variable assigned from two processes. No failing design on three of the four problems gets past the first complete transfer.</li>
+<li>Haiku, hard set: timing at the hand-over between consecutive bytes (25), the <code>iff</code> keyword (12), and clock-stretching and prescaler timing (9 each).</li>
+</ul>
+<p class="cond"><strong>Evidence quality:</strong> 323 causes confirmed by patch and re-simulation; the other 72, all on the gpt-oss hard set, by matching a confirmed pattern, by reading, or by the first failing assertion only.</p>
+</div>
+
+<div class="claim">
+<h3>Finding 5. Model strength dominates</h3>
+<p>On the hard set, pooled over formats, Sonnet passes 224 of 240, Haiku 381 of 480 and gpt-oss 11 of 160. On the easy set the three Claude models pass 179 of 180 and gpt-oss 230 of 360. The spread between models on the same problem is several times any spread between formats, which is why the format question could only be studied in the few cells where a model is neither at the ceiling nor at the floor.</p>
+</div>
+</section>
+
+<section id="limits">
+<h2>8. What worked, what did not, and limitations</h2>
+<h3>What worked</h3>
+<ul>
+<li><strong>Auditing the grader with mutants</strong> caught a weak testbench before it graded anything: two wrong cores, one that ignored clock stretching and one that released the clock between commands, passed an early <code>i2c_master</code> testbench, which was then strengthened.</li>
+<li><strong>Root-causing by patch and re-simulation</strong> turned failure counts into explanations, and corrected three wrong readings of the scores: a "table effect" on the UART that disappeared at 30 samples, test messages that pointed at the wrong signal, and an assumption that one bus failure was the same bug across models.</li>
+<li><strong>Keeping every raw response</strong> made all rescoring free: rule changes were applied by re-simulating stored designs, never by regenerating.</li>
+</ul>
+<h3>What did not work</h3>
+<ul>
+<li><strong>The planned problem set.</strong> The benchmark problems were too easy once fully specified, so the time spent screening and porting them did not produce usable problems.</li>
+<li><strong>The dialect question</strong> was not carried past the pilot.</li>
+<li><strong>Automatic waveform checking.</strong> Replaying diagrams against the reference works only for <code>sync_fifo</code>; one diagram in the <code>i2c_master</code> waveform specification is known to draw a line low slightly longer than the core holds it, and one Sonnet failure follows another diagram's flag timing literally.</li>
+<li><strong>The open-weight model on the hard set</strong> is a floor result and says nothing about formats.</li>
+</ul>
+<h3>Limits of the evidence</h3>
+<ul>
+<li><strong>Few informative cells.</strong> Claude models on the easy set are at ceiling, gpt-oss on the hard set is at the floor, and Opus was only screened on the hard set (20 of 20 prose samples, 11 of 12 on each of table and waveform).</li>
+<li><strong>Seven problems, and the hard set is all protocol state machines.</strong> Nothing here speaks to datapath-heavy or arithmetic designs.</li>
+<li><strong>One prompt wording, one specification author.</strong> A different writer's prose or tables could move the format-linked errors.</li>
+<li><strong>Rules fixed after seeing data.</strong> The testbench relaxation, last-block scoring and the extension of Sonnet's cells were all decided after first results. Originals are stored. The rules matter for one number: with the first code block scored instead of the last, two Sonnet combined designs on <code>i2c_slave</code> count as failures, and Sonnet's pooled prose contrasts are no longer significant after correction (against combined: −10 points, adjusted p = 0.13; against table: adjusted p = 0.058). The count of halved-address designs (9, 2, 0, 1 of 30) does not depend on any scoring rule.</li>
+<li><strong>Simulator dependence.</strong> 132 designs that pass on Verilator do not compile on Icarus, mostly on "this assignment requires an explicit cast" for legal enum code; these count as passes. Two gpt-oss <code>sync_fifo</code> waveform designs pass on Verilator and fail on Icarus because a combinational block reads a flag before assigning it; they also count as passes.</li>
+<li><strong>The lint stage misses multiple-driver errors</strong> because it does not run Slang's analysis pass. Verilator rejects those designs, so no score is affected.</li>
+<li><strong>Simulation only.</strong> No design was synthesised, and a missing synchroniser would pass.</li>
+<li><strong>Training-data exposure.</strong> The OpenCores designs are public and may be in the models' training data, although the specifications, pin conventions and testbenches are new.</li>
+</ul>
+</section>
+
+<section id="contrib">
+<h2>9. Contributions</h2>
+<p>This is a one-person project. Luke Summers chose the question and scope, and is responsible for the problem set, the experiments, the analysis and the conclusions. Concrete outputs by area are listed in <a href="https://github.com/lukesummers-20/202a-proj/blob/main/CONTRIBUTIONS.md"><code>CONTRIBUTIONS.md</code></a>.</p>
+<p>Third-party RTL and tools are credited in <a href="#built">section 5</a> and in the repository README.</p>
+</section>
+
+<section id="next">
+<h2>10. Conclusions and next steps</h2>
+<p><strong>Takeaway.</strong> Rewriting a hardware specification as a table or a timing diagram does not, in general, make a language model more likely to produce a correct circuit. What the form changes is which details are at risk. A value given only as a number in a sentence can be misread; the same value drawn on the wire is not. A register drawn as a bit-field can be transcribed backwards; the same register in a table is not. Giving all three forms was the safest choice in this data, at about five times the length of the prose specification, but it did not always prevent an error that one of its parts alone prevented.</p>
+<p>For someone writing a prompt today, the practical reading is modest: choose a capable model first, give worked on-the-wire values for anything with a bit position, and state bit numbering explicitly next to any register layout.</p>
+<p><strong>Next steps, in order of value:</strong></p>
+<ol>
+<li><strong>A confirmatory test of the format-linked errors.</strong> Take new problems, predict in advance which facts are at risk in which format (addresses, polarities, bit order, register layouts), and test those predictions. This is the experiment that would turn Finding 3 from an observation into a result.</li>
+<li><strong>Targeted repairs instead of whole formats.</strong> Add one worked value to the prose, or bit numbers to the bit-field diagrams, and measure whether the specific error disappears. This separates "format" from "one missing fact".</li>
+<li><strong>More than one prompt wording and specification author</strong>, to estimate how much of the effect belongs to the writer.</li>
+<li><strong>A model in the middle of the range on the hard set</strong>, and problems outside protocol state machines.</li>
+<li><strong>Synthesis and a second independent grader</strong> for the designs whose pass depends on the simulator.</li>
+</ol>
+<p>The open research question that could carry this further: can the facts a model will misread in a given specification be predicted from the specification alone, before any code is generated? A positive answer would make a specification checker possible.</p>
+</section>
+
+<section id="refs">
+<h2>11. References</h2>
+<ul>
+<li>VerilogEval. NVIDIA Research. <a href="https://github.com/NVlabs/verilog-eval">github.com/NVlabs/verilog-eval</a>; "Revisiting VerilogEval", <a href="https://arxiv.org/abs/2408.11053">arXiv:2408.11053</a></li>
+<li>RTLLM v2.1. <a href="https://github.com/hkust-zhiyao/RTLLM">github.com/hkust-zhiyao/RTLLM</a> (MIT licence)</li>
+<li>CVDP benchmark dataset v1.1.0. NVIDIA. <a href="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset">huggingface.co/datasets/nvidia/cvdp-benchmark-dataset</a></li>
+<li>ChipVerilog. <a href="https://github.com/HKUSTGZ-MICS-LYU/ChipVerilog">github.com/HKUSTGZ-MICS-LYU/ChipVerilog</a></li>
+<li>OpenCores projects: <a href="https://opencores.org/projects/i2cslave">i2cslave</a> (Steve Fielding), <a href="https://opencores.org/projects/simple_spi">simple_spi</a> and <a href="https://opencores.org/projects/i2c">i2c</a> (Richard Herveille), <a href="https://opencores.org/projects/sasc">sasc</a> (Rudolf Usselmann); mirrors at <a href="https://github.com/freecores">github.com/freecores</a></li>
+<li>Chen et al., "Evaluating Large Language Models Trained on Code" (the pass@k metric), <a href="https://arxiv.org/abs/2107.03374">arXiv:2107.03374</a></li>
+<li><a href="https://www.cocotb.org/">cocotb</a>, <a href="https://www.veripool.org/verilator/">Verilator</a>, <a href="https://steveicarus.github.io/iverilog/">Icarus Verilog</a>, <a href="https://github.com/MikePopoloski/slang">Slang</a>, <a href="https://wavedrom.com/">WaveDrom</a></li>
+<li>gpt-oss-120b model card. <a href="https://huggingface.co/openai/gpt-oss-120b">huggingface.co/openai/gpt-oss-120b</a></li>
+<li>IEEE Std 1800-2017, SystemVerilog</li>
+</ul>
+</section>
+
+<section id="materials">
+<h2>12. Materials</h2>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Where</th></tr></thead>
+<tbody>
+<tr><th scope="row">Final presentation, December 2026</th><td><a href="slides/final-presentation.pdf">PDF</a> · <a href="slides/final-presentation.pptx">PowerPoint source</a> · <a href="slides/final-presentation-script.md">speaker script</a></td></tr>
+<tr><th scope="row">Midterm checkpoint, November 12, 2026</th><td><a href="slides/midterm-checkpoint.pdf">PDF</a> · <a href="slides/midterm-checkpoint.pptx">PowerPoint source</a></td></tr>
+<tr><th scope="row">Repository</th><td><a href="https://github.com/lukesummers-20/202a-proj">github.com/lukesummers-20/202a-proj</a></td></tr>
+<tr><th scope="row">How to install, run and reproduce</th><td><a href="https://github.com/lukesummers-20/202a-proj/blob/main/REPRODUCING.md">REPRODUCING.md</a></td></tr>
+<tr><th scope="row">Contributions</th><td><a href="https://github.com/lukesummers-20/202a-proj/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a></td></tr>
+<tr><th scope="row">Result tables</th><td><a href="https://github.com/lukesummers-20/202a-proj/blob/main/runs/final/summary.csv">summary.csv</a> (pass rates and intervals) · <a href="https://github.com/lukesummers-20/202a-proj/blob/main/runs/final/contrasts.csv">contrasts.csv</a> · <a href="https://github.com/lukesummers-20/202a-proj/blob/main/runs/final/failure_summary.csv">failure_summary.csv</a> · <a href="https://github.com/lukesummers-20/202a-proj/blob/main/runs/final/failure_labels.jsonl">failure_labels.jsonl</a> · <a href="https://github.com/lukesummers-20/202a-proj/tree/main/runs/final">all files</a></td></tr>
+<tr><th scope="row">Problems, specifications, testbenches</th><td><a href="https://github.com/lukesummers-20/202a-proj/tree/main/problems">problems/</a></td></tr>
+<tr><th scope="row">Failure-analysis evidence</th><td><a href="https://github.com/lukesummers-20/202a-proj/tree/main/evidence/failure_analysis">evidence/failure_analysis/</a></td></tr>
+<tr><th scope="row">Figures on this page</th><td><a href="figures/fig_passrate_heatmap.svg">1</a> · <a href="figures/fig_format_pooled.svg">2</a> · <a href="figures/fig_format_linked.svg">3</a> · <a href="figures/fig_failure_causes.svg">4</a> (SVG), made by <a href="https://github.com/lukesummers-20/202a-proj/blob/main/scripts/figures.py">scripts/figures.py</a></td></tr>
+<tr><th scope="row">Earlier milestones</th><td><a href="https://github.com/lukesummers-20/202a-proj/tree/main/feasibility">feasibility/</a> · <a href="https://github.com/lukesummers-20/202a-proj/tree/main/checkpoint2">checkpoint2/</a></td></tr>
+</tbody></table></div>
+</section>
+</main>
+<footer>
+<p>Project 11, UCLA ECE M202A, Fall 2026. Final report, December 2026. The result tables on this page were filled from the files in <code>runs/final/</code> in the repository.</p>
+</footer>
 </body>
 </html>

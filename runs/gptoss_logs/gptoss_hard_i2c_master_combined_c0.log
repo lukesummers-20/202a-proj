@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_master_combined_c0] i2c_master combined sv openai/gpt-oss-120b x5
+   s0      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_combined_c0/designs/i2c_master__combined__s
+   s1      compile            %Error-BLKANDNBLK: runs/gptoss_hard_i2c_master_combined_c0/designs/i2c_master__combined__s
+   s2      compile            %Error: runs/gptoss_hard_i2c_master_combined_c0/designs/i2c_master__combined__sv__openai_g
+   s3      functional_reset   T1: bus lines not released after reset
+   s4      functional_reset   T1: bus lines not released after reset
+done -> runs/gptoss_hard_i2c_master_combined_c0/results.jsonl

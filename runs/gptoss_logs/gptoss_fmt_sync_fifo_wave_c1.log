@@ -1,0 +1,13 @@
+[gptoss_fmt_sync_fifo_wave_c1] sync_fifo wave sv openai/gpt-oss-120b x10
+   API retry 1: Error code: 429 - Provider returned error
+   s0      pass               
+   s1      pass               
+   s2      pass               
+   s3      functional_logic   T2 fill: full=1 with 3 items stored
+   s4      pass               
+   s5      pass               
+   s6      pass               
+   s7      pass               
+   s8      pass               
+   s9      pass               
+done -> runs/gptoss_fmt_sync_fifo_wave_c1/results.jsonl

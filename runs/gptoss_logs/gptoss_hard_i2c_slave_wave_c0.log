@@ -1,0 +1,7 @@
+[gptoss_hard_i2c_slave_wave_c0] i2c_slave wave sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2 write 4: device address (write) not acknowledged
+   s1      functional_logic   T2 write 4: device address (write) not acknowledged
+   s2      functional_logic   T2 write 4: device address (write) not acknowledged
+   s3      functional_logic   T2 write 4: device address (write) not acknowledged
+   s4      functional_logic   T2 write 4: device address (write) not acknowledged
+done -> runs/gptoss_hard_i2c_slave_wave_c0/results.jsonl

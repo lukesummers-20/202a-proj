@@ -1,0 +1,7 @@
+[gptoss_hard_uart_fifo_wave_c1] uart_fifo wave sv openai/gpt-oss-120b x5
+   s0      functional_logic   T6[0] byte 0x3D: rx_data_o=0x9E expected 0x3D
+   s1      functional_logic   T9 bit period 65, byte 0: rx_data_o=0x56 expected 0x2B
+   s2      functional_logic   T3 frame 0: TX frame 6: stop bit is 0 (framing error)
+   s3      compile            %Error-BLKANDNBLK: runs/gptoss_hard_uart_fifo_wave_c1/designs/uart_fifo__wave__sv__openai_
+   s4      functional_logic   T2[0] byte 0x55: no complete frame on txd_o within 904 clk cycles
+done -> runs/gptoss_hard_uart_fifo_wave_c1/results.jsonl

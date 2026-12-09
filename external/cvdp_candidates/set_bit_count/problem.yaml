@@ -1,0 +1,32 @@
+id: set_bit_count
+class: datapath       # combinational | fsm | datapath
+source: cvdp          # own | cvdp | rtllm
+cvdp_id: cvdp_copilot_set_bit_calculator_0001
+title: Saturating counter of 1 bits in a serial stream, restarted by each rise of a ready signal
+module: SetBitStreamCalculator
+top_for_sim: SetBitStreamCalculator
+formats: [prose]
+params:
+  - {name: p_max_set_bit_count_width, default: 8}
+ports:
+  - {name: i_bit_in,        dir: input,  width: 1}
+  - {name: i_clk,           dir: input,  width: 1}
+  - {name: i_ready,         dir: input,  width: 1}
+  - {name: i_rst_n,         dir: input,  width: 1}
+  - {name: o_set_bit_count, dir: output, width: p_max_set_bit_count_width}
+requirements:   # hidden from the model; used to write the TB and to check each format is sufficient
+  - "Single clock i_clk (rising edge); i_rst_n is an asynchronous active-low reset that clears o_set_bit_count to 0 immediately."
+  - "o_set_bit_count is registered and changes only on a rising edge of i_clk or on reset."
+  - "A 'start edge' is a rising clock edge at which i_ready is 1 and i_ready was 0 at the previous rising clock edge; after reset the previous value of i_ready is taken as 0, so the first edge with i_ready=1 after reset is a start edge."
+  - "On a start edge the count is cleared to 0 and i_bit_in at that edge is NOT counted (exactly one bit is skipped, not two)."
+  - "On every other rising edge with i_ready=1 the count increments by 1 if i_bit_in=1 and the count is below 2^p_max_set_bit_count_width - 1; otherwise it is unchanged."
+  - "The count saturates at 2^p_max_set_bit_count_width - 1 (255 at the default width) and never wraps."
+  - "On a rising edge with i_ready=0 the count holds its value, for any number of cycles; it is cleared only by the next start edge or by reset."
+  - "CVDP test vectors (default width 8): 18 ready cycles carrying nine 1s with a 1 on the start edge -> count 8, held for 5 idle cycles; the same again -> 8 (not 16); then 260 ready cycles of 1s -> 255."
+spec_fixes:     # defects in the CVDP prompt and how each was resolved (the CVDP test decides)
+  - "'The 1st bit after i_ready goes high will be ignored' did not say which clock edge that is. Resolved: the ignored bit is the one sampled on the same rising edge that clears the count (the first edge at which i_ready is seen high). Two of five Haiku designs skipped a second bit and returned 7 instead of 8."
+  - "Behavioural definition 2 ('if i_ready is high, increments for each i_bit_in that is 1') contradicted assumption 5 for the first bit; the spec now states the start edge as an explicit exception."
+  - "The value of the ready edge detector after reset was unspecified. Resolved: previous i_ready is 0 after reset."
+  - "Example scenario 1 (bits 1,0,1,1 -> count 3) contradicts the ignored-first-bit rule unless i_ready was already high; the example was dropped."
+  - "'Provide a testbench' and the testbench considerations were removed (the pipeline asks for one module only)."
+  - "The CVDP runner uses only the default parameter value; the saturation example with width 4 is not tested by CVDP."

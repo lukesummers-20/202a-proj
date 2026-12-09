@@ -1,0 +1,7 @@
+[gptoss_hard_spi_master_table_c1] spi_master table sv openai/gpt-oss-120b x5
+   s0      functional_logic   T2 SPCR read back: register 0 = 0x2D expected 0x3D (mask 0xFF)
+   s1      functional_logic   T3 CPOL=0 CPHA=0 status after the transfer: register 1 = 0x04 expected 0x84 (mask 0xFF)
+   s2      functional_reset   T1 SPCR reset value: register 0 = 0x00 expected 0x10 (mask 0xFF)
+   s3      functional_logic   T3 CPOL=0 CPHA=0: saw 18 sck_o edges, expected 16 for 1 byte(s)
+   s4      compile            %Error: runs/gptoss_hard_spi_master_table_c1/designs/spi_master__table__sv__openai_gpt-oss
+done -> runs/gptoss_hard_spi_master_table_c1/results.jsonl
